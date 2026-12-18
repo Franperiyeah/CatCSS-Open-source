@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+
+# Package archives
+*.tgz
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors and IDEs
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# Cache
+.cache/
+.npm/
+.eslintcache
+.stylelintcache
+.prettiercache
+
+# Testing
+coverage/
+test-results/
+playwright-report/
+
+# Documentation builds
+docs/dist/
+docs/.astro/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
