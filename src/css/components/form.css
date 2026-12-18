@@ -5,7 +5,8 @@ form {
   padding: 1rem;
   border: 1px solid #dddddd;
   border-radius: 5px;
-  background-color: #f9f9f9;
+  background-color: var(--cat-color-surface);
+  color: var(--cat-color-text);
 }
 
 form label {
@@ -26,7 +27,8 @@ form textarea {
   border: 1px solid #cccccc;
   border-radius: 5px;
   font-size: 1rem;
-  color: #333333;
+  color: var(--cat-color-text);
+  background-color: var(--cat-color-background);
 }
 
 form input[type='text']:focus,
@@ -45,7 +47,7 @@ form input[type='radio'] {
 
 form button {
   background-color: var(--primary-color);
-  color: #ffffff;
+  color: var(--cat-color-on-pastel);
   padding: 0.75rem 1.5rem;
   border: none;
   border-radius: 5px;
@@ -55,5 +57,5 @@ form button {
 }
 
 form button:hover {
-  background-color: #2a8e82;
+  background-color: #80cebd;
 }

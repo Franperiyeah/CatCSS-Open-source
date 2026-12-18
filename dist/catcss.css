@@ -6,6 +6,7 @@
   :root {
     --cat-mint-400: #38d9bc;
     --cat-teal-500: #008f78;
+    --cat-color-on-pastel: #102033;
     --cat-color-primary: #9ecaff;
     --cat-color-secondary: #a8b6c8;
     --cat-color-success: #a9dfbf;
@@ -319,24 +320,26 @@
     border-bottom: none;
   }
   .accordion-header {
-    background-color: #f9f9f9;
+    background-color: var(--cat-color-surface);
+    color: var(--cat-color-text);
     padding: 1rem;
     cursor: pointer;
     font-size: 1rem;
     font-weight: bold;
-    transition: background-color 0.3s ease;
   }
   .accordion-header:hover {
     background-color: #e6f7f5;
+    color: var(--cat-color-on-pastel);
   }
   .accordion-header.active {
     background-color: var(--primary-color);
-    color: #ffffff;
+    color: var(--cat-color-on-pastel);
   }
   .accordion-content {
     display: none;
     padding: 1rem;
-    background-color: #ffffff;
+    background-color: var(--cat-color-surface);
+    color: var(--cat-color-text);
     font-size: 0.9rem;
     line-height: 1.5;
   }
@@ -368,19 +371,19 @@
   }
   .alert-success {
     background-color: var(--success-color);
-    color: white;
+    color: var(--cat-color-on-pastel);
   }
   .alert-danger {
     background-color: var(--danger-color);
-    color: white;
+    color: var(--cat-color-on-pastel);
   }
   .alert-warning {
     background-color: var(--warning-color);
-    color: white;
+    color: var(--cat-color-on-pastel);
   }
   .alert-info {
     background-color: var(--info-color);
-    color: white;
+    color: var(--cat-color-on-pastel);
   }
 }
 
@@ -391,7 +394,7 @@
     font-size: 0.8rem;
     font-weight: bold;
     padding: 0.2rem 0.5rem;
-    color: #ffffff;
+    color: var(--cat-color-on-pastel);
     border-radius: 12px;
     background-color: var(--primary-color);
     text-align: center;
@@ -403,6 +406,7 @@
     background-color: #ffc107;
   }
   .badge.danger {
+    color: #ffffff;
     background-color: #dc3545;
   }
   .badge.info {
@@ -451,22 +455,23 @@
     text-align: center;
     font-size: 1rem;
     cursor: pointer;
-    transition: all 0.2s ease-in-out;
   }
   .btn-primary {
     background-color: var(--primary-color);
-    color: white;
+    color: var(--cat-color-on-pastel);
     border: none;
   }
   .btn-primary:hover {
+    color: #ffffff;
     background-color: #0056b3;
   }
   .btn-secondary {
     background-color: var(--secondary-color);
-    color: white;
+    color: var(--cat-color-on-pastel);
     border: none;
   }
   .btn-secondary:hover {
+    color: #ffffff;
     background-color: #495057;
   }
 }
@@ -496,14 +501,14 @@
   }
   .card-body {
     font-size: 1rem;
-    color: var(--text-color);
+    color: inherit;
     margin-bottom: 1rem;
   }
   .card-footer {
     margin-top: 1rem;
     font-size: 0.875rem;
     text-align: right;
-    color: var(--dark-color);
+    color: inherit;
     border-top: 1px solid var(--light-color);
     padding-top: 0.5rem;
   }
@@ -516,32 +521,32 @@
   .card-primary {
     border-color: var(--primary-color);
     background-color: var(--primary-color);
-    color: white;
+    color: var(--cat-color-on-pastel);
   }
   .card-secondary {
     border-color: var(--secondary-color);
     background-color: var(--secondary-color);
-    color: white;
+    color: var(--cat-color-on-pastel);
   }
   .card-success {
     border-color: var(--success-color);
     background-color: var(--success-color);
-    color: white;
+    color: var(--cat-color-on-pastel);
   }
   .card-danger {
     border-color: var(--danger-color);
     background-color: var(--danger-color);
-    color: white;
+    color: var(--cat-color-on-pastel);
   }
   .card-warning {
     border-color: var(--warning-color);
     background-color: var(--warning-color);
-    color: white;
+    color: var(--cat-color-on-pastel);
   }
   .card-info {
     border-color: var(--info-color);
     background-color: var(--info-color);
-    color: white;
+    color: var(--cat-color-on-pastel);
   }
   .card-compact {
     padding: 0.5rem;
@@ -575,7 +580,8 @@
     padding: 1rem;
     border: 1px solid #dddddd;
     border-radius: 5px;
-    background-color: #f9f9f9;
+    background-color: var(--cat-color-surface);
+    color: var(--cat-color-text);
   }
   form label {
     display: block;
@@ -594,7 +600,8 @@
     border: 1px solid #cccccc;
     border-radius: 5px;
     font-size: 1rem;
-    color: #333333;
+    color: var(--cat-color-text);
+    background-color: var(--cat-color-background);
   }
   form input[type=text]:focus,
   form input[type=email]:focus,
@@ -610,7 +617,7 @@
   }
   form button {
     background-color: var(--primary-color);
-    color: #ffffff;
+    color: var(--cat-color-on-pastel);
     padding: 0.75rem 1.5rem;
     border: none;
     border-radius: 5px;
@@ -619,7 +626,7 @@
     transition: background-color 0.3s ease;
   }
   form button:hover {
-    background-color: #2a8e82;
+    background-color: #80cebd;
   }
 }
 
@@ -743,7 +750,7 @@
     justify-content: space-between;
     padding: 0.5rem 1rem;
     background-color: var(--primary-color);
-    color: white;
+    color: var(--cat-color-on-pastel);
     position: relative;
     z-index: 1000;
   }
@@ -759,11 +766,12 @@
     padding: 0;
   }
   .navbar-item {
+    color: inherit;
     cursor: pointer;
     transition: color 0.2s ease-in-out;
   }
   .navbar-item:hover {
-    color: var(--light-color);
+    text-decoration: underline;
   }
   .navbar-toggle {
     display: none;
@@ -771,7 +779,7 @@
     background: none;
     border: none;
     cursor: pointer;
-    color: white;
+    color: var(--cat-color-on-pastel);
   }
   @media (width <= 768px) {
     .navbar-menu {
@@ -835,25 +843,26 @@
     font-size: 1rem;
     font-weight: bold;
     color: var(--cat-color-text);
-    background-color: #f9f9f9;
+    background-color: var(--cat-color-surface);
     border: 1px solid #dddddd;
     border-bottom: none;
-    transition: background-color 0.3s ease;
   }
   .tabs .tab.active {
     background-color: var(--primary-color);
-    color: #ffffff;
+    color: var(--cat-color-on-pastel);
     border-bottom: 2px solid var(--primary-color);
   }
   .tabs .tab:hover {
     background-color: #e6f7f5;
+    color: var(--cat-color-on-pastel);
   }
   .tab-content {
     display: none;
     padding: 1rem;
     border: 1px solid #dddddd;
     border-radius: 4px;
-    background-color: #ffffff;
+    background-color: var(--cat-color-surface);
+    color: var(--cat-color-text);
   }
   .tab-content.active {
     display: block;

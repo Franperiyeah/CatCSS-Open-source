@@ -13,20 +13,20 @@
   font-size: 1rem;
   font-weight: bold;
   color: var(--cat-color-text);
-  background-color: #f9f9f9;
+  background-color: var(--cat-color-surface);
   border: 1px solid #dddddd;
   border-bottom: none;
-  transition: background-color 0.3s ease;
 }
 
 .tabs .tab.active {
   background-color: var(--primary-color);
-  color: #ffffff;
+  color: var(--cat-color-on-pastel);
   border-bottom: 2px solid var(--primary-color);
 }
 
 .tabs .tab:hover {
   background-color: #e6f7f5;
+  color: var(--cat-color-on-pastel);
 }
 
 .tab-content {
@@ -34,7 +34,8 @@
   padding: 1rem;
   border: 1px solid #dddddd;
   border-radius: 4px;
-  background-color: #ffffff;
+  background-color: var(--cat-color-surface);
+  color: var(--cat-color-text);
 }
 
 .tab-content.active {

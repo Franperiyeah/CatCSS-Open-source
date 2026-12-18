@@ -6,25 +6,26 @@
   text-align: center;
   font-size: 1rem;
   cursor: pointer;
-  transition: all 0.2s ease-in-out;
 }
 
 .btn-primary {
   background-color: var(--primary-color);
-  color: white;
+  color: var(--cat-color-on-pastel);
   border: none;
 }
 
 .btn-primary:hover {
+  color: #ffffff;
   background-color: #0056b3;
 }
 
 .btn-secondary {
   background-color: var(--secondary-color);
-  color: white;
+  color: var(--cat-color-on-pastel);
   border: none;
 }
 
 .btn-secondary:hover {
+  color: #ffffff;
   background-color: #495057;
 }

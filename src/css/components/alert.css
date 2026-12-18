@@ -26,20 +26,20 @@
 /* Variantes */
 .alert-success {
   background-color: var(--success-color);
-  color: white;
+  color: var(--cat-color-on-pastel);
 }
 
 .alert-danger {
   background-color: var(--danger-color);
-  color: white;
+  color: var(--cat-color-on-pastel);
 }
 
 .alert-warning {
   background-color: var(--warning-color);
-  color: white;
+  color: var(--cat-color-on-pastel);
 }
 
 .alert-info {
   background-color: var(--info-color);
-  color: white;
+  color: var(--cat-color-on-pastel);
 }
