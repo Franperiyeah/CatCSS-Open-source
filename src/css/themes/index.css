@@ -1,0 +1,43 @@
+/* CatCSS - Theme system */
+
+/* Default light theme */
+
+:root {
+  color-scheme: light;
+
+  --cat-color-surface: #f8f9fa;
+  --cat-color-link: #006354;
+  --cat-dark-background: #0b1120;
+  --cat-dark-surface: #172033;
+  --cat-dark-text: #f1f5f9;
+}
+
+/* Explicit dark theme */
+
+:root[data-cat-theme='dark'] {
+  color-scheme: dark;
+
+  --cat-color-background: var(--cat-dark-background);
+  --cat-color-surface: var(--cat-dark-surface);
+  --cat-color-text: var(--cat-dark-text);
+  --cat-color-link: var(--cat-mint-400);
+}
+
+/* Automatic system preference */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-cat-theme]) {
+    color-scheme: dark;
+
+    --cat-color-background: var(--cat-dark-background);
+    --cat-color-surface: var(--cat-dark-surface);
+    --cat-color-text: var(--cat-dark-text);
+    --cat-color-link: var(--cat-mint-400);
+  }
+}
+
+/* Theme-aware links */
+
+:where(a[href]) {
+  color: var(--cat-color-link);
+}
