@@ -159,7 +159,9 @@
   font: 13px monospace;
 }
 .swatches i {
-  display: block;
+  display: grid;
+  place-items: center;
+  font: 700 1.25rem system-ui;
   height: 62px;
   border-radius: 6px;
   border: 1px solid var(--line);

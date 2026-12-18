@@ -8,8 +8,8 @@
 .tooltip .tooltip-text {
   visibility: hidden;
   width: max-content;
-  background-color: var(--primary-color);
-  color: #ffffff;
+  background-color: var(--cat-color-primary);
+  color: var(--cat-color-on-primary);
   text-align: center;
   padding: 0.5rem;
   border-radius: 4px;
@@ -36,5 +36,5 @@
   margin-left: -5px;
   border-width: 5px;
   border-style: solid;
-  border-color: var(--primary-color) transparent transparent transparent;
+  border-color: var(--cat-color-primary) transparent transparent transparent;
 }

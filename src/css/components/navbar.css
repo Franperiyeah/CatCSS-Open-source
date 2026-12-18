@@ -6,8 +6,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.5rem 1rem;
-  background-color: var(--primary-color);
-  color: var(--cat-color-on-pastel);
+  background-color: var(--cat-color-primary);
+  color: var(--cat-color-on-primary);
   position: relative;
   z-index: 1000;
 }
@@ -44,7 +44,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--cat-color-on-pastel);
+  color: var(--cat-color-on-primary);
 }
 
 /* Navbar responsive */
@@ -52,7 +52,7 @@
   .navbar-menu {
     display: none;
     flex-direction: column;
-    background-color: var(--primary-color);
+    background-color: var(--cat-color-primary);
     position: absolute;
     top: 100%;
     right: 0;

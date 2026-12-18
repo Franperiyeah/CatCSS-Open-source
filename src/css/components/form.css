@@ -3,7 +3,7 @@ form {
   max-width: 500px;
   margin: 0 auto;
   padding: 1rem;
-  border: 1px solid #dddddd;
+  border: 1px solid var(--cat-color-border);
   border-radius: 5px;
   background-color: var(--cat-color-surface);
   color: var(--cat-color-text);
@@ -24,7 +24,7 @@ form textarea {
   width: 100%;
   padding: 0.75rem;
   margin-bottom: 1rem;
-  border: 1px solid #cccccc;
+  border: 1px solid var(--cat-color-outline);
   border-radius: 5px;
   font-size: 1rem;
   color: var(--cat-color-text);
@@ -36,7 +36,7 @@ form input[type='email']:focus,
 form input[type='password']:focus,
 form select:focus,
 form textarea:focus {
-  border-color: var(--primary-color);
+  border-color: var(--cat-color-primary);
   box-shadow: 0 0 5px rgb(56 182 166 / 50%);
 }
 
@@ -46,8 +46,8 @@ form input[type='radio'] {
 }
 
 form button {
-  background-color: var(--primary-color);
-  color: var(--cat-color-on-pastel);
+  background-color: var(--cat-color-primary);
+  color: var(--cat-color-on-primary);
   padding: 0.75rem 1.5rem;
   border: none;
   border-radius: 5px;
@@ -57,5 +57,5 @@ form button {
 }
 
 form button:hover {
-  background-color: #80cebd;
+  background-color: var(--cat-color-primary-hover);
 }

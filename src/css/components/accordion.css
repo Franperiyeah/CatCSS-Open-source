@@ -1,11 +1,11 @@
 /* Accordion */
 .accordion {
-  border: 1px solid #dddddd;
+  border: 1px solid var(--cat-color-border);
   border-radius: 4px;
 }
 
 .accordion-item {
-  border-bottom: 1px solid #dddddd;
+  border-bottom: 1px solid var(--cat-color-border);
 }
 
 .accordion-item:last-child {
@@ -22,13 +22,13 @@
 }
 
 .accordion-header:hover {
-  background-color: #e6f7f5;
-  color: var(--cat-color-on-pastel);
+  background-color: var(--cat-color-surface-hover);
+  color: var(--cat-color-text);
 }
 
 .accordion-header.active {
-  background-color: var(--primary-color);
-  color: var(--cat-color-on-pastel);
+  background-color: var(--cat-color-primary);
+  color: var(--cat-color-on-primary);
 }
 
 .accordion-content {

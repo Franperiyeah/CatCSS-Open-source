@@ -13,27 +13,27 @@
 
 /* Elementos del breadcrumb */
 .breadcrumb-item {
-  color: var(--text-color);
+  color: var(--cat-color-text);
 }
 
 .breadcrumb-item a {
   text-decoration: none;
-  color: var(--primary-color);
+  color: var(--cat-color-link);
   transition: color 0.2s ease-in-out;
 }
 
 .breadcrumb-item a:hover {
-  color: var(--dark-color);
+  color: var(--cat-color-text);
 }
 
 /* Separador entre los elementos */
 .breadcrumb-separator {
-  color: var(--secondary-color);
+  color: var(--cat-color-text);
 }
 
 /* Último elemento (activo) */
 .breadcrumb-item-active {
-  color: var(--dark-color);
+  color: var(--cat-color-text);
   font-weight: bold;
   pointer-events: none;
 }

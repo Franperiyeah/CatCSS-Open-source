@@ -93,12 +93,24 @@
     --cat-slate-900: #151f32;
     --cat-slate-950: #0b1120;
     --cat-color-on-pastel: #102033;
-    --cat-color-primary: #9ecaff;
-    --cat-color-secondary: #a8b6c8;
-    --cat-color-success: #a9dfbf;
-    --cat-color-danger: #f5b7b1;
-    --cat-color-warning: #f8d58a;
-    --cat-color-info: #a4ddee;
+    --cat-color-primary: var(--cat-teal-700);
+    --cat-color-primary-hover: var(--cat-teal-800);
+    --cat-color-on-primary: #ffffff;
+    --cat-color-secondary: var(--cat-slate-200);
+    --cat-color-secondary-hover: var(--cat-slate-300);
+    --cat-color-on-secondary: var(--cat-slate-950);
+    --cat-color-border: var(--cat-slate-300);
+    --cat-color-outline: var(--cat-slate-500);
+    --cat-color-surface-hover: var(--cat-mint-100);
+    --cat-color-link: var(--cat-teal-700);
+    --cat-color-success: var(--cat-green-100);
+    --cat-color-on-success: var(--cat-green-900);
+    --cat-color-danger: var(--cat-red-100);
+    --cat-color-on-danger: var(--cat-red-900);
+    --cat-color-warning: var(--cat-amber-100);
+    --cat-color-on-warning: var(--cat-amber-900);
+    --cat-color-info: var(--cat-blue-100);
+    --cat-color-on-info: var(--cat-blue-900);
     --cat-color-light: #f8f9fa;
     --cat-color-dark: #6d757d;
     --cat-color-background: #ffffff;
@@ -290,17 +302,33 @@
   :root {
     color-scheme: light;
     --cat-color-surface: #f8f9fa;
-    --cat-color-link: #006354;
-    --cat-dark-background: #0b1120;
+    --cat-dark-background: var(--cat-slate-950);
     --cat-dark-surface: #172033;
-    --cat-dark-text: #f1f5f9;
+    --cat-dark-text: var(--cat-slate-100);
   }
   :root[data-cat-theme=dark] {
     color-scheme: dark;
     --cat-color-background: var(--cat-dark-background);
     --cat-color-surface: var(--cat-dark-surface);
     --cat-color-text: var(--cat-dark-text);
+    --cat-color-primary: var(--cat-mint-400);
+    --cat-color-primary-hover: var(--cat-mint-300);
+    --cat-color-on-primary: var(--cat-slate-950);
+    --cat-color-secondary: var(--cat-slate-700);
+    --cat-color-secondary-hover: var(--cat-slate-600);
+    --cat-color-on-secondary: var(--cat-slate-50);
+    --cat-color-border: var(--cat-slate-700);
+    --cat-color-outline: var(--cat-slate-400);
+    --cat-color-surface-hover: var(--cat-teal-900);
     --cat-color-link: var(--cat-mint-400);
+    --cat-color-success: var(--cat-green-950);
+    --cat-color-on-success: var(--cat-green-200);
+    --cat-color-danger: var(--cat-red-950);
+    --cat-color-on-danger: var(--cat-red-200);
+    --cat-color-warning: var(--cat-amber-950);
+    --cat-color-on-warning: var(--cat-amber-200);
+    --cat-color-info: var(--cat-blue-950);
+    --cat-color-on-info: var(--cat-blue-200);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-cat-theme]) {
@@ -308,7 +336,24 @@
       --cat-color-background: var(--cat-dark-background);
       --cat-color-surface: var(--cat-dark-surface);
       --cat-color-text: var(--cat-dark-text);
+      --cat-color-primary: var(--cat-mint-400);
+      --cat-color-primary-hover: var(--cat-mint-300);
+      --cat-color-on-primary: var(--cat-slate-950);
+      --cat-color-secondary: var(--cat-slate-700);
+      --cat-color-secondary-hover: var(--cat-slate-600);
+      --cat-color-on-secondary: var(--cat-slate-50);
+      --cat-color-border: var(--cat-slate-700);
+      --cat-color-outline: var(--cat-slate-400);
+      --cat-color-surface-hover: var(--cat-teal-900);
       --cat-color-link: var(--cat-mint-400);
+      --cat-color-success: var(--cat-green-950);
+      --cat-color-on-success: var(--cat-green-200);
+      --cat-color-danger: var(--cat-red-950);
+      --cat-color-on-danger: var(--cat-red-200);
+      --cat-color-warning: var(--cat-amber-950);
+      --cat-color-on-warning: var(--cat-amber-200);
+      --cat-color-info: var(--cat-blue-950);
+      --cat-color-on-info: var(--cat-blue-200);
     }
   }
   :where(a[href]) {

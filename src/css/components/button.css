@@ -9,23 +9,21 @@
 }
 
 .btn-primary {
-  background-color: var(--primary-color);
-  color: var(--cat-color-on-pastel);
+  background-color: var(--cat-color-primary);
+  color: var(--cat-color-on-primary);
   border: none;
 }
 
 .btn-primary:hover {
-  color: #ffffff;
-  background-color: #0056b3;
+  background-color: var(--cat-color-primary-hover);
 }
 
 .btn-secondary {
-  background-color: var(--secondary-color);
-  color: var(--cat-color-on-pastel);
+  background-color: var(--cat-color-secondary);
+  color: var(--cat-color-on-secondary);
   border: none;
 }
 
 .btn-secondary:hover {
-  color: #ffffff;
-  background-color: #495057;
+  background-color: var(--cat-color-secondary-hover);
 }

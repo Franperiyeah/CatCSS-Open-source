@@ -107,12 +107,24 @@
 
   /* Semantic colors */
   --cat-color-on-pastel: #102033;
-  --cat-color-primary: #9ecaff;
-  --cat-color-secondary: #a8b6c8;
-  --cat-color-success: #a9dfbf;
-  --cat-color-danger: #f5b7b1;
-  --cat-color-warning: #f8d58a;
-  --cat-color-info: #a4ddee;
+  --cat-color-primary: var(--cat-teal-700);
+  --cat-color-primary-hover: var(--cat-teal-800);
+  --cat-color-on-primary: #ffffff;
+  --cat-color-secondary: var(--cat-slate-200);
+  --cat-color-secondary-hover: var(--cat-slate-300);
+  --cat-color-on-secondary: var(--cat-slate-950);
+  --cat-color-border: var(--cat-slate-300);
+  --cat-color-outline: var(--cat-slate-500);
+  --cat-color-surface-hover: var(--cat-mint-100);
+  --cat-color-link: var(--cat-teal-700);
+  --cat-color-success: var(--cat-green-100);
+  --cat-color-on-success: var(--cat-green-900);
+  --cat-color-danger: var(--cat-red-100);
+  --cat-color-on-danger: var(--cat-red-900);
+  --cat-color-warning: var(--cat-amber-100);
+  --cat-color-on-warning: var(--cat-amber-900);
+  --cat-color-info: var(--cat-blue-100);
+  --cat-color-on-info: var(--cat-blue-900);
 
   /* Neutral colors */
   --cat-color-light: #f8f9fa;

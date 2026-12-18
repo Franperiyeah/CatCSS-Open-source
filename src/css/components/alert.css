@@ -16,6 +16,7 @@
 }
 
 .alert-close {
+  color: inherit;
   margin-left: auto;
   font-size: 1.25rem;
   cursor: pointer;
@@ -25,21 +26,21 @@
 
 /* Variantes */
 .alert-success {
-  background-color: var(--success-color);
-  color: var(--cat-color-on-pastel);
+  background-color: var(--cat-color-success);
+  color: var(--cat-color-on-success);
 }
 
 .alert-danger {
-  background-color: var(--danger-color);
-  color: var(--cat-color-on-pastel);
+  background-color: var(--cat-color-danger);
+  color: var(--cat-color-on-danger);
 }
 
 .alert-warning {
-  background-color: var(--warning-color);
-  color: var(--cat-color-on-pastel);
+  background-color: var(--cat-color-warning);
+  color: var(--cat-color-on-warning);
 }
 
 .alert-info {
-  background-color: var(--info-color);
-  color: var(--cat-color-on-pastel);
+  background-color: var(--cat-color-info);
+  color: var(--cat-color-on-info);
 }

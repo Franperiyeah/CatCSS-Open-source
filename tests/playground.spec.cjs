@@ -133,3 +133,30 @@ for (const file of ['index', 'es']) {
     );
   });
 }
+
+for (const theme of ['light', 'dark']) {
+  test(theme + ' semantic pairs and button hover contrast', async ({ page }) => {
+    await page.goto(start + '#colores');
+    await page.selectOption('#theme', theme);
+    const pairs = await page.locator('.swatches i').evaluateAll((nodes) =>
+      nodes.map((el) => {
+        const style = getComputedStyle(el);
+        return [style.color, style.backgroundColor];
+      }),
+    );
+    expect(pairs).toHaveLength(12);
+    for (const pair of pairs) expect(contrast(pair), pair.join(' / ')).toBeGreaterThanOrEqual(4.5);
+    await page.goto(start + '#botones');
+    for (const role of ['primary', 'secondary']) {
+      const button = page.locator('[data-page="botones"] .btn-' + role);
+      for (const hover of [false, true]) {
+        if (hover) await button.hover();
+        const pair = await button.evaluate((el) => [
+          getComputedStyle(el).color,
+          getComputedStyle(el).backgroundColor,
+        ]);
+        expect(contrast(pair), role + ' hover=' + hover).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+}

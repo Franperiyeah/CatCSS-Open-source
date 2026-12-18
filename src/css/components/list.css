@@ -12,7 +12,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0;
-  border-bottom: 1px solid var(--light-color);
+  border-bottom: 1px solid var(--cat-color-border);
 }
 
 /* Variantes de listas */
@@ -33,7 +33,7 @@
 
 .list-icon .list-item-icon {
   font-size: 1.5rem;
-  color: var(--primary-color);
+  color: var(--cat-color-primary);
 }
 
 /* Listas compactas */
@@ -54,6 +54,7 @@
 
 /* Estados interactivos */
 .list-item:hover {
-  background-color: var(--light-color);
+  background-color: var(--cat-color-surface-hover);
+  color: var(--cat-color-text);
   cursor: pointer;
 }

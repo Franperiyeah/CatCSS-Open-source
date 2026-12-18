@@ -74,31 +74,41 @@ function theme() {
     'text',
     'link',
     'primary',
+    'primary-hover',
     'secondary',
+    'secondary-hover',
     'success',
     'danger',
     'warning',
     'info',
   ];
   const root = getComputedStyle(document.documentElement);
-  palette.querySelector('.sample').innerHTML =
-    '<div class="swatches">' +
-    keys
-      .map(
-        (k) =>
-          '<div><i style="background:var(--cat-color-' +
-          k +
-          ')"></i>' +
-          k +
-          '<br>' +
-          root.getPropertyValue('--cat-color-' + k) +
-          '</div>',
-      )
-      .join('') +
-    '</div>';
-  palette.querySelector('code').textContent = keys
-    .map((k) => '<div style="background:var(--cat-color-' + k + ');height:3rem"></div>')
-    .join('\n');
+  const colors = keys.map((key) => {
+    const role = key.replace('-hover', '');
+    const ink = ['background', 'surface'].includes(key)
+      ? 'text'
+      : ['text', 'link'].includes(key)
+        ? 'background'
+        : 'on-' + role;
+    return { key, ink };
+  });
+  const samples = document.createElement('div');
+  samples.className = 'swatches';
+  const lines = [];
+  for (const { key, ink } of colors) {
+    const block = document.createElement('div');
+    const sample = document.createElement('i');
+    const bg = '--cat-color-' + key;
+    const fg = '--cat-color-' + ink;
+    sample.style.backgroundColor = 'var(' + bg + ')';
+    sample.style.color = 'var(' + fg + ')';
+    sample.textContent = 'Aa';
+    block.append(sample, key, document.createElement('br'), root.getPropertyValue(bg).trim());
+    samples.append(block);
+    lines.push('<div style="background:var(' + bg + ');color:var(' + fg + ')">' + key + '</div>');
+  }
+  palette.querySelector('.sample').replaceChildren(samples);
+  palette.querySelector('code').textContent = lines.join('\n');
 }
 get('filter').oninput = () => {
   const clean = (s) =>

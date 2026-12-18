@@ -21,7 +21,8 @@
   transform: translate(-50%, -50%);
   width: 90%;
   max-width: 500px;
-  background-color: var(--light-color);
+  background-color: var(--cat-color-surface);
+  color: var(--cat-color-text);
   border-radius: 8px;
   box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
   z-index: 1001;
@@ -34,7 +35,7 @@
   font-size: 1.25rem;
   font-weight: bold;
   margin-bottom: 0.5rem;
-  border-bottom: 1px solid var(--light-color);
+  border-bottom: 1px solid var(--cat-color-border);
   padding-bottom: 0.5rem;
 }
 
@@ -42,7 +43,7 @@
 .modal-body {
   font-size: 1rem;
   margin-bottom: 1rem;
-  color: var(--text-color);
+  color: var(--cat-color-text);
 }
 
 /* Pie del modal */
@@ -50,7 +51,7 @@
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
-  border-top: 1px solid var(--light-color);
+  border-top: 1px solid var(--cat-color-border);
   padding-top: 0.5rem;
 }
 

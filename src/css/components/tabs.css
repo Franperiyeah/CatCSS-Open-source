@@ -1,7 +1,7 @@
 /* Tabs */
 .tabs {
   display: flex;
-  border-bottom: 2px solid #dddddd;
+  border-bottom: 2px solid var(--cat-color-border);
   margin-bottom: 1rem;
 }
 
@@ -14,25 +14,25 @@
   font-weight: bold;
   color: var(--cat-color-text);
   background-color: var(--cat-color-surface);
-  border: 1px solid #dddddd;
+  border: 1px solid var(--cat-color-border);
   border-bottom: none;
 }
 
 .tabs .tab.active {
-  background-color: var(--primary-color);
-  color: var(--cat-color-on-pastel);
-  border-bottom: 2px solid var(--primary-color);
+  background-color: var(--cat-color-primary);
+  color: var(--cat-color-on-primary);
+  border-bottom: 2px solid var(--cat-color-primary);
 }
 
 .tabs .tab:hover {
-  background-color: #e6f7f5;
-  color: var(--cat-color-on-pastel);
+  background-color: var(--cat-color-surface-hover);
+  color: var(--cat-color-text);
 }
 
 .tab-content {
   display: none;
   padding: 1rem;
-  border: 1px solid #dddddd;
+  border: 1px solid var(--cat-color-border);
   border-radius: 4px;
   background-color: var(--cat-color-surface);
   color: var(--cat-color-text);

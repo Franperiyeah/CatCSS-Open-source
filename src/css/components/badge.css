@@ -4,25 +4,28 @@
   font-size: 0.8rem;
   font-weight: bold;
   padding: 0.2rem 0.5rem;
-  color: var(--cat-color-on-pastel);
+  color: var(--cat-color-on-primary);
   border-radius: 12px;
-  background-color: var(--primary-color);
+  background-color: var(--cat-color-primary);
   text-align: center;
 }
 
 .badge.success {
-  background-color: #28a745; /* Verde */
+  background-color: var(--cat-color-success);
+  color: var(--cat-color-on-success);
 }
 
 .badge.warning {
-  background-color: #ffc107; /* Amarillo */
+  background-color: var(--cat-color-warning);
+  color: var(--cat-color-on-warning);
 }
 
 .badge.danger {
-  color: #ffffff;
-  background-color: #dc3545; /* Rojo */
+  background-color: var(--cat-color-danger);
+  color: var(--cat-color-on-danger);
 }
 
 .badge.info {
-  background-color: #17a2b8; /* Azul */
+  background-color: var(--cat-color-info);
+  color: var(--cat-color-on-info);
 }

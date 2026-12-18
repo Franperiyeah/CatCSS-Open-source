@@ -4,7 +4,7 @@
 .card {
   display: block;
   border-radius: 8px;
-  border: 1px solid var(--light-color);
+  border: 1px solid var(--cat-color-border);
   background-color: var(--cat-color-surface, #f8f9fa);
   color: var(--cat-color-text);
   box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
@@ -22,7 +22,7 @@
   font-size: 1.25rem;
   font-weight: bold;
   margin-bottom: 0.5rem;
-  border-bottom: 1px solid var(--light-color);
+  border-bottom: 1px solid var(--cat-color-border);
   padding-bottom: 0.5rem;
 }
 
@@ -37,7 +37,7 @@
   font-size: 0.875rem;
   text-align: right;
   color: inherit;
-  border-top: 1px solid var(--light-color);
+  border-top: 1px solid var(--cat-color-border);
   padding-top: 0.5rem;
 }
 
@@ -51,39 +51,39 @@
 
 /* Variantes de color */
 .card-primary {
-  border-color: var(--primary-color);
-  background-color: var(--primary-color);
-  color: var(--cat-color-on-pastel);
+  border-color: var(--cat-color-primary);
+  background-color: var(--cat-color-primary);
+  color: var(--cat-color-on-primary);
 }
 
 .card-secondary {
-  border-color: var(--secondary-color);
-  background-color: var(--secondary-color);
-  color: var(--cat-color-on-pastel);
+  border-color: var(--cat-color-secondary);
+  background-color: var(--cat-color-secondary);
+  color: var(--cat-color-on-secondary);
 }
 
 .card-success {
-  border-color: var(--success-color);
-  background-color: var(--success-color);
-  color: var(--cat-color-on-pastel);
+  border-color: var(--cat-color-success);
+  background-color: var(--cat-color-success);
+  color: var(--cat-color-on-success);
 }
 
 .card-danger {
-  border-color: var(--danger-color);
-  background-color: var(--danger-color);
-  color: var(--cat-color-on-pastel);
+  border-color: var(--cat-color-danger);
+  background-color: var(--cat-color-danger);
+  color: var(--cat-color-on-danger);
 }
 
 .card-warning {
-  border-color: var(--warning-color);
-  background-color: var(--warning-color);
-  color: var(--cat-color-on-pastel);
+  border-color: var(--cat-color-warning);
+  background-color: var(--cat-color-warning);
+  color: var(--cat-color-on-warning);
 }
 
 .card-info {
-  border-color: var(--info-color);
-  background-color: var(--info-color);
-  color: var(--cat-color-on-pastel);
+  border-color: var(--cat-color-info);
+  background-color: var(--cat-color-info);
+  color: var(--cat-color-on-info);
 }
 
 /* Tarjetas compactas */
@@ -116,4 +116,9 @@
 
 .card .card-actions .btn {
   margin-left: 0.5rem;
+}
+
+:is(.card-primary, .card-secondary, .card-success, .card-danger, .card-warning, .card-info)
+  a:not(.btn) {
+  color: inherit;
 }
