@@ -19,10 +19,12 @@ CatCSS is designed to be simple yet powerful, providing developers with a modula
 ## Components
 
 ### **Base**
+
 - **Reset.css**: Normalizes styles across browsers.
 - **Colors.css**: CSS variables for colors, typography, spacing, borders, and shadows.
 
 ### **Components**
+
 - **Buttons**: Fully customizable buttons with hover effects.
 - **Cards**: Modular card layouts with header, body, footer, and image options.
 - **Modals**: Pop-up components with accessibility and animations.
@@ -32,6 +34,7 @@ CatCSS is designed to be simple yet powerful, providing developers with a modula
 - **Breadcrumbs**: Navigation hierarchy with active states.
 
 ### **Layout**
+
 - **Grid**: A 12-column responsive grid system with alignment and distribution utilities.
 
 ---
@@ -42,3 +45,4 @@ You can install CatCSS using npm:
 
 ```bash
 npm install catcss
+```

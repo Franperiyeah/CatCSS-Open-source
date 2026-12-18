@@ -1,51 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CatCSS Documentation</title>
-  <link rel="stylesheet" href="styles/catcss.css">
-  <link rel="stylesheet" href="styles/docs.css">
-</head>
-<body>
-  <!-- Encabezado -->
-  <header class="docs-header">
-    <div class="container">
-      <div class="header-content">
-        <div class="logo">
-          <img src="assets/logo.png" alt="CatCSS Logo">
-        </div>
-        <nav class="nav">
-          <a href="#getting-started">Getting Started</a>
-          <a href="#components">Components</a>
-          <a href="#customization">Customization</a>
-          <a href="#api">API Reference</a>
-        </nav>
-      </div>
-    </div>
-  </header>
-  <!-- Sección principal -->
-  <main class="docs-main">
-    <section class="hero">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CatCSS Documentation</title>
+    <link rel="stylesheet" href="styles/catcss.css" />
+    <link rel="stylesheet" href="styles/docs.css" />
+  </head>
+  <body>
+    <!-- Encabezado -->
+    <header class="docs-header">
       <div class="container">
-        <h1>CatCSS Documentation</h1>
-        <p>A lightweight, modular, and customizable CSS framework to build modern web interfaces.</p>
-        <div class="hero-buttons">
-          <a href="#getting-started" class="btn btn-primary">Get Started →</a>
-          <a href="#components" class="btn btn-secondary">Try CatCSS →</a>
+        <div class="header-content">
+          <div class="logo">
+            <img src="assets/logo.png" alt="CatCSS Logo" />
+          </div>
+          <nav class="nav">
+            <a href="#getting-started">Getting Started</a>
+            <a href="#components">Components</a>
+            <a href="#customization">Customization</a>
+            <a href="#api">API Reference</a>
+          </nav>
         </div>
       </div>
-    </section>
+    </header>
+    <!-- Sección principal -->
+    <main class="docs-main">
+      <section class="hero">
+        <div class="container">
+          <h1>CatCSS Documentation</h1>
+          <p>
+            A lightweight, modular, and customizable CSS framework to build modern web interfaces.
+          </p>
+          <div class="hero-buttons">
+            <a href="#getting-started" class="btn btn-primary">Get Started →</a>
+            <a href="#components" class="btn btn-secondary">Try CatCSS →</a>
+          </div>
+        </div>
+      </section>
 
-    <!-- Bloque de información -->
-    <section class="announcement">
-      <div class="container">
-        <p>CatCSS 2.0 is out now! Learn about <a href="#changelog">what's changed</a> in the release.</p>
-      </div>
-    </section>
+      <!-- Bloque de información -->
+      <section class="announcement">
+        <div class="container">
+          <p>
+            CatCSS 2.0 is out now! Learn about <a href="#changelog">what's changed</a> in the
+            release.
+          </p>
+        </div>
+      </section>
 
-    <!-- Getting Started -->
-    <section id="getting-started" class="section">
+      <!-- Getting Started -->
+      <section id="getting-started" class="section">
         <div class="container">
           <h2>Getting Started</h2>
           <div class="info-grid">
@@ -58,7 +63,7 @@
               <h3>Include CatCSS</h3>
               <p>Add the following line to your HTML file to include CatCSS:</p>
               <p class="code">
-                &lt;link rel="stylesheet"<br>
+                &lt;link rel="stylesheet"<br />
                 href="./node_modules/catcss/dist/catcss.css"&gt;
               </p>
             </div>
@@ -69,44 +74,42 @@
           </div>
         </div>
       </section>
-      
-      
 
-    <!-- Components -->
-    <section id="components" class="section">
-      <div class="container">
-        <h2>Components</h2>
-        <div class="info-grid">
-          <div>
-            <h3>Buttons</h3>
-            <p>Fully customizable buttons with hover effects and variants.</p>
-            <a href="#buttons">Learn More →</a>
-          </div>
-          <div>
-            <h3>Cards</h3>
-            <p>Modular card layouts with header, body, and footer options.</p>
-            <a href="#cards">Learn More →</a>
-          </div>
-          <div>
-            <h3>Modals</h3>
-            <p>Accessible and animated modal dialogs for your projects.</p>
-            <a href="#modals">Learn More →</a>
-          </div>
-          <div>
-            <h3>Grid System</h3>
-            <p>A 12-column responsive grid system with alignment utilities.</p>
-            <a href="#grid">Learn More →</a>
+      <!-- Components -->
+      <section id="components" class="section">
+        <div class="container">
+          <h2>Components</h2>
+          <div class="info-grid">
+            <div>
+              <h3>Buttons</h3>
+              <p>Fully customizable buttons with hover effects and variants.</p>
+              <a href="#buttons">Learn More →</a>
+            </div>
+            <div>
+              <h3>Cards</h3>
+              <p>Modular card layouts with header, body, and footer options.</p>
+              <a href="#cards">Learn More →</a>
+            </div>
+            <div>
+              <h3>Modals</h3>
+              <p>Accessible and animated modal dialogs for your projects.</p>
+              <a href="#modals">Learn More →</a>
+            </div>
+            <div>
+              <h3>Grid System</h3>
+              <p>A 12-column responsive grid system with alignment utilities.</p>
+              <a href="#grid">Learn More →</a>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <!-- Pie de página -->
-  <footer class="docs-footer">
-    <div class="container">
-      <p>&copy; 2024 CatCSS. Licensed under MIT.</p>
-    </div>
-  </footer>
-</body>
+    <!-- Pie de página -->
+    <footer class="docs-footer">
+      <div class="container">
+        <p>&copy; 2024 CatCSS. Licensed under MIT.</p>
+      </div>
+    </footer>
+  </body>
 </html>
