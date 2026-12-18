@@ -4,5 +4,7 @@
  * Licensed under MIT.
  */
 
+@layer cat-tokens, cat-base, cat-themes, cat-layout, cat-components, cat-utilities;
+
 @import url('./base/index.css');
-@import url('./themes/index.css');
+@import url('./themes/index.css') layer(cat-themes);
