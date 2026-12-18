@@ -1,0 +1,99 @@
+const { test, expect } = require('playwright/test');
+const { pathToFileURL } = require('node:url');
+const { resolve } = require('node:path');
+const local = (file) => pathToFileURL(resolve(file)).href;
+const start = local('examples/playground/index.html');
+function contrast([text, background]) {
+  function luminance(color) {
+    const [r, g, b] = color
+      .match(/[\d.]+/g)
+      .slice(0, 3)
+      .map((n) => Number(n) / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  const a = luminance(text),
+    b = luminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+test('Overview card stays readable when switching themes', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto(start);
+  const card = page.locator('[data-page="resumen"] .card');
+  for (const [mode, bg] of [
+    ['light', 'rgb(248, 249, 250)'],
+    ['dark', 'rgb(23, 32, 51)'],
+    ['light', 'rgb(248, 249, 250)'],
+    ['', 'rgb(23, 32, 51)'],
+  ]) {
+    await page.selectOption('#theme', mode);
+    await expect(card).toHaveCSS('background-color', bg);
+    for (const selector of ['.card-header', '.card-body p']) {
+      const colors = await card.evaluate(
+        (el, s) => [
+          getComputedStyle(el.querySelector(s)).color,
+          getComputedStyle(el).backgroundColor,
+        ],
+        selector,
+      );
+      expect(contrast(colors), mode + ' ' + selector).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});
+for (const [file, lang] of [
+  ['index', 'en'],
+  ['es', 'es'],
+]) {
+  test(lang + ' guide and all playground links', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+    await page.goto(local('docs/' + file + '.html'));
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    const urls = await page
+      .locator('#components a')
+      .evaluateAll((nodes) => nodes.map((a) => a.href));
+    expect(new Set(urls).size).toBe(18);
+    for (const url of urls) {
+      await page.goto(url);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator('.sheet:visible')).toHaveAttribute(
+        'data-page',
+        new URL(url).hash.slice(1),
+      );
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        url,
+      ).toBe(true);
+    }
+    expect(errors).toEqual([]);
+  });
+}
+test('Language switch keeps the active section', async ({ page }) => {
+  await page.goto(start + '#tarjetas');
+  await expect(page.locator('#title')).toHaveText('Cards');
+  await page.click('#language');
+  await expect(page.locator('#title')).toHaveText('Tarjetas');
+  await page.click('#language');
+  await expect(page.locator('#title')).toHaveText('Cards');
+});
+test('Keyboard opens the accordion and switches tabs', async ({ page }) => {
+  await page.goto(start + '#acordeon');
+  const headers = page.locator('.accordion-header');
+  await headers.first().press('Enter');
+  await expect(page.locator('.accordion-content').first()).toBeVisible();
+  await headers.last().press('Space');
+  await expect(page.locator('.accordion-content').first()).toBeHidden();
+  await expect(page.locator('.accordion-content').last()).toBeVisible();
+  await page.goto(start + '#tabs');
+  await page.locator('.tab').last().press('Enter');
+  await expect(page.locator('.tab-content:visible')).toHaveText('Visual styles');
+});
+test('Native example dialog closes with Escape', async ({ page }) => {
+  await page.goto(start + '#modal');
+  const trigger = page.getByRole('button', { name: 'Open dialog' });
+  await trigger.click();
+  await expect(page.locator('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog')).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
