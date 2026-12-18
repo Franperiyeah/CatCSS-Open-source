@@ -1,0 +1,6 @@
+/* CatCSS - Z-index tokens */
+
+:root {
+  --cat-z-navbar: 1000;
+  --cat-z-modal: 1001;
+}

@@ -1,0 +1,8 @@
+/* CatCSS - Breakpoint tokens */
+
+:root {
+  --cat-breakpoint-sm: 576px;
+  --cat-breakpoint-md: 768px;
+  --cat-breakpoint-lg: 992px;
+  --cat-breakpoint-xl: 1200px;
+}

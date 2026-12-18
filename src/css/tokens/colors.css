@@ -1,0 +1,26 @@
+/* CatCSS - Color tokens */
+
+:root {
+  /* Brand */
+  --cat-mint-400: #38d9bc;
+  --cat-teal-500: #008f78;
+
+  /* Semantic colors */
+  --cat-color-primary: #9ecaff;
+  --cat-color-secondary: #a8b6c8;
+  --cat-color-success: #a9dfbf;
+  --cat-color-danger: #f5b7b1;
+  --cat-color-warning: #f8d58a;
+  --cat-color-info: #a4ddee;
+
+  /* Neutral colors */
+  --cat-color-light: #f8f9fa;
+  --cat-color-dark: #6d757d;
+  --cat-color-background: #ffffff;
+  --cat-color-text: #4a4a4a;
+  --cat-color-muted: #e0e0e0;
+  --cat-color-highlight: #ffedcc;
+
+  /* Shadows */
+  --cat-color-shadow: rgb(0 0 0 / 10%);
+}

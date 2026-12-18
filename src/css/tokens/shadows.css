@@ -1,0 +1,7 @@
+/* CatCSS - Shadow tokens */
+
+:root {
+  --cat-box-shadow-sm: 0 2px 4px var(--cat-color-shadow);
+  --cat-box-shadow-md: 0 4px 6px var(--cat-color-shadow);
+  --cat-box-shadow-lg: 0 6px 8px var(--cat-color-shadow);
+}

@@ -1,0 +1,7 @@
+/* CatCSS - Transition tokens */
+
+:root {
+  --cat-transition-fast: 0.2s ease-in-out;
+  --cat-transition-medium: 0.3s ease-in-out;
+  --cat-transition-slow: 0.5s ease-in-out;
+}
