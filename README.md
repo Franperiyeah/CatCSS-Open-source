@@ -1,48 +1,76 @@
-# CatCSS
+<p align="center">
+  <img src="./docs/assets/catcss.svg" width="88" alt="" />
+</p>
 
-> A lightweight, modular, responsive, accessible, and customizable CSS framework.
+<h1 align="center">CatCSS</h1>
 
-CatCSS is designed to be simple yet powerful, providing developers with a modular toolkit for building responsive and accessible web applications. With a minimal footprint, CatCSS ensures your websites remain fast and efficient while offering extensive customization options.
+<p align="center">Build a responsive page with one stylesheet. Add JavaScript for tabs and accordions.</p>
 
----
+**English** · [Español](./README.es.md) · [npm](https://www.npmjs.com/package/catcss) · [Report an issue](https://github.com/Franperiyeah/CatCSS-Open-source/issues)
 
-## Features
+## Choose a version
 
-- **Lightweight**: Minimal CSS footprint to keep your websites fast.
-- **Modular**: Include only the components you need.
-- **Responsive**: Built with mobile-first principles and breakpoints.
-- **Accessible**: Designed following web accessibility best practices.
-- **Customizable**: Fully customizable via CSS variables.
+**1.1.0 on npm** is the published release. **2.0 on `develop`** is a work in progress. The examples below use 2.0. Class names and theme support may still change.
 
----
-
-## Components
-
-### **Base**
-
-- **Reset.css**: Normalizes styles across browsers.
-- **Colors.css**: CSS variables for colors, typography, spacing, borders, and shadows.
-
-### **Components**
-
-- **Buttons**: Fully customizable buttons with hover effects.
-- **Cards**: Modular card layouts with header, body, footer, and image options.
-- **Modals**: Pop-up components with accessibility and animations.
-- **Alerts**: Contextual alert messages with dismissible functionality.
-- **Lists**: Styled lists (basic, numbered, icons, horizontal).
-- **Navbar**: Flexible and responsive navigation bars.
-- **Breadcrumbs**: Navigation hierarchy with active states.
-
-### **Layout**
-
-- **Grid**: A 12-column responsive grid system with alignment and distribution utilities.
-
----
-
-## Installation
-
-You can install CatCSS using npm:
-
-```bash
-npm install catcss
+```sh
+npm install catcss@1.1.0
 ```
+
+For 1.1.0, import the stylesheet with your bundler `import 'catcss/dist/catcss.css';`
+
+## Try 2.0 locally
+
+Clone the development branch, then open `docs/index.html` or `examples/playground/index.html` in your browser. The compiled files are included.
+
+```sh
+git clone --branch develop https://github.com/Franperiyeah/CatCSS-Open-source.git
+cd CatCSS-Open-source
+```
+
+Save this as `demo.html` at the repository root. The card uses the system theme. Add `data-cat-theme="dark"` or `data-cat-theme="light"` to `<html>` to override it.
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CatCSS</title>
+    <link rel="stylesheet" href="./dist/catcss.min.css" />
+  </head>
+  <body>
+    <main class="cat-p-lg">
+      <article class="card">
+        <h1 class="card-header">First steps</h1>
+        <a href="./examples/playground/index.html#tarjetas">Explore cards</a>
+      </article>
+    </main>
+  </body>
+</html>
+```
+
+## Pick one stylesheet
+
+| File in `dist/`            | Includes                                                  |
+| -------------------------- | --------------------------------------------------------- |
+| `catcss.min.css`           | Core, 12-column grid, 13 components and 92 utilities      |
+| `catcss-core.min.css`      | Design tokens, reset, typography, focus styles and themes |
+| `catcss-utilities.min.css` | Standalone utilities with spacing and typography tokens   |
+
+For tabs and accordions, add `<script defer src="./dist/catcss.min.js"></script>`. The mobile menu and dialog demos supply their own behavior.
+
+The [guide](./docs/index.html) and [18 examples](./examples/playground/index.html) are HTML files. Open them locally to interact with them.
+
+## Contribute
+
+Use Node.js and npm. Edit `src/`, then regenerate `dist/`.
+
+```sh
+npm ci
+npm run check
+npm run build:report
+```
+
+Prettier and Stylelint check formatting and CSS rules. Test contrast in both themes and navigate with the keyboard. Known gaps include pastel button contrast, arrow keys in tabs and hover-only tooltips.
+
+**License** · MIT · Fran Santaclara

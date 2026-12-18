@@ -1,0 +1,215 @@
+const catalog = [
+  [
+    'Home',
+    'resumen',
+    'Overview',
+    'Try the local build. Switch themes and copy the HTML. Components still use their original class names.',
+    `<article class="card">
+  <header class="card-header">CatCSS · Quick start</header>
+  <div class="card-body">
+    <p>Combine a card with spacing and alignment utilities.</p>
+    <div class="cat-flex cat-gap-sm cat-flex-wrap">
+      <a class="btn btn-primary" href="#botones">View buttons</a>
+      <a class="btn btn-secondary" href="#grid">Explore grid</a>
+    </div>
+  </div>
+</article>`,
+  ],
+  [
+    'Foundations',
+    'colores',
+    'Colors',
+    'Computed values in this browser. Switch themes to compare.',
+    '',
+  ],
+  [
+    'Foundations',
+    'tipografia',
+    'Typography',
+    'Compare heading sizes and text styles.',
+    `<h2>Section title</h2>
+<h3>Subheading</h3>
+<p>A paragraph with <strong>emphasis</strong> and a <a href="#colores">link to the palette</a>.</p>`,
+  ],
+  [
+    'Foundations',
+    'espaciado',
+    'Spacing',
+    'All five sizes use the framework spacing tokens.',
+    ['xs', 'sm', 'md', 'lg', 'xl']
+      .map(
+        (s) =>
+          '<div class="cat-p-' +
+          s +
+          '" style="border:1px dashed currentColor">cat-p-' +
+          s +
+          '</div>',
+      )
+      .join('\n'),
+  ],
+  [
+    'Foundations',
+    'temas',
+    'Themes',
+    'The menu changes data-cat-theme. System removes the attribute.',
+    `<div class="cat-p-lg" style="background:var(--cat-color-surface)">
+  Text on a themed surface.
+  <a href="#colores">View colors</a>
+</div>`,
+  ],
+  [
+    'Layout',
+    'grid',
+    'Grid',
+    'Two columns spanning 4 and 8 units. Dashed borders show their edges.',
+    `<div class="grid">
+  <div class="grid-col-4" style="outline:1px dashed">4 / 12</div>
+  <div class="grid-col-8" style="outline:1px dashed">8 / 12</div>
+</div>`,
+  ],
+  [
+    'Layout',
+    'utilidades',
+    'Utilities',
+    'Flexbox, spacing and alignment with semantic utilities.',
+    `<div class="cat-flex cat-justify-between cat-items-center cat-gap-md">
+  <strong>Project status</strong>
+  <span class="badge success">Active</span>
+</div>`,
+  ],
+  [
+    'Components',
+    'botones',
+    'Buttons',
+    'Compare default, hover and focus states. These buttons are for display only.',
+    `<div class="cat-flex cat-gap-sm cat-flex-wrap">
+  <button class="btn btn-primary">Primary</button>
+  <button class="btn btn-secondary">Secondary</button>
+  <button class="btn" disabled>Disabled</button>
+</div>`,
+  ],
+  [
+    'Components',
+    'tarjetas',
+    'Cards',
+    'Header, body and footer of a card.',
+    `<article class="card">
+  <header class="card-header">Release notes</header>
+  <div class="card-body">New spacing utilities.</div>
+  <footer class="card-footer">CatCSS 2.0</footer>
+</article>`,
+  ],
+  [
+    'Components',
+    'formularios',
+    'Forms',
+    'Use Tab to test focus. This form sends no data.',
+    `<form onsubmit="return false">
+  <label for="mail">Email</label>
+  <input id="mail" type="email" placeholder="name@example.com">
+  <label for="message">Message</label>
+  <textarea id="message" rows="3"></textarea>
+</form>`,
+  ],
+  [
+    'Components',
+    'avisos',
+    'Alerts and badges',
+    'Check contrast in both themes.',
+    `<div class="alert alert-success">Changes saved</div>
+<div class="alert alert-danger">Unable to save</div>
+<span class="badge warning">Pending</span>
+<span class="badge info">Information</span>`,
+  ],
+  [
+    'Components',
+    'listas',
+    'Lists',
+    'A compact list of three items.',
+    `<ul class="list list-compact">
+  <li class="list-item">Core</li>
+  <li class="list-item">Utilities</li>
+  <li class="list-item">Components</li>
+</ul>`,
+  ],
+  [
+    'Components',
+    'navegacion',
+    'Navigation',
+    'The mobile menu uses a handler included in the example HTML.',
+    `<nav class="navbar" aria-label="Demo">
+  <strong class="navbar-logo">CatCSS</strong>
+  <button class="navbar-toggle" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.nextElementSibling.classList.toggle('show'))">Menu</button>
+  <ul class="navbar-menu">
+    <li><a class="navbar-item" href="#grid">Grid</a></li>
+    <li><a class="navbar-item" href="#listas">Lists</a></li>
+  </ul>
+</nav>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a class="breadcrumb-item" href="#resumen">Home</a>
+  <span aria-current="page">Navigation</span>
+</nav>`,
+  ],
+  [
+    'Interaction',
+    'acordeon',
+    'Accordion',
+    'Requires catcss.js. The accordion does not yet update aria-expanded.',
+    `<div class="accordion">
+  <div class="accordion-item">
+    <button class="accordion-header">What does Core include?</button>
+    <div class="accordion-content">Tokens, base styles and themes.</div>
+  </div>
+  <div class="accordion-item">
+    <button class="accordion-header">Do I need JavaScript?</button>
+    <div class="accordion-content">Only for interactive components.</div>
+  </div>
+</div>`,
+  ],
+  [
+    'Interaction',
+    'tabs',
+    'Tabs',
+    'Requires catcss.js. Arrow key navigation is still pending.',
+    `<div class="tabs">
+  <button class="tab active">HTML</button>
+  <button class="tab">CSS</button>
+</div>
+<div class="tab-content active">Document structure</div>
+<div class="tab-content">Visual styles</div>`,
+  ],
+  [
+    'Interaction',
+    'modal',
+    'Modal',
+    'This example uses a native dialog with CatCSS styles. Press Escape to close.',
+    `<button onclick="document.getElementById('demo-dialog').showModal()">Open dialog</button>
+<dialog id="demo-dialog" aria-labelledby="modal-heading" style="padding:0;border:0">
+  <div class="modal-header" id="modal-heading">Preview</div>
+  <div class="modal-body">This is a native browser dialog.</div>
+  <div class="modal-footer">
+    <button onclick="this.closest('dialog').close()">Close</button>
+  </div>
+</dialog>`,
+  ],
+  [
+    'Interaction',
+    'tooltip',
+    'Tooltip',
+    'This component currently requires a pointer. Compare with Tab navigation.',
+    `<button class="tooltip" aria-describedby="hint">More information
+  <span class="tooltip-text" id="hint" role="tooltip">Contextual help</span>
+</button>`,
+  ],
+  [
+    'Interaction',
+    'accesibilidad',
+    'Accessibility',
+    'Press Tab to reveal the link. Enable reduced motion in your system to test the spinner.',
+    `<a class="cat-sr-only" href="#resumen">Back to the start</a>
+<div role="status">
+  <span class="spinner" aria-hidden="true"></span>
+  Loading…
+</div>`,
+  ],
+];

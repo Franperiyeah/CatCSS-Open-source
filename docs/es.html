@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CatCSS · Guía</title>
+    <link rel="icon" href="assets/catcss.svg" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="en" href="index.html" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong><img src="assets/catcss.svg" alt="" width="34" />CatCSS</strong
+        ><a lang="en" href="index.html">English</a> <b>Español</b>
+      </nav>
+    </header>
+    <main>
+      <small>02 / GUÍA DE DESARROLLO</small>
+      <h1>Tu primera página con CatCSS</h1>
+      <p>
+        Prueba una tarjeta, cambia el tema y examina el HTML. Los ejemplos usan la rama de
+        desarrollo de la versión 2.0. En npm está publicada la 1.1.0.
+      </p>
+      <a class="cta" href="../examples/playground/es.html">Abrir playground →</a>
+      <section id="getting-started">
+        <h2>Empieza con una hoja de estilos</h2>
+        <p>
+          Crea <code>demo.html</code> en la raíz del repositorio. Enlaza la hoja completa en la
+          cabecera y coloca la tarjeta en el cuerpo.
+        </p>
+        <pre
+          tabindex="0"
+        ><code>&lt;link rel="stylesheet" href="./dist/catcss.min.css" /&gt;</code></pre>
+        <pre tabindex="0"><code>&lt;article class="card cat-p-lg"&gt;
+  &lt;h2 class="card-header"&gt;CatCSS&lt;/h2&gt;
+  &lt;p class="card-body"&gt;Mi primera tarjeta&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+        <p>
+          Para cargar solo los estilos base, usa <code>catcss-core.min.css</code>. Para añadir
+          utilidades sin el reset global, usa <code>catcss-utilities.min.css</code>.
+        </p>
+      </section>
+      <section id="customization">
+        <h2>Personaliza el tema</h2>
+        <p>
+          Omite el atributo para seguir el tema del sistema o usa <code>light</code> u
+          <code>dark</code>. Cambia el espaciado después de la hoja de estilos para ajustar todos
+          los elementos con <code>cat-p-lg</code>.
+        </p>
+        <pre tabindex="0"><code>&lt;html lang="es" data-cat-theme="dark"&gt;</code></pre>
+        <pre tabindex="0"><code>:root {
+  --cat-spacing-lg: 2rem;
+}</code></pre>
+      </section>
+      <section id="components">
+        <h2>Explora los 18 ejemplos</h2>
+        <ul>
+          <li><a href="../examples/playground/es.html#resumen">Vista general</a></li>
+          <li><a href="../examples/playground/es.html#colores">Colores</a></li>
+          <li><a href="../examples/playground/es.html#tipografia">Tipografía</a></li>
+          <li><a href="../examples/playground/es.html#espaciado">Espaciado</a></li>
+          <li><a href="../examples/playground/es.html#temas">Temas</a></li>
+          <li><a href="../examples/playground/es.html#grid">Grid</a></li>
+          <li><a href="../examples/playground/es.html#utilidades">Utilidades</a></li>
+          <li><a href="../examples/playground/es.html#botones">Botones</a></li>
+          <li><a href="../examples/playground/es.html#tarjetas">Tarjetas</a></li>
+          <li><a href="../examples/playground/es.html#formularios">Formularios</a></li>
+          <li><a href="../examples/playground/es.html#avisos">Alertas e insignias</a></li>
+          <li><a href="../examples/playground/es.html#listas">Listas</a></li>
+          <li><a href="../examples/playground/es.html#navegacion">Navegación</a></li>
+          <li><a href="../examples/playground/es.html#acordeon">Acordeón</a></li>
+          <li><a href="../examples/playground/es.html#tabs">Pestañas</a></li>
+          <li><a href="../examples/playground/es.html#modal">Modal</a></li>
+          <li><a href="../examples/playground/es.html#tooltip">Tooltip</a></li>
+          <li><a href="../examples/playground/es.html#accesibilidad">Accesibilidad</a></li>
+        </ul>
+      </section>
+      <section id="api">
+        <h2>Interacción y accesibilidad</h2>
+        <p>
+          Carga el script una vez para activar pestañas y acordeones. El menú móvil y el diálogo
+          usan código del ejemplo.
+        </p>
+        <pre
+          tabindex="0"
+        ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+        <p>
+          Revisa la navegación por teclado y el contraste en ambos temas. Las pestañas aún no
+          admiten las flechas y los tooltips requieren un puntero.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

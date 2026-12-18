@@ -1,115 +1,95 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CatCSS Documentation</title>
-    <link rel="stylesheet" href="styles/catcss.css" />
-    <link rel="stylesheet" href="styles/docs.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CatCSS · Guide</title>
+    <link rel="icon" href="assets/catcss.svg" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="es" href="es.html" />
   </head>
   <body>
-    <!-- Encabezado -->
-    <header class="docs-header">
-      <div class="container">
-        <div class="header-content">
-          <div class="logo">
-            <img src="assets/logo.png" alt="CatCSS Logo" />
-          </div>
-          <nav class="nav">
-            <a href="#getting-started">Getting Started</a>
-            <a href="#components">Components</a>
-            <a href="#customization">Customization</a>
-            <a href="#api">API Reference</a>
-          </nav>
-        </div>
-      </div>
+    <header>
+      <nav>
+        <strong><img src="assets/catcss.svg" alt="" width="34" />CatCSS</strong><b>English</b>
+        <a lang="es" href="es.html">Español</a>
+      </nav>
     </header>
-    <!-- Sección principal -->
-    <main class="docs-main">
-      <section class="hero">
-        <div class="container">
-          <h1>CatCSS Documentation</h1>
-          <p>
-            A lightweight, modular, and customizable CSS framework to build modern web interfaces.
-          </p>
-          <div class="hero-buttons">
-            <a href="#getting-started" class="btn btn-primary">Get Started →</a>
-            <a href="#components" class="btn btn-secondary">Try CatCSS →</a>
-          </div>
-        </div>
+    <main>
+      <small>02 / DEVELOPMENT GUIDE</small>
+      <h1>Your first CatCSS page</h1>
+      <p>
+        Try a card, change its theme and inspect the HTML. These examples use the 2.0 development
+        branch. The version on npm is 1.1.0.
+      </p>
+      <a class="cta" href="../examples/playground/index.html">Open playground →</a>
+      <section id="getting-started">
+        <h2>Start with one stylesheet</h2>
+        <p>
+          Create <code>demo.html</code> in the repository root. Link the full stylesheet in the head
+          and place the card inside the body.
+        </p>
+        <pre
+          tabindex="0"
+        ><code>&lt;link rel="stylesheet" href="./dist/catcss.min.css" /&gt;</code></pre>
+        <pre tabindex="0"><code>&lt;article class="card cat-p-lg"&gt;
+  &lt;h2 class="card-header"&gt;CatCSS&lt;/h2&gt;
+  &lt;p class="card-body"&gt;My first card&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+        <p>
+          For base styles only, use <code>catcss-core.min.css</code>. To add utilities without the
+          global reset, use <code>catcss-utilities.min.css</code>.
+        </p>
       </section>
-
-      <!-- Bloque de información -->
-      <section class="announcement">
-        <div class="container">
-          <p>
-            CatCSS 2.0 is out now! Learn about <a href="#changelog">what's changed</a> in the
-            release.
-          </p>
-        </div>
+      <section id="customization">
+        <h2>Customize the theme</h2>
+        <p>
+          Omit the theme attribute to follow the system, or set it to <code>light</code> or
+          <code>dark</code>. Override the spacing after the stylesheet to change every
+          <code>cat-p-lg</code>.
+        </p>
+        <pre tabindex="0"><code>&lt;html lang="en" data-cat-theme="dark"&gt;</code></pre>
+        <pre tabindex="0"><code>:root {
+  --cat-spacing-lg: 2rem;
+}</code></pre>
       </section>
-
-      <!-- Getting Started -->
-      <section id="getting-started" class="section">
-        <div class="container">
-          <h2>Getting Started</h2>
-          <div class="info-grid">
-            <div>
-              <h3>Install via npm</h3>
-              <p>Install CatCSS using npm:</p>
-              <p class="code">npm install catcss</p>
-            </div>
-            <div>
-              <h3>Include CatCSS</h3>
-              <p>Add the following line to your HTML file to include CatCSS:</p>
-              <p class="code">
-                &lt;link rel="stylesheet"<br />
-                href="./node_modules/catcss/dist/catcss.css"&gt;
-              </p>
-            </div>
-            <div>
-              <h3>Start Building</h3>
-              <p>Use CatCSS components to design your UI efficiently and with minimal effort.</p>
-            </div>
-          </div>
-        </div>
+      <section id="components">
+        <h2>Browse all 18 examples</h2>
+        <ul>
+          <li><a href="../examples/playground/index.html#resumen">Overview</a></li>
+          <li><a href="../examples/playground/index.html#colores">Colors</a></li>
+          <li><a href="../examples/playground/index.html#tipografia">Typography</a></li>
+          <li><a href="../examples/playground/index.html#espaciado">Spacing</a></li>
+          <li><a href="../examples/playground/index.html#temas">Themes</a></li>
+          <li><a href="../examples/playground/index.html#grid">Grid</a></li>
+          <li><a href="../examples/playground/index.html#utilidades">Utilities</a></li>
+          <li><a href="../examples/playground/index.html#botones">Buttons</a></li>
+          <li><a href="../examples/playground/index.html#tarjetas">Cards</a></li>
+          <li><a href="../examples/playground/index.html#formularios">Forms</a></li>
+          <li><a href="../examples/playground/index.html#avisos">Alerts and badges</a></li>
+          <li><a href="../examples/playground/index.html#listas">Lists</a></li>
+          <li><a href="../examples/playground/index.html#navegacion">Navigation</a></li>
+          <li><a href="../examples/playground/index.html#acordeon">Accordion</a></li>
+          <li><a href="../examples/playground/index.html#tabs">Tabs</a></li>
+          <li><a href="../examples/playground/index.html#modal">Modal</a></li>
+          <li><a href="../examples/playground/index.html#tooltip">Tooltip</a></li>
+          <li><a href="../examples/playground/index.html#accesibilidad">Accessibility</a></li>
+        </ul>
       </section>
-
-      <!-- Components -->
-      <section id="components" class="section">
-        <div class="container">
-          <h2>Components</h2>
-          <div class="info-grid">
-            <div>
-              <h3>Buttons</h3>
-              <p>Fully customizable buttons with hover effects and variants.</p>
-              <a href="#buttons">Learn More →</a>
-            </div>
-            <div>
-              <h3>Cards</h3>
-              <p>Modular card layouts with header, body, and footer options.</p>
-              <a href="#cards">Learn More →</a>
-            </div>
-            <div>
-              <h3>Modals</h3>
-              <p>Accessible and animated modal dialogs for your projects.</p>
-              <a href="#modals">Learn More →</a>
-            </div>
-            <div>
-              <h3>Grid System</h3>
-              <p>A 12-column responsive grid system with alignment utilities.</p>
-              <a href="#grid">Learn More →</a>
-            </div>
-          </div>
-        </div>
+      <section id="api">
+        <h2>Interaction and accessibility</h2>
+        <p>
+          Load this script once for tabs and accordions. The mobile menu and dialog use example
+          code.
+        </p>
+        <pre
+          tabindex="0"
+        ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+        <p>
+          Check keyboard navigation and contrast in both themes. Tabs still lack arrow key support
+          and tooltips require a pointer.
+        </p>
       </section>
     </main>
-
-    <!-- Pie de página -->
-    <footer class="docs-footer">
-      <div class="container">
-        <p>&copy; 2024 CatCSS. Licensed under MIT.</p>
-      </div>
-    </footer>
   </body>
 </html>

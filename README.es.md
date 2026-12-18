@@ -1,0 +1,76 @@
+<p align="center">
+  <img src="./docs/assets/catcss.svg" width="88" alt="" />
+</p>
+
+<h1 align="center">CatCSS</h1>
+
+<p align="center">Crea una página adaptable con una hoja de estilos. Añade JavaScript para las pestañas y los acordeones.</p>
+
+[English](./README.md) · **Español** · [npm](https://www.npmjs.com/package/catcss) · [Comunicar un problema](https://github.com/Franperiyeah/CatCSS-Open-source/issues)
+
+## Elige una versión
+
+**1.1.0 en npm** es la versión publicada. **2.0 en `develop`** está en desarrollo. Los ejemplos de esta guía usan la 2.0. Las clases y los temas aún pueden cambiar.
+
+```sh
+npm install catcss@1.1.0
+```
+
+Para usar 1.1.0 con un empaquetador, importa la hoja de estilos `import 'catcss/dist/catcss.css';`
+
+## Prueba la versión 2.0 en local
+
+Clona la rama de desarrollo y abre `docs/es.html` o `examples/playground/es.html` en el navegador. Los archivos compilados ya están incluidos.
+
+```sh
+git clone --branch develop https://github.com/Franperiyeah/CatCSS-Open-source.git
+cd CatCSS-Open-source
+```
+
+Guarda este ejemplo como `demo.html` en la raíz del repositorio. La tarjeta respeta el tema del sistema. Para fijar el tema, añade `data-cat-theme="dark"` o `data-cat-theme="light"` a `<html>`.
+
+```html
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CatCSS</title>
+    <link rel="stylesheet" href="./dist/catcss.min.css" />
+  </head>
+  <body>
+    <main class="cat-p-lg">
+      <article class="card">
+        <h1 class="card-header">Primeros pasos</h1>
+        <a href="./examples/playground/es.html#tarjetas">Explorar tarjetas</a>
+      </article>
+    </main>
+  </body>
+</html>
+```
+
+## Elige una hoja de estilos
+
+| Archivo en `dist/`         | Contenido                                                         |
+| -------------------------- | ----------------------------------------------------------------- |
+| `catcss.min.css`           | Core, grid de 12 columnas, 13 componentes y 92 utilidades         |
+| `catcss-core.min.css`      | Variables de diseño, reset, tipografía, foco y temas              |
+| `catcss-utilities.min.css` | Utilidades independientes con variables de espaciado y tipografía |
+
+Para las pestañas y los acordeones, añade `<script defer src="./dist/catcss.min.js"></script>`. Los ejemplos de menú móvil y diálogo incluyen su propio código de interacción.
+
+La [guía](./docs/es.html) y los [18 ejemplos](./examples/playground/es.html) son archivos HTML. Ábrelos en local para interactuar con ellos.
+
+## Contribuir
+
+Usa Node.js y npm. Edita `src/` y vuelve a generar `dist/`.
+
+```sh
+npm ci
+npm run check
+npm run build:report
+```
+
+Prettier y Stylelint comprueban el formato y las reglas de CSS. Revisa el contraste en ambos temas y prueba la navegación con teclado. Quedan pendientes el contraste de los botones pastel, las flechas en pestañas y los tooltips que solo aparecen al pasar el puntero.
+
+**Licencia** · MIT · Fran Santaclara

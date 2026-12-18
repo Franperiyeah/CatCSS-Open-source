@@ -213,3 +213,19 @@
 #main:focus {
   outline: none;
 }
+#bar a {
+  color: var(--accent);
+}
+#bar .guide {
+  text-decoration: none;
+  color: var(--ink);
+}
+#language {
+  margin-left: auto;
+}
+#bar label {
+  margin-left: 0;
+}
+#bar {
+  flex-wrap: wrap;
+}
