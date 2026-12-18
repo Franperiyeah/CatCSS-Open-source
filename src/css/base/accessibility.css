@@ -1,0 +1,12 @@
+/* CatCSS - Accessibility */
+
+:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

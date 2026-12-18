@@ -71,3 +71,9 @@
 .modal-overlay.show {
   display: block;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .modal {
+    animation: none;
+  }
+}
