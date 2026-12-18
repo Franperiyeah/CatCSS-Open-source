@@ -1,29 +1,37 @@
 {
   "name": "catcss",
   "version": "1.1.0",
-  "description": "A lightwieght, modular, and customizable css framework.",
-  "main": "dist/catcss.css",
-  "directories": {
-    "doc": "docs"
-  },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "description": "A lightweight, modular, and customizable CSS framework.",
+  "author": "Fran Santaclara",
+  "license": "MIT",
+  "homepage": "https://github.com/Franperiyeah/CatCSS-Open-source#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Franperiyeah/CatCSS-Open-source.git"
   },
-  "keywords": [
-    "css",
-    "framework",
-    "responsive",
-    "modular",
-    "lightweight"
-  ],
-  "author": "Fran Santaclara",
-  "license": "MIT",
   "bugs": {
     "url": "https://github.com/Franperiyeah/CatCSS-Open-source/issues"
   },
-  "homepage": "https://github.com/Franperiyeah/CatCSS-Open-source#readme"
+  "main": "dist/catcss.css",
+  "style": "dist/catcss.css",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "pack:check": "npm pack --dry-run --ignore-scripts"
+  },
+  "keywords": [
+    "catcss",
+    "css",
+    "css-framework",
+    "framework",
+    "responsive",
+    "modular",
+    "lightweight",
+    "customizable",
+    "frontend",
+    "ui",
+    "components"
+  ]
 }
