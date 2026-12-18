@@ -19,8 +19,10 @@
     "src"
   ],
   "scripts": {
-    "pack:check": "npm pack --dry-run --ignore-scripts"
-  },
+  "format": "prettier --write .",
+  "format:check": "prettier --check .",
+  "pack:check": "npm pack --dry-run --ignore-scripts"
+},
   "keywords": [
     "catcss",
     "css",
@@ -33,5 +35,8 @@
     "frontend",
     "ui",
     "components"
-  ]
+  ],
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
 }

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Distribution
+dist/
+
+# Documentation builds
+docs/dist/
+docs/.astro/
+
+# Generated files
+package-lock.json
+*.min.css
+*.min.js
+*.map
+
+# Testing
+coverage/
+test-results/
+playwright-report/
+
+# Cache
+.cache/
