@@ -1,8 +1,8 @@
 /* Badge */
 .badge {
   display: inline-block;
-  font-size: 0.8rem;
-  font-weight: bold;
+  font-size: var(--cat-font-size-xs);
+  font-weight: var(--cat-font-weight-bold);
   padding: 0.2rem 0.5rem;
   color: var(--cat-color-on-primary);
   border-radius: 12px;

@@ -5,20 +5,20 @@
   padding: 1rem;
   border-radius: 4px;
   margin-bottom: 1rem;
-  font-size: 1rem;
+  font-size: var(--cat-font-size-base);
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
 .alert-icon {
-  font-size: 1.25rem;
+  font-size: var(--cat-font-size-xl);
 }
 
 .alert-close {
   color: inherit;
   margin-left: auto;
-  font-size: 1.25rem;
+  font-size: var(--cat-font-size-xl);
   cursor: pointer;
   background: none;
   border: none;

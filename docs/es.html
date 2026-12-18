@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>CatCSS · Guía</title>
     <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
     <link rel="stylesheet" href="styles/guide.css" />
     <link rel="alternate" hreflang="en" href="index.html" />
     <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../src/css/tokens/colors.css" />
+
     <script defer src="palette.js"></script>
   </head>
   <body>
@@ -31,6 +32,8 @@
       </p>
       <a class="cta" href="../examples/playground/es.html">Abrir playground →</a>
       <a class="palette-link" href="#palette">Paleta de colores</a>
+      <a class="palette-link" href="#semantic">Colores semánticos</a>
+      <a class="palette-link" href="#typography">Tipografía</a>
       <section id="getting-started">
         <h2>Empieza con una hoja de estilos</h2>
         <p>
@@ -144,6 +147,77 @@
         </p>
         <div id="palette-output" role="status"></div>
         <div id="scales"></div>
+      </section>
+      <section id="semantic">
+        <h2>Colores semánticos</h2>
+        <p>Combina cada fondo con su variable de texto. Las muestras siguen el tema del sistema.</p>
+        <div class="role-grid">
+          <div style="background: var(--cat-color-primary); color: var(--cat-color-on-primary)">
+            --cat-color-primary<br />--cat-color-on-primary
+          </div>
+          <div style="background: var(--cat-color-secondary); color: var(--cat-color-on-secondary)">
+            --cat-color-secondary<br />--cat-color-on-secondary
+          </div>
+          <div style="background: var(--cat-color-success); color: var(--cat-color-on-success)">
+            --cat-color-success<br />--cat-color-on-success
+          </div>
+          <div style="background: var(--cat-color-info); color: var(--cat-color-on-info)">
+            --cat-color-info<br />--cat-color-on-info
+          </div>
+          <div style="background: var(--cat-color-warning); color: var(--cat-color-on-warning)">
+            --cat-color-warning<br />--cat-color-on-warning
+          </div>
+          <div style="background: var(--cat-color-danger); color: var(--cat-color-on-danger)">
+            --cat-color-danger<br />--cat-color-on-danger
+          </div>
+        </div>
+        <a href="../examples/playground/es.html#colores">Comparar temas en el playground</a>
+      </section>
+      <section id="typography">
+        <h2>Tipografía</h2>
+        <p>
+          CatCSS usa las fuentes del sistema. Los cinco primeros tamaños emplean rem. Los tres
+          mayores se adaptan al ancho de pantalla dentro de los límites indicados. Los encabezados
+          h1 a h6 van de 4xl a base.
+        </p>
+        <div class="type-scale">
+          <div>
+            <span class="cat-text-4xl">Lee a tu ritmo</span
+            ><code>.cat-text-4xl<br />2rem – 2.75rem</code>
+          </div>
+          <div>
+            <span class="cat-text-3xl">Lee a tu ritmo</span
+            ><code>.cat-text-3xl<br />1.625rem – 2rem</code>
+          </div>
+          <div>
+            <span class="cat-text-2xl">Lee a tu ritmo</span
+            ><code>.cat-text-2xl<br />1.375rem – 1.625rem</code>
+          </div>
+          <div>
+            <span class="cat-text-xl">Lee a tu ritmo</span><code>.cat-text-xl<br />1.25rem</code>
+          </div>
+          <div>
+            <span class="cat-text-lg">Lee a tu ritmo</span><code>.cat-text-lg<br />1.125rem</code>
+          </div>
+          <div>
+            <span class="cat-text-base">Lee a tu ritmo</span><code>.cat-text-base<br />1rem</code>
+          </div>
+          <div>
+            <span class="cat-text-sm">Lee a tu ritmo</span><code>.cat-text-sm<br />0.875rem</code>
+          </div>
+          <div>
+            <span class="cat-text-xs">Lee a tu ritmo</span><code>.cat-text-xs<br />0.8125rem</code>
+          </div>
+        </div>
+        <p>
+          Usa la distribución completa para dar tamaño a los encabezados o Utilities para aplicar
+          las clases por separado.
+        </p>
+        <pre tabindex="0"><code>&lt;h2&gt;Lee a tu ritmo&lt;/h2&gt;
+&lt;p class="cat-text-lg cat-leading-relaxed"&gt;Un párrafo más grande con espacio entre líneas.&lt;/p&gt;
+&lt;p class="cat-text-sm cat-text-semibold"&gt;Tiempo de lectura · 3 min&lt;/p&gt;
+&lt;code class="cat-text-mono"&gt;--cat-font-size-lg&lt;/code&gt;</code></pre>
+        <a href="../examples/playground/es.html#tipografia">Copiar el ejemplo</a>
       </section>
     </main>
   </body>

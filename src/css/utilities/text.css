@@ -15,3 +15,51 @@
 .cat-text-bold {
   font-weight: var(--cat-font-weight-bold);
 }
+
+.cat-text-xs {
+  font-size: var(--cat-font-size-xs);
+}
+
+.cat-text-sm {
+  font-size: var(--cat-font-size-sm);
+}
+
+.cat-text-base {
+  font-size: var(--cat-font-size-base);
+}
+
+.cat-text-lg {
+  font-size: var(--cat-font-size-lg);
+}
+
+.cat-text-xl {
+  font-size: var(--cat-font-size-xl);
+}
+
+.cat-text-2xl {
+  font-size: var(--cat-font-size-2xl);
+}
+
+.cat-text-3xl {
+  font-size: var(--cat-font-size-3xl);
+}
+
+.cat-text-4xl {
+  font-size: var(--cat-font-size-4xl);
+}
+
+.cat-text-medium {
+  font-weight: var(--cat-font-weight-medium);
+}
+
+.cat-text-semibold {
+  font-weight: var(--cat-font-weight-semibold);
+}
+
+.cat-text-mono {
+  font-family: var(--cat-font-mono);
+}
+
+.cat-leading-relaxed {
+  line-height: var(--cat-line-height-relaxed);
+}

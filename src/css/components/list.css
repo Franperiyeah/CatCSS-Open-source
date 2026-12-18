@@ -32,14 +32,14 @@
 }
 
 .list-icon .list-item-icon {
-  font-size: 1.5rem;
+  font-size: var(--cat-font-size-2xl);
   color: var(--cat-color-primary);
 }
 
 /* Listas compactas */
 .list-compact .list-item {
   padding: 0.25rem 0;
-  font-size: 0.875rem;
+  font-size: var(--cat-font-size-sm);
 }
 
 /* Listas horizontales */

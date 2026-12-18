@@ -160,3 +160,43 @@ for (const theme of ['light', 'dark']) {
     }
   });
 }
+
+for (const bundle of ['catcss', 'catcss-utilities']) {
+  test(bundle + ' type scale follows root size and viewport', async ({ page }) => {
+    const sizes = ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl', '4xl'];
+    await page.setContent(
+      '<main>' +
+        sizes.map((s) => '<div class="cat-text-' + s + '">CatCSS</div>').join('') +
+        '</main>',
+    );
+    await page.addStyleTag({ path: resolve('dist/' + bundle + '.css') });
+    const read = () =>
+      page
+        .locator('main div')
+        .evaluateAll((nodes) => nodes.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+    const normal = await read();
+    expect(normal.slice(0, 5)).toEqual([13, 14, 16, 18, 20]);
+    expect(normal.every((n, i) => i === 0 || n > normal[i - 1])).toBe(true);
+    const wide = page.viewportSize().width > 800;
+    await page.setViewportSize({ width: wide ? 375 : 1280, height: 800 });
+    const resized = await read();
+    for (const i of [5, 6, 7])
+      expect(wide ? normal[i] : resized[i]).toBeGreaterThan(wide ? resized[i] : normal[i]);
+    await page.addStyleTag({ content: 'html {font-size: 200%}' });
+    const large = await read();
+    expect(large[2]).toBe(32);
+    expect(large.every((n, i) => n > resized[i])).toBe(true);
+  });
+}
+test('Both guides show live typography and semantic colors', async ({ page }) => {
+  for (const file of ['index', 'es']) {
+    await page.goto(local('docs/' + file + '.html'));
+    await expect(page.locator('.type-scale span')).toHaveCount(8);
+    await expect(page.locator('.role-grid div')).toHaveCount(6);
+    await expect(page.locator('.type-scale .cat-text-lg')).toHaveCSS('font-size', '18px');
+    await page.addStyleTag({ content: 'html{font-size:200%}' });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  }
+});

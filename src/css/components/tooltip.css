@@ -20,7 +20,7 @@
   transform: translateX(-50%);
   opacity: 0;
   transition: opacity 0.3s ease-in-out;
-  font-size: 0.85rem;
+  font-size: var(--cat-font-size-sm);
 }
 
 .tooltip:hover .tooltip-text {

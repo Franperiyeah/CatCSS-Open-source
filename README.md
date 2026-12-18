@@ -49,13 +49,15 @@ Save this as `demo.html` at the repository root. The card uses the system theme.
 
 | File in `dist/`            | Includes                                                  |
 | -------------------------- | --------------------------------------------------------- |
-| `catcss.min.css`           | Core, 12-column grid, 13 components and 92 utilities      |
+| `catcss.min.css`           | Core, 12-column grid, 13 components and 104 utilities     |
 | `catcss-core.min.css`      | Design tokens, reset, typography, focus styles and themes |
 | `catcss-utilities.min.css` | Standalone utilities with spacing and typography tokens   |
 
 For tabs and accordions, add `<script defer src="./dist/catcss.min.js"></script>`. The mobile menu and dialog demos supply their own behavior.
 
 The [guide](./docs/index.html) and [18 examples](./examples/playground/index.html) are HTML files. Open them locally to interact with them.
+
+[Semantic colors](./docs/index.html#semantic) · [Typography](./docs/index.html#typography)
 
 ## Contribute
 

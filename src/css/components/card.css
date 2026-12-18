@@ -19,22 +19,22 @@
 
 /* Header, Body y Footer */
 .card-header {
-  font-size: 1.25rem;
-  font-weight: bold;
+  font-size: var(--cat-font-size-xl);
+  font-weight: var(--cat-font-weight-bold);
   margin-bottom: 0.5rem;
   border-bottom: 1px solid var(--cat-color-border);
   padding-bottom: 0.5rem;
 }
 
 .card-body {
-  font-size: 1rem;
+  font-size: var(--cat-font-size-base);
   color: inherit;
   margin-bottom: 1rem;
 }
 
 .card-footer {
   margin-top: 1rem;
-  font-size: 0.875rem;
+  font-size: var(--cat-font-size-sm);
   text-align: right;
   color: inherit;
   border-top: 1px solid var(--cat-color-border);
@@ -89,7 +89,7 @@
 /* Tarjetas compactas */
 .card-compact {
   padding: 0.5rem;
-  font-size: 0.875rem;
+  font-size: var(--cat-font-size-sm);
 }
 
 /* Tarjetas con texto centrado */

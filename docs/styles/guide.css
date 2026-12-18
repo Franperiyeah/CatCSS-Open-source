@@ -220,3 +220,32 @@ a:focus-visible {
     grid-template-columns: repeat(6, 1fr);
   }
 }
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.role-grid div {
+  padding: 16px;
+  border-radius: 8px;
+  font: 0.875rem/1.6 var(--cat-font-mono);
+  overflow-wrap: anywhere;
+}
+.type-scale > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.type-scale span {
+  font-family: var(--cat-font-family);
+  line-height: var(--cat-line-height-heading);
+  overflow-wrap: anywhere;
+}
+.type-scale code {
+  width: 205px;
+}

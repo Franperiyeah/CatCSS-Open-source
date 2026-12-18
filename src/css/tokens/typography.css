@@ -1,11 +1,21 @@
 /* CatCSS - Typography tokens */
-
 :root {
-  --cat-font-family: 'Arial', sans-serif;
-  --cat-font-size-sm: 14px;
-  --cat-font-size-base: 16px;
-  --cat-font-size-lg: 18px;
+  --cat-font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cat-font-mono: ui-monospace, consolas, monospace;
+  --cat-font-size-xs: 0.8125rem;
+  --cat-font-size-sm: 0.875rem;
+  --cat-font-size-base: 1rem;
+  --cat-font-size-lg: 1.125rem;
+  --cat-font-size-xl: 1.25rem;
+  --cat-font-size-2xl: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  --cat-font-size-3xl: clamp(1.625rem, 1.375rem + 1vw, 2rem);
+  --cat-font-size-4xl: clamp(2rem, 1.625rem + 1.5vw, 2.75rem);
   --cat-font-weight-light: 300;
   --cat-font-weight-regular: 400;
+  --cat-font-weight-medium: 500;
+  --cat-font-weight-semibold: 600;
   --cat-font-weight-bold: 700;
+  --cat-line-height-heading: 1.25;
+  --cat-line-height-body: 1.55;
+  --cat-line-height-relaxed: 1.75;
 }

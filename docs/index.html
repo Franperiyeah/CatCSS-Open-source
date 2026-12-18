@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>CatCSS · Guide</title>
     <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
     <link rel="stylesheet" href="styles/guide.css" />
     <link rel="alternate" hreflang="es" href="es.html" />
     <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../src/css/tokens/colors.css" />
+
     <script defer src="palette.js"></script>
   </head>
   <body>
@@ -32,6 +33,8 @@
       </p>
       <a class="cta" href="../examples/playground/index.html">Open playground →</a>
       <a class="palette-link" href="#palette">Color palette</a>
+      <a class="palette-link" href="#semantic">Semantic colors</a>
+      <a class="palette-link" href="#typography">Typography</a>
       <section id="getting-started">
         <h2>Start with one stylesheet</h2>
         <p>
@@ -145,6 +148,81 @@
         </p>
         <div id="palette-output" role="status"></div>
         <div id="scales"></div>
+      </section>
+      <section id="semantic">
+        <h2>Semantic colors</h2>
+        <p>
+          Pair each background with its matching text variable. These samples follow your system
+          theme.
+        </p>
+        <div class="role-grid">
+          <div style="background: var(--cat-color-primary); color: var(--cat-color-on-primary)">
+            --cat-color-primary<br />--cat-color-on-primary
+          </div>
+          <div style="background: var(--cat-color-secondary); color: var(--cat-color-on-secondary)">
+            --cat-color-secondary<br />--cat-color-on-secondary
+          </div>
+          <div style="background: var(--cat-color-success); color: var(--cat-color-on-success)">
+            --cat-color-success<br />--cat-color-on-success
+          </div>
+          <div style="background: var(--cat-color-info); color: var(--cat-color-on-info)">
+            --cat-color-info<br />--cat-color-on-info
+          </div>
+          <div style="background: var(--cat-color-warning); color: var(--cat-color-on-warning)">
+            --cat-color-warning<br />--cat-color-on-warning
+          </div>
+          <div style="background: var(--cat-color-danger); color: var(--cat-color-on-danger)">
+            --cat-color-danger<br />--cat-color-on-danger
+          </div>
+        </div>
+        <a href="../examples/playground/index.html#colores">Switch themes in the playground</a>
+      </section>
+      <section id="typography">
+        <h2>Typography</h2>
+        <p>
+          CatCSS uses system fonts. The first five sizes use rem. The three largest scale with the
+          viewport within the limits shown. Headings h1 through h6 use 4xl through base.
+        </p>
+        <div class="type-scale">
+          <div>
+            <span class="cat-text-4xl">Read at your own pace</span
+            ><code>.cat-text-4xl<br />2rem – 2.75rem</code>
+          </div>
+          <div>
+            <span class="cat-text-3xl">Read at your own pace</span
+            ><code>.cat-text-3xl<br />1.625rem – 2rem</code>
+          </div>
+          <div>
+            <span class="cat-text-2xl">Read at your own pace</span
+            ><code>.cat-text-2xl<br />1.375rem – 1.625rem</code>
+          </div>
+          <div>
+            <span class="cat-text-xl">Read at your own pace</span
+            ><code>.cat-text-xl<br />1.25rem</code>
+          </div>
+          <div>
+            <span class="cat-text-lg">Read at your own pace</span
+            ><code>.cat-text-lg<br />1.125rem</code>
+          </div>
+          <div>
+            <span class="cat-text-base">Read at your own pace</span
+            ><code>.cat-text-base<br />1rem</code>
+          </div>
+          <div>
+            <span class="cat-text-sm">Read at your own pace</span
+            ><code>.cat-text-sm<br />0.875rem</code>
+          </div>
+          <div>
+            <span class="cat-text-xs">Read at your own pace</span
+            ><code>.cat-text-xs<br />0.8125rem</code>
+          </div>
+        </div>
+        <p>Use the full bundle for automatic heading sizes or Utilities for individual classes.</p>
+        <pre tabindex="0"><code>&lt;h2&gt;Read at your own pace&lt;/h2&gt;
+&lt;p class="cat-text-lg cat-leading-relaxed"&gt;A larger paragraph with room between lines.&lt;/p&gt;
+&lt;p class="cat-text-sm cat-text-semibold"&gt;Reading time · 3 min&lt;/p&gt;
+&lt;code class="cat-text-mono"&gt;--cat-font-size-lg&lt;/code&gt;</code></pre>
+        <a href="../examples/playground/index.html#tipografia">Copy the example</a>
       </section>
     </main>
   </body>

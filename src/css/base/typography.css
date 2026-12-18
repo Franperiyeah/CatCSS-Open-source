@@ -2,14 +2,14 @@
 
 body {
   font-family: var(--cat-font-family, sans-serif);
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: var(--cat-font-size-base, 1rem);
+  line-height: var(--cat-line-height-body, 1.55);
   color: var(--cat-color-text, #4a4a4a);
   background-color: var(--cat-color-background, #ffffff);
 }
 
 :where(h1, h2, h3, h4, h5, h6) {
-  line-height: 1.25;
+  line-height: var(--cat-line-height-heading, 1.25);
   font-weight: var(--cat-font-weight-bold, 700);
 }
 
@@ -20,4 +20,32 @@ body {
 :where(a[href]) {
   text-decoration: underline;
   text-underline-offset: 0.18em;
+}
+
+:where(h1) {
+  font-size: var(--cat-font-size-4xl);
+}
+
+:where(h2) {
+  font-size: var(--cat-font-size-3xl);
+}
+
+:where(h3) {
+  font-size: var(--cat-font-size-2xl);
+}
+
+:where(h4) {
+  font-size: var(--cat-font-size-xl);
+}
+
+:where(h5) {
+  font-size: var(--cat-font-size-lg);
+}
+
+:where(h6) {
+  font-size: var(--cat-font-size-base);
+}
+
+:where(code, pre, kbd, samp) {
+  font-family: var(--cat-font-mono, monospace);
 }

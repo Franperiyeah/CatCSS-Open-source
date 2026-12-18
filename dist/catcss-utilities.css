@@ -15,13 +15,31 @@
 /* src/css/tokens/typography.css */
 @layer cat-tokens {
   :root {
-    --cat-font-family: "Arial", sans-serif;
-    --cat-font-size-sm: 14px;
-    --cat-font-size-base: 16px;
-    --cat-font-size-lg: 18px;
+    --cat-font-family:
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      sans-serif;
+    --cat-font-mono:
+      ui-monospace,
+      consolas,
+      monospace;
+    --cat-font-size-xs: 0.8125rem;
+    --cat-font-size-sm: 0.875rem;
+    --cat-font-size-base: 1rem;
+    --cat-font-size-lg: 1.125rem;
+    --cat-font-size-xl: 1.25rem;
+    --cat-font-size-2xl: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+    --cat-font-size-3xl: clamp(1.625rem, 1.375rem + 1vw, 2rem);
+    --cat-font-size-4xl: clamp(2rem, 1.625rem + 1.5vw, 2.75rem);
     --cat-font-weight-light: 300;
     --cat-font-weight-regular: 400;
+    --cat-font-weight-medium: 500;
+    --cat-font-weight-semibold: 600;
     --cat-font-weight-bold: 700;
+    --cat-line-height-heading: 1.25;
+    --cat-line-height-body: 1.55;
+    --cat-line-height-relaxed: 1.75;
   }
 }
 
@@ -293,6 +311,42 @@
   }
   .cat-text-bold {
     font-weight: var(--cat-font-weight-bold);
+  }
+  .cat-text-xs {
+    font-size: var(--cat-font-size-xs);
+  }
+  .cat-text-sm {
+    font-size: var(--cat-font-size-sm);
+  }
+  .cat-text-base {
+    font-size: var(--cat-font-size-base);
+  }
+  .cat-text-lg {
+    font-size: var(--cat-font-size-lg);
+  }
+  .cat-text-xl {
+    font-size: var(--cat-font-size-xl);
+  }
+  .cat-text-2xl {
+    font-size: var(--cat-font-size-2xl);
+  }
+  .cat-text-3xl {
+    font-size: var(--cat-font-size-3xl);
+  }
+  .cat-text-4xl {
+    font-size: var(--cat-font-size-4xl);
+  }
+  .cat-text-medium {
+    font-weight: var(--cat-font-weight-medium);
+  }
+  .cat-text-semibold {
+    font-weight: var(--cat-font-weight-semibold);
+  }
+  .cat-text-mono {
+    font-family: var(--cat-font-mono);
+  }
+  .cat-leading-relaxed {
+    line-height: var(--cat-line-height-relaxed);
   }
 }
 

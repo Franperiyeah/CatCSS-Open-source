@@ -27,9 +27,10 @@ const catalog = [
     'tipografia',
     'Typography',
     'Compare heading sizes and text styles.',
-    `<h2>Section title</h2>
-<h3>Subheading</h3>
-<p>A paragraph with <strong>emphasis</strong> and a <a href="#colores">link to the palette</a>.</p>`,
+    `<h2>Read at your own pace</h2>
+<p class="cat-text-lg cat-leading-relaxed">A larger paragraph with room between lines.</p>
+<p class="cat-text-sm cat-text-semibold">Reading time · 3 min</p>
+<code class="cat-text-mono">--cat-font-size-lg</code>`,
   ],
   [
     'Foundations',

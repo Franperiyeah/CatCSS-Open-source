@@ -134,7 +134,7 @@
   border-block: 1px solid var(--line);
   background: var(--cat-color-background);
   color: var(--cat-color-text);
-  font: 1rem/1.5 var(--cat-font-family);
+  font: var(--cat-font-size-base)/var(--cat-line-height-body) var(--cat-font-family);
   overflow-wrap: anywhere;
 }
 .sheet pre {

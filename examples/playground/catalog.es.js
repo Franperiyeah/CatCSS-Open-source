@@ -27,9 +27,10 @@ const catalog = [
     'tipografia',
     'Tipografía',
     'Compara la escala del navegador y los estilos de texto.',
-    `<h2>Título de sección</h2>
-<h3>Subtítulo</h3>
-<p>Un párrafo con <strong>énfasis</strong> y un <a href="#colores">enlace a la paleta</a>.</p>`,
+    `<h2>Lee a tu ritmo</h2>
+<p class="cat-text-lg cat-leading-relaxed">Un párrafo más grande con espacio entre líneas.</p>
+<p class="cat-text-sm cat-text-semibold">Tiempo de lectura · 3 min</p>
+<code class="cat-text-mono">--cat-font-size-lg</code>`,
   ],
   [
     'Fundamentos',
