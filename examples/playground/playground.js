@@ -64,6 +64,9 @@ function theme() {
   else delete document.documentElement.dataset.catTheme;
   const dark = value ? value === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   for (const id of ['bar', 'shell']) get(id).toggleAttribute('data-dark', dark);
+  document.querySelector('#bar .guide img').src = dark
+    ? '../../branding/logos/catcss-dark.svg'
+    : '../../branding/logos/catcss.svg';
   const palette = document.querySelector('[data-page="colores"]');
   const keys = [
     'background',

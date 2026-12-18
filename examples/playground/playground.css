@@ -23,12 +23,8 @@
   padding: 14px 4vw;
   border-bottom: 1px solid var(--line);
 }
-#bar strong {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 21px;
-  letter-spacing: -0.8px;
+#bar .guide img {
+  display: block;
 }
 #bar span,
 #bar label,

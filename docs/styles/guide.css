@@ -22,16 +22,17 @@ main {
   margin: auto;
   padding: 20px 24px;
 }
-nav,
-nav strong {
+nav {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 12px;
 }
-nav strong {
+nav picture {
   margin-right: auto;
-  letter-spacing: -0.04em;
-  font-size: 1.3rem;
+}
+nav img {
+  display: block;
 }
 a {
   color: var(--brand);
@@ -119,4 +120,57 @@ a:focus-visible {
   .cta {
     color: #0b1120;
   }
+}
+.brand-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+}
+.brand-pair figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.brand-pair figure div {
+  display: grid;
+  place-items: center;
+  height: 145px;
+  background: #fff;
+}
+.brand-pair img {
+  width: 75%;
+  max-height: 82px;
+}
+.brand-pair figure:nth-child(2) div {
+  background: #0b1120;
+}
+.brand-pair figure:nth-child(3) div {
+  background: #d9faf2;
+}
+.brand-pair figcaption {
+  padding: 10px 16px;
+  font-size: 0.875rem;
+  border-top: 1px solid var(--line);
+}
+.brand-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.brand-swatches div {
+  font-size: 0.875rem;
+}
+.brand-swatches div::before {
+  content: '';
+  display: block;
+  background: var(--swatch);
+  height: 64px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.brand-swatches code {
+  display: block;
 }
