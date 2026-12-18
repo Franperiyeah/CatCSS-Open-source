@@ -3,7 +3,7 @@ form {
   max-width: 500px;
   margin: 0 auto;
   padding: 1rem;
-  border: 1px solid #ddd;
+  border: 1px solid #dddddd;
   border-radius: 5px;
   background-color: #f9f9f9;
 }
@@ -23,10 +23,10 @@ form textarea {
   width: 100%;
   padding: 0.75rem;
   margin-bottom: 1rem;
-  border: 1px solid #ccc;
+  border: 1px solid #cccccc;
   border-radius: 5px;
   font-size: 1rem;
-  color: #333;
+  color: #333333;
 }
 
 form input[type='text']:focus,
@@ -36,7 +36,7 @@ form select:focus,
 form textarea:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 5px rgba(56, 182, 166, 0.5);
+  box-shadow: 0 0 5px rgb(56 182 166 / 50%);
 }
 
 form input[type='checkbox'],
@@ -46,7 +46,7 @@ form input[type='radio'] {
 
 form button {
   background-color: var(--primary-color);
-  color: #fff;
+  color: #ffffff;
   padding: 0.75rem 1.5rem;
   border: none;
   border-radius: 5px;

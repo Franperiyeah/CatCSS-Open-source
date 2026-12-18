@@ -16,7 +16,7 @@
   /* Colores adicionales */
   --muted-color: #e0e0e0; /* Gris claro para elementos secundarios */
   --highlight-color: #ffedcc; /* Amarillo claro para resaltar */
-  --shadow-color: rgba(0, 0, 0, 0.1); /* Color base para sombras */
+  --shadow-color: rgb(0 0 0 / 10%); /* Color base para sombras */
 
   /* Tipografía */
   --font-family: 'Arial', sans-serif;

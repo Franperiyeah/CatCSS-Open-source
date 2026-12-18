@@ -47,7 +47,7 @@
 }
 
 /* Navbar responsive */
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .navbar-menu {
     display: none;
     flex-direction: column;

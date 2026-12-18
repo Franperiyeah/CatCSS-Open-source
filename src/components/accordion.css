@@ -1,11 +1,11 @@
 /* Accordion */
 .accordion {
-  border: 1px solid #ddd;
+  border: 1px solid #dddddd;
   border-radius: 4px;
 }
 
 .accordion-item {
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #dddddd;
 }
 
 .accordion-item:last-child {
@@ -27,13 +27,13 @@
 
 .accordion-header.active {
   background-color: var(--primary-color);
-  color: #fff;
+  color: #ffffff;
 }
 
 .accordion-content {
   display: none;
   padding: 1rem;
-  background-color: #fff;
+  background-color: #ffffff;
   font-size: 0.9rem;
   line-height: 1.5;
 }
