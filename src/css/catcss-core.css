@@ -1,0 +1,8 @@
+/*!
+ * CatCSS - Core
+ * Base styles, design tokens and themes.
+ * Licensed under MIT.
+ */
+
+@import url('./base/index.css');
+@import url('./themes/index.css');
