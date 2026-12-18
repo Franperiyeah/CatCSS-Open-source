@@ -1,0 +1,339 @@
+/*! CatCSS | MIT License | https://github.com/Franperiyeah/CatCSS-Open-source */
+@layer cat-tokens, cat-base, cat-themes, cat-layout, cat-components, cat-utilities;
+
+/* src/css/tokens/spacing.css */
+@layer cat-tokens {
+  :root {
+    --cat-spacing-xs: 0.25rem;
+    --cat-spacing-sm: 0.5rem;
+    --cat-spacing-md: 1rem;
+    --cat-spacing-lg: 1.5rem;
+    --cat-spacing-xl: 2rem;
+  }
+}
+
+/* src/css/tokens/typography.css */
+@layer cat-tokens {
+  :root {
+    --cat-font-family: "Arial", sans-serif;
+    --cat-font-size-sm: 14px;
+    --cat-font-size-base: 16px;
+    --cat-font-size-lg: 18px;
+    --cat-font-weight-light: 300;
+    --cat-font-weight-regular: 400;
+    --cat-font-weight-bold: 700;
+  }
+}
+
+/* src/css/utilities/display.css */
+@layer cat-utilities {
+  .cat-block {
+    display: block;
+  }
+  .cat-inline {
+    display: inline;
+  }
+  .cat-inline-block {
+    display: inline-block;
+  }
+  .cat-flex {
+    display: flex;
+  }
+  .cat-inline-flex {
+    display: inline-flex;
+  }
+  .cat-hidden {
+    display: none;
+  }
+}
+
+/* src/css/utilities/flex.css */
+@layer cat-utilities {
+  .cat-flex-row {
+    flex-direction: row;
+  }
+  .cat-flex-column {
+    flex-direction: column;
+  }
+  .cat-flex-wrap {
+    flex-wrap: wrap;
+  }
+  .cat-items-center {
+    align-items: center;
+  }
+  .cat-items-start {
+    align-items: flex-start;
+  }
+  .cat-items-end {
+    align-items: flex-end;
+  }
+  .cat-justify-center {
+    justify-content: center;
+  }
+  .cat-justify-between {
+    justify-content: space-between;
+  }
+}
+
+/* src/css/utilities/spacing.css */
+@layer cat-utilities {
+  .cat-m-0 {
+    margin: 0;
+  }
+  .cat-m-xs {
+    margin: var(--cat-spacing-xs);
+  }
+  .cat-m-sm {
+    margin: var(--cat-spacing-sm);
+  }
+  .cat-m-md {
+    margin: var(--cat-spacing-md);
+  }
+  .cat-m-lg {
+    margin: var(--cat-spacing-lg);
+  }
+  .cat-m-xl {
+    margin: var(--cat-spacing-xl);
+  }
+  .cat-p-0 {
+    padding: 0;
+  }
+  .cat-p-xs {
+    padding: var(--cat-spacing-xs);
+  }
+  .cat-p-sm {
+    padding: var(--cat-spacing-sm);
+  }
+  .cat-p-md {
+    padding: var(--cat-spacing-md);
+  }
+  .cat-p-lg {
+    padding: var(--cat-spacing-lg);
+  }
+  .cat-p-xl {
+    padding: var(--cat-spacing-xl);
+  }
+  .cat-gap-0 {
+    gap: 0;
+  }
+  .cat-gap-xs {
+    gap: var(--cat-spacing-xs);
+  }
+  .cat-gap-sm {
+    gap: var(--cat-spacing-sm);
+  }
+  .cat-gap-md {
+    gap: var(--cat-spacing-md);
+  }
+  .cat-gap-lg {
+    gap: var(--cat-spacing-lg);
+  }
+  .cat-gap-xl {
+    gap: var(--cat-spacing-xl);
+  }
+  .cat-mx-0 {
+    margin-inline: 0;
+  }
+  .cat-mx-xs {
+    margin-inline: var(--cat-spacing-xs);
+  }
+  .cat-mx-sm {
+    margin-inline: var(--cat-spacing-sm);
+  }
+  .cat-mx-md {
+    margin-inline: var(--cat-spacing-md);
+  }
+  .cat-mx-lg {
+    margin-inline: var(--cat-spacing-lg);
+  }
+  .cat-mx-xl {
+    margin-inline: var(--cat-spacing-xl);
+  }
+  .cat-my-0 {
+    margin-block: 0;
+  }
+  .cat-my-xs {
+    margin-block: var(--cat-spacing-xs);
+  }
+  .cat-my-sm {
+    margin-block: var(--cat-spacing-sm);
+  }
+  .cat-my-md {
+    margin-block: var(--cat-spacing-md);
+  }
+  .cat-my-lg {
+    margin-block: var(--cat-spacing-lg);
+  }
+  .cat-my-xl {
+    margin-block: var(--cat-spacing-xl);
+  }
+  .cat-px-0 {
+    padding-inline: 0;
+  }
+  .cat-px-xs {
+    padding-inline: var(--cat-spacing-xs);
+  }
+  .cat-px-sm {
+    padding-inline: var(--cat-spacing-sm);
+  }
+  .cat-px-md {
+    padding-inline: var(--cat-spacing-md);
+  }
+  .cat-px-lg {
+    padding-inline: var(--cat-spacing-lg);
+  }
+  .cat-px-xl {
+    padding-inline: var(--cat-spacing-xl);
+  }
+  .cat-py-0 {
+    padding-block: 0;
+  }
+  .cat-py-xs {
+    padding-block: var(--cat-spacing-xs);
+  }
+  .cat-py-sm {
+    padding-block: var(--cat-spacing-sm);
+  }
+  .cat-py-md {
+    padding-block: var(--cat-spacing-md);
+  }
+  .cat-py-lg {
+    padding-block: var(--cat-spacing-lg);
+  }
+  .cat-py-xl {
+    padding-block: var(--cat-spacing-xl);
+  }
+  .cat-mt-0 {
+    margin-top: 0;
+  }
+  .cat-mt-xs {
+    margin-top: var(--cat-spacing-xs);
+  }
+  .cat-mt-sm {
+    margin-top: var(--cat-spacing-sm);
+  }
+  .cat-mt-md {
+    margin-top: var(--cat-spacing-md);
+  }
+  .cat-mt-lg {
+    margin-top: var(--cat-spacing-lg);
+  }
+  .cat-mt-xl {
+    margin-top: var(--cat-spacing-xl);
+  }
+  .cat-mb-0 {
+    margin-bottom: 0;
+  }
+  .cat-mb-xs {
+    margin-bottom: var(--cat-spacing-xs);
+  }
+  .cat-mb-sm {
+    margin-bottom: var(--cat-spacing-sm);
+  }
+  .cat-mb-md {
+    margin-bottom: var(--cat-spacing-md);
+  }
+  .cat-mb-lg {
+    margin-bottom: var(--cat-spacing-lg);
+  }
+  .cat-mb-xl {
+    margin-bottom: var(--cat-spacing-xl);
+  }
+  .cat-pt-0 {
+    padding-top: 0;
+  }
+  .cat-pt-xs {
+    padding-top: var(--cat-spacing-xs);
+  }
+  .cat-pt-sm {
+    padding-top: var(--cat-spacing-sm);
+  }
+  .cat-pt-md {
+    padding-top: var(--cat-spacing-md);
+  }
+  .cat-pt-lg {
+    padding-top: var(--cat-spacing-lg);
+  }
+  .cat-pt-xl {
+    padding-top: var(--cat-spacing-xl);
+  }
+  .cat-pb-0 {
+    padding-bottom: 0;
+  }
+  .cat-pb-xs {
+    padding-bottom: var(--cat-spacing-xs);
+  }
+  .cat-pb-sm {
+    padding-bottom: var(--cat-spacing-sm);
+  }
+  .cat-pb-md {
+    padding-bottom: var(--cat-spacing-md);
+  }
+  .cat-pb-lg {
+    padding-bottom: var(--cat-spacing-lg);
+  }
+  .cat-pb-xl {
+    padding-bottom: var(--cat-spacing-xl);
+  }
+  .cat-mx-auto {
+    margin-inline: auto;
+  }
+}
+
+/* src/css/utilities/text.css */
+@layer cat-utilities {
+  .cat-text-start {
+    text-align: start;
+  }
+  .cat-text-center {
+    text-align: center;
+  }
+  .cat-text-end {
+    text-align: end;
+  }
+  .cat-text-bold {
+    font-weight: var(--cat-font-weight-bold);
+  }
+}
+
+/* src/css/utilities/sizing.css */
+@layer cat-utilities {
+  .cat-w-full {
+    width: 100%;
+  }
+  .cat-w-auto {
+    width: auto;
+  }
+  .cat-h-full {
+    height: 100%;
+  }
+  .cat-h-auto {
+    height: auto;
+  }
+}
+
+/* src/css/utilities/visibility.css */
+@layer cat-utilities {
+  .cat-visible {
+    visibility: visible;
+  }
+  .cat-invisible {
+    visibility: hidden;
+  }
+  .cat-sr-only:not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* src/css/utilities/index.css */
+@layer cat-utilities;
+
+/* src/css/catcss-utilities.css */
