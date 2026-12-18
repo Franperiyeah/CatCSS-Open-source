@@ -97,3 +97,39 @@ test('Native example dialog closes with Escape', async ({ page }) => {
   await expect(page.locator('dialog')).toBeHidden();
   await expect(trigger).toBeFocused();
 });
+for (const file of ['index', 'es']) {
+  test(file + ' palette has 88 readable shades in descending luminance order', async ({ page }) => {
+    await page.goto(local('docs/' + file + '.html') + '#palette');
+    const rows = page.locator('#scales div');
+    await expect(rows).toHaveCount(8);
+    const keys = new Set();
+    for (const row of await rows.all()) {
+      const shades = await row.locator('button').evaluateAll((nodes) =>
+        nodes.map((el) => {
+          const style = getComputedStyle(el);
+          return {
+            key: el.title.split(' ')[0],
+            color: style.color,
+            bg: style.backgroundColor,
+            level: el.textContent,
+          };
+        }),
+      );
+      expect(shades.map((s) => Number(s.level))).toEqual([
+        50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950,
+      ]);
+      let previous = Infinity;
+      for (const shade of shades) {
+        keys.add(shade.key);
+        expect(contrast([shade.color, shade.bg]), shade.key).toBeGreaterThanOrEqual(4.5);
+        const ratio = contrast(['rgb(0, 0, 0)', shade.bg]);
+        expect(ratio, shade.key).toBeLessThan(previous);
+        previous = ratio;
+      }
+    }
+    expect(keys.size).toBe(88);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  });
+}

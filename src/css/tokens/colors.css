@@ -1,9 +1,109 @@
 /* CatCSS - Color tokens */
 
 :root {
-  /* Brand */
+  /* mint */
+  --cat-mint-50: #effdf8;
+  --cat-mint-100: #d4faee;
+  --cat-mint-200: #aaf4df;
+  --cat-mint-300: #72eacb;
   --cat-mint-400: #38d9bc;
+  --cat-mint-500: #13bc9f;
+  --cat-mint-600: #09967f;
+  --cat-mint-700: #087766;
+  --cat-mint-800: #095f53;
+  --cat-mint-900: #0a4e45;
+  --cat-mint-950: #032f2a;
+
+  /* teal */
+  --cat-teal-50: #ecfdfb;
+  --cat-teal-100: #c8f8ef;
+  --cat-teal-200: #92efde;
+  --cat-teal-300: #54ddc8;
+  --cat-teal-400: #1ac0a9;
   --cat-teal-500: #008f78;
+  --cat-teal-600: #007965;
+  --cat-teal-700: #006354;
+  --cat-teal-800: #064f46;
+  --cat-teal-900: #083f39;
+  --cat-teal-950: #022824;
+
+  /* blue */
+  --cat-blue-50: #eff7ff;
+  --cat-blue-100: #dceeff;
+  --cat-blue-200: #bbdfff;
+  --cat-blue-300: #91c9ff;
+  --cat-blue-400: #60aaff;
+  --cat-blue-500: #3386f5;
+  --cat-blue-600: #1767d7;
+  --cat-blue-700: #1652ae;
+  --cat-blue-800: #19468a;
+  --cat-blue-900: #183969;
+  --cat-blue-950: #0c2142;
+
+  /* green */
+  --cat-green-50: #effcf2;
+  --cat-green-100: #d8f8df;
+  --cat-green-200: #b1f0c0;
+  --cat-green-300: #80e19a;
+  --cat-green-400: #49c871;
+  --cat-green-500: #24a957;
+  --cat-green-600: #148444;
+  --cat-green-700: #106937;
+  --cat-green-800: #115430;
+  --cat-green-900: #114429;
+  --cat-green-950: #042815;
+
+  /* amber */
+  --cat-amber-50: #fffaec;
+  --cat-amber-100: #fff0c6;
+  --cat-amber-200: #ffe094;
+  --cat-amber-300: #ffcb5d;
+  --cat-amber-400: #ffb52b;
+  --cat-amber-500: #f3930c;
+  --cat-amber-600: #ce6c05;
+  --cat-amber-700: #a44d08;
+  --cat-amber-800: #853c0e;
+  --cat-amber-900: #6c3211;
+  --cat-amber-950: #3e1905;
+
+  /* red */
+  --cat-red-50: #fff3f2;
+  --cat-red-100: #ffe2df;
+  --cat-red-200: #ffc8c3;
+  --cat-red-300: #ffa198;
+  --cat-red-400: #ff756b;
+  --cat-red-500: #f34841;
+  --cat-red-600: #d82c2a;
+  --cat-red-700: #b51e21;
+  --cat-red-800: #951f24;
+  --cat-red-900: #7b2026;
+  --cat-red-950: #470b10;
+
+  /* violet */
+  --cat-violet-50: #f7f5ff;
+  --cat-violet-100: #eeeaff;
+  --cat-violet-200: #e0d9ff;
+  --cat-violet-300: #c6b8ff;
+  --cat-violet-400: #a990ff;
+  --cat-violet-500: #9063f9;
+  --cat-violet-600: #793fec;
+  --cat-violet-700: #652dd0;
+  --cat-violet-800: #5327aa;
+  --cat-violet-900: #452489;
+  --cat-violet-950: #291451;
+
+  /* slate */
+  --cat-slate-50: #f8fafc;
+  --cat-slate-100: #f1f5f9;
+  --cat-slate-200: #e2e8f0;
+  --cat-slate-300: #cbd5e1;
+  --cat-slate-400: #94a3b8;
+  --cat-slate-500: #64748b;
+  --cat-slate-600: #475569;
+  --cat-slate-700: #334155;
+  --cat-slate-800: #1e293b;
+  --cat-slate-900: #151f32;
+  --cat-slate-950: #0b1120;
 
   /* Semantic colors */
   --cat-color-on-pastel: #102033;

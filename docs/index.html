@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="styles/guide.css" />
     <link rel="alternate" hreflang="es" href="es.html" />
     <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../src/css/tokens/colors.css" />
+    <script defer src="palette.js"></script>
   </head>
   <body>
     <header>
@@ -29,6 +31,7 @@
         branch. The version on npm is 1.1.0.
       </p>
       <a class="cta" href="../examples/playground/index.html">Open playground →</a>
+      <a class="palette-link" href="#palette">Color palette</a>
       <section id="getting-started">
         <h2>Start with one stylesheet</h2>
         <p>
@@ -133,6 +136,15 @@
           <div style="--swatch: #0b1120">Midnight<code>#0B1120</code></div>
           <div style="--swatch: #f1f5f9">Mist<code>#F1F5F9</code></div>
         </div>
+      </section>
+      <section id="palette">
+        <h2>Color palette</h2>
+        <p>
+          Select a shade to copy its CSS variable. The contrast ratio compares the background with
+          the black or white sample text.
+        </p>
+        <div id="palette-output" role="status"></div>
+        <div id="scales"></div>
       </section>
     </main>
   </body>
