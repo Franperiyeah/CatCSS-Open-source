@@ -1,0 +1,17 @@
+/* CatCSS - Text utilities */
+
+.cat-text-start {
+  text-align: start;
+}
+
+.cat-text-center {
+  text-align: center;
+}
+
+.cat-text-end {
+  text-align: end;
+}
+
+.cat-text-bold {
+  font-weight: var(--cat-font-weight-bold);
+}

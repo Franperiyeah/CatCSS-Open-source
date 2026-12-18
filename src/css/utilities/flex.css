@@ -1,0 +1,33 @@
+/* CatCSS - Flexbox utilities */
+
+.cat-flex-row {
+  flex-direction: row;
+}
+
+.cat-flex-column {
+  flex-direction: column;
+}
+
+.cat-flex-wrap {
+  flex-wrap: wrap;
+}
+
+.cat-items-center {
+  align-items: center;
+}
+
+.cat-items-start {
+  align-items: flex-start;
+}
+
+.cat-items-end {
+  align-items: flex-end;
+}
+
+.cat-justify-center {
+  justify-content: center;
+}
+
+.cat-justify-between {
+  justify-content: space-between;
+}

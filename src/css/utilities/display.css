@@ -1,0 +1,25 @@
+/* CatCSS - Display utilities */
+
+.cat-block {
+  display: block;
+}
+
+.cat-inline {
+  display: inline;
+}
+
+.cat-inline-block {
+  display: inline-block;
+}
+
+.cat-flex {
+  display: flex;
+}
+
+.cat-inline-flex {
+  display: inline-flex;
+}
+
+.cat-hidden {
+  display: none;
+}

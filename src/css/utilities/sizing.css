@@ -1,0 +1,17 @@
+/* CatCSS - Sizing utilities */
+
+.cat-w-full {
+  width: 100%;
+}
+
+.cat-w-auto {
+  width: auto;
+}
+
+.cat-h-full {
+  height: 100%;
+}
+
+.cat-h-auto {
+  height: auto;
+}
