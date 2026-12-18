@@ -5,7 +5,8 @@
   display: block;
   border-radius: 8px;
   border: 1px solid var(--light-color);
-  background-color: var(--light-color);
+  background-color: var(--cat-color-surface, #f8f9fa);
+  color: var(--cat-color-text);
   box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
   padding: 1rem;
   transition: all 0.3s ease-in-out;
