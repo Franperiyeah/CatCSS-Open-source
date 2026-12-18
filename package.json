@@ -28,7 +28,8 @@
     "lint:fix": "stylelint \"src/**/*.css\" --fix",
     "check": "npm run format:check && npm run lint",
     "pack:check": "npm pack --dry-run --ignore-scripts",
-    "test": "playwright test --config playwright.config.cjs"
+    "test": "playwright test --config playwright.config.cjs",
+    "test:a11y": "node tests/accessibility.cjs"
   },
   "keywords": [
     "catcss",
@@ -44,6 +45,7 @@
     "components"
   ],
   "devDependencies": {
+    "axe-core": "4.14.1",
     "esbuild": "0.28.2",
     "playwright": "1.66.1",
     "prettier": "3.10.3",
