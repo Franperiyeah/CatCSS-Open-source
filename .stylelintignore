@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Distribution
+dist/
+
+# Documentation
+docs/
+
+# Generated files
+*.min.css
+
+# Testing
+coverage/
+
+# Cache
+.cache/
