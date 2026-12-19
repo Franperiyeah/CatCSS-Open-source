@@ -11,53 +11,63 @@
     <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
 
     <script src="redirect.js"></script>
+    <script defer src="guide.js"></script>
   </head>
   <body>
+    <a class="skip-guide" href="#content">Saltar al contenido</a>
     <header>
-      <nav>
+      <nav aria-label="Idioma">
         <picture
           ><source
             media="(prefers-color-scheme: dark)"
             srcset="../branding/logos/catcss-dark.svg" />
           <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
         ><a lang="en" href="index.html">English</a> <b>Español</b>
-        <div class="guide-nav">
+      </nav>
+    </header>
+    <div class="guide-layout">
+      <nav class="guide-nav" aria-label="Documentación">
+        <button hidden aria-expanded="false" aria-controls="guide-links" type="button">
+          Índice de la guía
+        </button>
+        <div id="guide-links">
+          <strong>Documentación</strong>
           <a aria-current="page" href="es.html">Inicio</a>
           <a href="choose-es.html">Por qué CatCSS</a> <a href="start-es.html">Primeros pasos</a>
           <a href="foundations-es.html">Fundamentos</a> <a href="examples-es.html">Ejemplos</a>
           <a href="brand-es.html">Marca</a>
         </div>
       </nav>
-    </header>
-    <main>
-      <small>CATCSS 2.0 / DOCUMENTACIÓN</small>
-      <h1>¿Qué es CatCSS?</h1>
-      <p>
-        CatCSS es un framework CSS modular para crear interfaces con HTML. Puedes empezar con una
-        tarjeta ya diseñada, distribuir sus botones con clases de utilidad y adaptar el conjunto a
-        tu marca con variables CSS.
-      </p>
-      <a class="cta" href="start-es.html">Crear mi primera tarjeta</a>
-      <a class="palette-link" href="choose-es.html">Cuándo elegir CatCSS →</a>
-      <section class="paths">
-        <h2>Explora la documentación</h2>
-        <div>
-          <a href="start-es.html"
-            ><strong>Primeros pasos →</strong
-            ><span>Crea una tarjeta en HTML y cambia su tema y su espaciado.</span></a
-          ><a href="foundations-es.html"
-            ><strong>Fundamentos →</strong
-            ><span>Consulta colores, tipografía, espaciado y bordes con muestras reales.</span></a
-          ><a href="examples-es.html"
-            ><strong>Ejemplos →</strong
-            ><span>Busca un componente, pruébalo y copia su HTML.</span></a
-          >
-        </div>
-      </section>
-      <p>
-        Esta guía corresponde a CatCSS 2.0 en desarrollo. Los ejemplos pueden diferir de la versión
-        1.1.0 de npm.
-      </p>
-    </main>
+      <main tabindex="-1" id="content">
+        <small>CATCSS 2.0 / DOCUMENTACIÓN</small>
+        <h1>¿Qué es CatCSS?</h1>
+        <p>
+          CatCSS es un framework CSS modular para crear interfaces con HTML. Puedes empezar con una
+          tarjeta ya diseñada, distribuir sus botones con clases de utilidad y adaptar el conjunto a
+          tu marca con variables CSS.
+        </p>
+        <a class="cta" href="start-es.html">Crear mi primera tarjeta</a>
+        <a class="palette-link" href="choose-es.html">Cuándo elegir CatCSS →</a>
+        <section class="paths">
+          <h2>Explora la documentación</h2>
+          <div>
+            <a href="start-es.html"
+              ><strong>Primeros pasos →</strong
+              ><span>Crea una tarjeta en HTML y cambia su tema y su espaciado.</span></a
+            ><a href="foundations-es.html"
+              ><strong>Fundamentos →</strong
+              ><span>Consulta colores, tipografía, espaciado y bordes con muestras reales.</span></a
+            ><a href="examples-es.html"
+              ><strong>Ejemplos →</strong
+              ><span>Busca un componente, pruébalo y copia su HTML.</span></a
+            >
+          </div>
+        </section>
+        <p>
+          Esta guía corresponde a CatCSS 2.0 en desarrollo. Los ejemplos pueden diferir de la
+          versión 1.1.0 de npm.
+        </p>
+      </main>
+    </div>
   </body>
 </html>

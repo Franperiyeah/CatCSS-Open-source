@@ -52,6 +52,8 @@ for (const [file, lang] of [
     await expect(page.locator('main pre')).toHaveCount(0);
     for (const key of ['choose', 'start', 'brand', 'foundations', 'examples']) {
       const path = key + (lang === 'es' ? '-es' : '') + '.html';
+      const toggle = page.locator('.guide-nav button');
+      if (await toggle.isVisible()) await toggle.click();
       await page
         .locator('.guide-nav a[href="' + path + '"]')
         .first()
@@ -275,4 +277,25 @@ test('Border tokens respect local overrides and standalone utilities', async ({ 
   await page.addStyleTag({ path: resolve('dist/catcss-utilities.css') });
   await expect(page.locator('span')).toHaveCSS('border-radius', '8px');
   await expect(page.locator('span')).toHaveCSS('border-top-width', '1px');
+});
+
+test('Guide navigation supports keyboard and keeps the translated section', async ({ page }) => {
+  await page.goto(local('docs/foundations-es.html'));
+  const button = page.locator('.guide-nav button');
+  const mobile = page.viewportSize().width < 960;
+  if (mobile) {
+    await button.press('Enter');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Escape');
+    await expect(button).toBeFocused();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await button.press('Space');
+  }
+  await page.locator('#guide-links a[href="#spacing"]').click();
+  await expect(page.locator('#spacing h2')).toBeInViewport();
+  if (mobile) await expect(page.locator('#guide-links')).toBeHidden();
+  else await expect(page.locator('.guide-nav')).toBeInViewport();
+  await page.locator('header a[lang]').click();
+  await expect(page).toHaveURL(/foundations[.]html#spacing$/);
+  await expect(page.locator('#spacing h2')).toBeInViewport();
 });

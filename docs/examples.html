@@ -9,10 +9,12 @@
     <link rel="stylesheet" href="styles/guide.css" />
     <link rel="alternate" hreflang="es" href="examples-es.html" />
     <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+    <script defer src="guide.js"></script>
   </head>
   <body>
+    <a class="skip-guide" href="#content">Skip to content</a>
     <header>
-      <nav>
+      <nav aria-label="Language">
         <picture
           ><source
             media="(prefers-color-scheme: dark)"
@@ -20,84 +22,94 @@
           <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
         ><b>English</b>
         <a lang="es" href="examples-es.html">Español</a>
-        <div class="guide-nav">
-          <a href="index.html">Home</a> <a href="choose.html">Why CatCSS</a>
-          <a href="start.html">Get started</a> <a href="foundations.html">Foundations</a>
-          <a aria-current="page" href="examples.html">Examples</a> <a href="brand.html">Brand</a>
-        </div>
       </nav>
     </header>
-    <main>
-      <small>CATCSS 2.0 / DOCUMENTATION</small>
-      <h1>Example library</h1>
-      <section id="components">
-        <h2>Browse all 19 examples</h2>
-        <div class="topics">
-          <div>
-            <h3>Getting oriented</h3>
-            <ul>
-              <li><a href="../examples/playground/index.html#resumen">Overview</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Design foundations</h3>
-            <ul>
-              <li><a href="../examples/playground/index.html#colores">Colors</a></li>
-              <li><a href="../examples/playground/index.html#tipografia">Typography</a></li>
-              <li><a href="../examples/playground/index.html#espaciado">Spacing</a></li>
-              <li><a href="../examples/playground/index.html#bordes">Borders and radii</a></li>
-              <li><a href="../examples/playground/index.html#temas">Themes</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Layout</h3>
-            <ul>
-              <li><a href="../examples/playground/index.html#grid">Grid</a></li>
-              <li><a href="../examples/playground/index.html#utilidades">Utilities</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Components</h3>
-            <ul>
-              <li><a href="../examples/playground/index.html#botones">Buttons</a></li>
-              <li><a href="../examples/playground/index.html#tarjetas">Cards</a></li>
-              <li><a href="../examples/playground/index.html#formularios">Forms</a></li>
-              <li><a href="../examples/playground/index.html#avisos">Alerts and badges</a></li>
-              <li><a href="../examples/playground/index.html#listas">Lists</a></li>
-              <li><a href="../examples/playground/index.html#navegacion">Navigation</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Interaction and accessibility</h3>
-            <ul>
-              <li><a href="../examples/playground/index.html#acordeon">Accordion</a></li>
-              <li><a href="../examples/playground/index.html#tabs">Tabs</a></li>
-              <li><a href="../examples/playground/index.html#modal">Modal</a></li>
-              <li><a href="../examples/playground/index.html#tooltip">Tooltip</a></li>
-              <li><a href="../examples/playground/index.html#accesibilidad">Accessibility</a></li>
-            </ul>
-          </div>
+    <div class="guide-layout">
+      <nav class="guide-nav" aria-label="Documentation">
+        <button hidden aria-expanded="false" aria-controls="guide-links" type="button">
+          Browse documentation
+        </button>
+        <div id="guide-links">
+          <strong>Documentation</strong> <a href="index.html">Home</a>
+          <a href="choose.html">Why CatCSS</a> <a href="start.html">Get started</a>
+          <a href="foundations.html">Foundations</a>
+          <a aria-current="page" href="examples.html">Examples</a> <a href="brand.html">Brand</a>
+          <strong>On this page</strong><a href="#components">Browse all 19 examples</a
+          ><a href="#api">Interaction and accessibility</a>
         </div>
-      </section>
-      <section id="api">
-        <h2>Interaction and accessibility</h2>
-        <p>
-          Load this script once for tabs and accordions. The mobile menu and dialog use example
-          code.
-        </p>
-        <pre
-          tabindex="0"
-        ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
-        <p>
-          Check keyboard navigation and contrast in both themes. Tabs still lack arrow key support
-          and tooltips require a pointer.
-        </p>
-        <p>
-          Use one tab group per document. The script matches panels by position across the page.
-          Opening an accordion also closes panels in other groups. Its buttons do not yet update
-          aria-expanded.
-        </p>
-      </section>
-    </main>
+      </nav>
+      <main tabindex="-1" id="content">
+        <small>CATCSS 2.0 / DOCUMENTATION</small>
+        <h1>Example library</h1>
+        <section id="components">
+          <h2>Browse all 19 examples</h2>
+          <div class="topics">
+            <div>
+              <h3>Getting oriented</h3>
+              <ul>
+                <li><a href="../examples/playground/index.html#resumen">Overview</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Design foundations</h3>
+              <ul>
+                <li><a href="../examples/playground/index.html#colores">Colors</a></li>
+                <li><a href="../examples/playground/index.html#tipografia">Typography</a></li>
+                <li><a href="../examples/playground/index.html#espaciado">Spacing</a></li>
+                <li><a href="../examples/playground/index.html#bordes">Borders and radii</a></li>
+                <li><a href="../examples/playground/index.html#temas">Themes</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Layout</h3>
+              <ul>
+                <li><a href="../examples/playground/index.html#grid">Grid</a></li>
+                <li><a href="../examples/playground/index.html#utilidades">Utilities</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Components</h3>
+              <ul>
+                <li><a href="../examples/playground/index.html#botones">Buttons</a></li>
+                <li><a href="../examples/playground/index.html#tarjetas">Cards</a></li>
+                <li><a href="../examples/playground/index.html#formularios">Forms</a></li>
+                <li><a href="../examples/playground/index.html#avisos">Alerts and badges</a></li>
+                <li><a href="../examples/playground/index.html#listas">Lists</a></li>
+                <li><a href="../examples/playground/index.html#navegacion">Navigation</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Interaction and accessibility</h3>
+              <ul>
+                <li><a href="../examples/playground/index.html#acordeon">Accordion</a></li>
+                <li><a href="../examples/playground/index.html#tabs">Tabs</a></li>
+                <li><a href="../examples/playground/index.html#modal">Modal</a></li>
+                <li><a href="../examples/playground/index.html#tooltip">Tooltip</a></li>
+                <li><a href="../examples/playground/index.html#accesibilidad">Accessibility</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section id="api">
+          <h2>Interaction and accessibility</h2>
+          <p>
+            Load this script once for tabs and accordions. The mobile menu and dialog use example
+            code.
+          </p>
+          <pre
+            tabindex="0"
+          ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+          <p>
+            Check keyboard navigation and contrast in both themes. Tabs still lack arrow key support
+            and tooltips require a pointer.
+          </p>
+          <p>
+            Use one tab group per document. The script matches panels by position across the page.
+            Opening an accordion also closes panels in other groups. Its buttons do not yet update
+            aria-expanded.
+          </p>
+        </section>
+      </main>
+    </div>
   </body>
 </html>

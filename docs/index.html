@@ -11,10 +11,12 @@
     <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
 
     <script src="redirect.js"></script>
+    <script defer src="guide.js"></script>
   </head>
   <body>
+    <a class="skip-guide" href="#content">Skip to content</a>
     <header>
-      <nav>
+      <nav aria-label="Language">
         <picture
           ><source
             media="(prefers-color-scheme: dark)"
@@ -22,40 +24,50 @@
           <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
         ><b>English</b>
         <a lang="es" href="es.html">Español</a>
-        <div class="guide-nav">
-          <a aria-current="page" href="index.html">Home</a> <a href="choose.html">Why CatCSS</a>
-          <a href="start.html">Get started</a> <a href="foundations.html">Foundations</a>
-          <a href="examples.html">Examples</a> <a href="brand.html">Brand</a>
-        </div>
       </nav>
     </header>
-    <main>
-      <small>CATCSS 2.0 / DOCUMENTATION</small>
-      <h1>What is CatCSS?</h1>
-      <p>
-        CatCSS is a modular CSS framework for building interfaces in HTML. Start with a ready-made
-        card, arrange its buttons with utility classes and adjust the design to your brand with CSS
-        variables.
-      </p>
-      <a class="cta" href="start.html">Build my first card</a>
-      <a class="palette-link" href="choose.html">When to choose CatCSS →</a>
-      <section class="paths">
-        <h2>Explore the docs</h2>
-        <div>
-          <a href="start.html"
-            ><strong>Get started →</strong
-            ><span>Build a card in HTML, then change its theme and spacing.</span></a
-          ><a href="foundations.html"
-            ><strong>Foundations →</strong
-            ><span>Explore colors, type, spacing and borders with live samples.</span></a
-          ><a href="examples.html"
-            ><strong>Examples →</strong><span>Find a component, try it and copy its HTML.</span></a
-          >
+    <div class="guide-layout">
+      <nav class="guide-nav" aria-label="Documentation">
+        <button hidden aria-expanded="false" aria-controls="guide-links" type="button">
+          Browse documentation
+        </button>
+        <div id="guide-links">
+          <strong>Documentation</strong> <a aria-current="page" href="index.html">Home</a>
+          <a href="choose.html">Why CatCSS</a> <a href="start.html">Get started</a>
+          <a href="foundations.html">Foundations</a> <a href="examples.html">Examples</a>
+          <a href="brand.html">Brand</a>
         </div>
-      </section>
-      <p>
-        This guide covers CatCSS 2.0 in development. Examples may differ from version 1.1.0 on npm.
-      </p>
-    </main>
+      </nav>
+      <main tabindex="-1" id="content">
+        <small>CATCSS 2.0 / DOCUMENTATION</small>
+        <h1>What is CatCSS?</h1>
+        <p>
+          CatCSS is a modular CSS framework for building interfaces in HTML. Start with a ready-made
+          card, arrange its buttons with utility classes and adjust the design to your brand with
+          CSS variables.
+        </p>
+        <a class="cta" href="start.html">Build my first card</a>
+        <a class="palette-link" href="choose.html">When to choose CatCSS →</a>
+        <section class="paths">
+          <h2>Explore the docs</h2>
+          <div>
+            <a href="start.html"
+              ><strong>Get started →</strong
+              ><span>Build a card in HTML, then change its theme and spacing.</span></a
+            ><a href="foundations.html"
+              ><strong>Foundations →</strong
+              ><span>Explore colors, type, spacing and borders with live samples.</span></a
+            ><a href="examples.html"
+              ><strong>Examples →</strong
+              ><span>Find a component, try it and copy its HTML.</span></a
+            >
+          </div>
+        </section>
+        <p>
+          This guide covers CatCSS 2.0 in development. Examples may differ from version 1.1.0 on
+          npm.
+        </p>
+      </main>
+    </div>
   </body>
 </html>
