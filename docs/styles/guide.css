@@ -49,6 +49,20 @@ h1 {
   font-size: clamp(2rem, 6vw, 3.8rem);
   margin: 0.35em 0;
 }
+.tagline {
+  font-size: clamp(1.65rem, 5.3vw, 3.8rem);
+  text-wrap: balance;
+}
+.tagline span {
+  display: block;
+  color: var(--brand);
+}
+.brand-message {
+  font-size: clamp(1.15rem, 3vw, 1.65rem);
+  font-weight: 700;
+  color: var(--brand);
+  margin: 0.4rem 0;
+}
 h2 {
   font-size: 1.55rem;
 }
@@ -412,4 +426,44 @@ main {
   #guide-links {
     padding-top: 1rem;
   }
+}
+
+#controls:not([hidden]),
+.button-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+#controls label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+#controls select {
+  font: inherit;
+  border: 1px solid var(--muted);
+  background: var(--soft);
+  color: inherit;
+  border-radius: 0.4rem;
+  padding: 0.35rem;
+}
+.button-preview {
+  padding: 2rem 1rem;
+  margin-top: 1rem;
+  background: var(--soft);
+  border-radius: 0.5rem;
+  justify-content: center;
+}
+#demo :focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+#reference dd {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+#copy[hidden] {
+  display: none;
 }

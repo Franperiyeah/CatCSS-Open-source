@@ -5,7 +5,7 @@ const catalog = [
     'Vista general',
     'Prueba los estilos de la distribución local. Cambia el tema y copia el HTML de cada ejemplo. Las clases de los componentes aún conservan los nombres originales.',
     `<article class="card">
-  <header class="card-header">CatCSS · Guía rápida</header>
+  <header class="card-header">Fácil para empezar. Potente para crecer.</header>
   <div class="card-body">
     <p>Combina una tarjeta con utilidades de espaciado y alineación.</p>
     <div class="cat-flex cat-gap-sm cat-flex-wrap">

@@ -1,5 +1,7 @@
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./branding/logos/catcss-dark.svg"><img src="./branding/logos/catcss.svg" width="320" alt="CatCSS"></picture></h1>
 
+<p align="center"><strong>Simple to start. Powerful to grow.</strong></p>
+
 <p align="center">Build a responsive page with one stylesheet. Add JavaScript for tabs and accordions.</p>
 
 **English** · [Español](./README.es.md) · [Visual identity](./branding/README.md) · [npm](https://www.npmjs.com/package/catcss) · [Report an issue](https://github.com/Franperiyeah/CatCSS-Open-source/issues)

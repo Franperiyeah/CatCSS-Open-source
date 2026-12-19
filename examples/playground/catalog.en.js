@@ -5,7 +5,7 @@ const catalog = [
     'Overview',
     'Try the local build. Switch themes and copy the HTML. Components still use their original class names.',
     `<article class="card">
-  <header class="card-header">CatCSS · Quick start</header>
+  <header class="card-header">Simple to start. Powerful to grow.</header>
   <div class="card-body">
     <p>Combine a card with spacing and alignment utilities.</p>
     <div class="cat-flex cat-gap-sm cat-flex-wrap">

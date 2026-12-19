@@ -1,5 +1,7 @@
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./branding/logos/catcss-dark.svg"><img src="./branding/logos/catcss.svg" width="320" alt="CatCSS"></picture></h1>
 
+<p align="center"><strong>Fácil para empezar. Potente para crecer.</strong></p>
+
 <p align="center">Crea una página adaptable con una hoja de estilos. Añade JavaScript para las pestañas y los acordeones.</p>
 
 [English](./README.md) · **Español** · [Identidad visual](./branding/README.md) · [npm](https://www.npmjs.com/package/catcss) · [Comunicar un problema](https://github.com/Franperiyeah/CatCSS-Open-source/issues)

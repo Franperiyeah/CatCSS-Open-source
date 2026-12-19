@@ -299,3 +299,36 @@ test('Guide navigation supports keyboard and keeps the translated section', asyn
   await expect(page).toHaveURL(/foundations[.]html#spacing$/);
   await expect(page.locator('#spacing h2')).toBeInViewport();
 });
+
+test('The button editor keeps the example and HTML in sync', async ({ page }) => {
+  for (const suffix of ['', '-es']) {
+    await page.goto(local('docs/examples' + suffix + '.html'));
+    await page.locator('main a[href="buttons' + suffix + '.html"]').click();
+    const button = page.locator('.button-preview button');
+    await page.selectOption('#variant', 'btn-secondary');
+    await page.check('#round');
+    await expect(button).toHaveClass('btn btn-secondary cat-rounded-full');
+    await button.press('Enter');
+    await button.press('Space');
+    await expect(page.locator('#presses')).toContainText('2');
+    await page.check('#disable');
+    await expect(button).toBeDisabled();
+    await expect(page.locator('#snippet')).toHaveText(await button.evaluate((el) => el.outerHTML));
+    await page.evaluate(() =>
+      Object.defineProperty(navigator, 'clipboard', {
+        value: {
+          writeText: async (text) => {
+            window.copied = text;
+          },
+        },
+      }),
+    );
+    await page.click('#copy');
+    expect(await page.evaluate(() => window.copied)).toBe(
+      await button.evaluate((el) => el.outerHTML),
+    );
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  }
+});

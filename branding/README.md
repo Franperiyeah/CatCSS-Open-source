@@ -11,9 +11,17 @@
 
 ## English
 
+**Simple to start. Powerful to grow.**
+
+Use the tagline on the home page or when introducing the project. Keep both sentences together as text separate from the logo.
+
 Keep the five pieces separated. Leave half the symbol height clear around the logo. The lettering uses vector outlines and needs no external font. Use deep teal on white and mint on midnight.
 
 ## Español
+
+**Fácil para empezar. Potente para crecer.**
+
+Usa el lema en la portada o al presentar el proyecto. Mantén las dos frases juntas, como texto independiente del logotipo.
 
 Conserva las cinco piezas separadas. Deja libre la mitad de la altura del símbolo alrededor del logo. Las letras son trazados vectoriales que funcionan sin fuentes externas. Usa petróleo sobre blanco y menta sobre medianoche.
 
