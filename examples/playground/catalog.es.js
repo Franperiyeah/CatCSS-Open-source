@@ -46,7 +46,12 @@ const catalog = [
           s +
           '</div>',
       )
-      .join('\n'),
+      .join('\n') +
+      `
+<div class="cat-flex cat-flex-wrap cat-gap-sm cat-p-md">
+  <button class="btn btn-primary">Guardar</button>
+  <button class="btn btn-secondary">Cancelar</button>
+</div>`,
   ],
   [
     'Fundamentos',

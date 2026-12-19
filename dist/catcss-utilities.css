@@ -134,20 +134,38 @@
   .cat-gap-0 {
     gap: 0;
   }
+  .cat-gap-0:is(.grid, .card-row) {
+    --cat-grid-gap: 0px;
+  }
   .cat-gap-xs {
     gap: var(--cat-spacing-xs);
+  }
+  .cat-gap-xs:is(.grid, .card-row) {
+    --cat-grid-gap: var(--cat-spacing-xs);
   }
   .cat-gap-sm {
     gap: var(--cat-spacing-sm);
   }
+  .cat-gap-sm:is(.grid, .card-row) {
+    --cat-grid-gap: var(--cat-spacing-sm);
+  }
   .cat-gap-md {
     gap: var(--cat-spacing-md);
+  }
+  .cat-gap-md:is(.grid, .card-row) {
+    --cat-grid-gap: var(--cat-spacing-md);
   }
   .cat-gap-lg {
     gap: var(--cat-spacing-lg);
   }
+  .cat-gap-lg:is(.grid, .card-row) {
+    --cat-grid-gap: var(--cat-spacing-lg);
+  }
   .cat-gap-xl {
     gap: var(--cat-spacing-xl);
+  }
+  .cat-gap-xl:is(.grid, .card-row) {
+    --cat-grid-gap: var(--cat-spacing-xl);
   }
   .cat-mx-0 {
     margin-inline: 0;
@@ -363,6 +381,15 @@
   }
   .cat-h-auto {
     height: auto;
+  }
+  .cat-max-w-full {
+    max-width: 100%;
+  }
+  .cat-min-w-0 {
+    min-width: 0;
+  }
+  .cat-w-fit {
+    width: fit-content;
   }
 }
 

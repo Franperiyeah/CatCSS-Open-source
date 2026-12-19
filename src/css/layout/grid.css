@@ -4,7 +4,10 @@
 .grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem; /* Espaciado entre columnas */
+
+  --cat-grid-gap: var(--cat-spacing-md);
+
+  gap: var(--cat-grid-gap); /* Espaciado entre columnas */
 }
 
 /* Columna básica */
@@ -14,51 +17,51 @@
 
 /* Columnas de ancho personalizado */
 .grid-col-1 {
-  flex: 1 1 calc(8.33% - 1rem);
+  flex: 1 1 calc((100% + var(--cat-grid-gap)) * 1 / 12 - var(--cat-grid-gap));
 }
 
 .grid-col-2 {
-  flex: 1 1 calc(16.66% - 1rem);
+  flex: 1 1 calc((100% + var(--cat-grid-gap)) * 2 / 12 - var(--cat-grid-gap));
 }
 
 .grid-col-3 {
-  flex: 1 1 calc(25% - 1rem);
+  flex: 1 1 calc((100% + var(--cat-grid-gap)) * 3 / 12 - var(--cat-grid-gap));
 }
 
 .grid-col-4 {
-  flex: 1 1 calc(33.33% - 1rem);
+  flex: 1 1 calc((100% + var(--cat-grid-gap)) * 4 / 12 - var(--cat-grid-gap));
 }
 
 .grid-col-5 {
-  flex: 1 1 calc(41.66% - 1rem);
+  flex: 1 1 calc((100% + var(--cat-grid-gap)) * 5 / 12 - var(--cat-grid-gap));
 }
 
 .grid-col-6 {
-  flex: 1 1 calc(50% - 1rem);
+  flex: 1 1 calc((100% + var(--cat-grid-gap)) * 6 / 12 - var(--cat-grid-gap));
 }
 
 .grid-col-7 {
-  flex: 1 1 calc(58.33% - 1rem);
+  flex: 1 1 calc((100% + var(--cat-grid-gap)) * 7 / 12 - var(--cat-grid-gap));
 }
 
 .grid-col-8 {
-  flex: 1 1 calc(66.66% - 1rem);
+  flex: 1 1 calc((100% + var(--cat-grid-gap)) * 8 / 12 - var(--cat-grid-gap));
 }
 
 .grid-col-9 {
-  flex: 1 1 calc(75% - 1rem);
+  flex: 1 1 calc((100% + var(--cat-grid-gap)) * 9 / 12 - var(--cat-grid-gap));
 }
 
 .grid-col-10 {
-  flex: 1 1 calc(83.33% - 1rem);
+  flex: 1 1 calc((100% + var(--cat-grid-gap)) * 10 / 12 - var(--cat-grid-gap));
 }
 
 .grid-col-11 {
-  flex: 1 1 calc(91.66% - 1rem);
+  flex: 1 1 calc((100% + var(--cat-grid-gap)) * 11 / 12 - var(--cat-grid-gap));
 }
 
 .grid-col-12 {
-  flex: 1 1 calc(100% - 1rem);
+  flex: 1 1 100%;
 }
 
 /* Alineación vertical */

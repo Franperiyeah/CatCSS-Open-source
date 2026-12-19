@@ -249,3 +249,25 @@ a:focus-visible {
 .type-scale code {
   width: 205px;
 }
+.space-scale > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) 44px minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.space-scale i {
+  background: var(--brand);
+  height: 22px;
+  border-radius: 3px;
+}
+@media (width <= 650px) {
+  .space-scale > div {
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+  .space-scale code:last-child {
+    grid-column: 1/-1;
+  }
+}

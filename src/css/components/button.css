@@ -1,7 +1,7 @@
 /* Buttons.css - Estilos para botones */
 .btn {
   display: inline-block;
-  padding: 0.5rem 1rem;
+  padding: var(--cat-spacing-sm) var(--cat-spacing-md);
   border-radius: 4px;
   text-align: center;
   font-size: var(--cat-font-size-base);

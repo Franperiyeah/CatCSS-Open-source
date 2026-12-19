@@ -15,7 +15,7 @@
 .accordion-header {
   background-color: var(--cat-color-surface);
   color: var(--cat-color-text);
-  padding: 1rem;
+  padding: var(--cat-spacing-md);
   cursor: pointer;
   font-size: var(--cat-font-size-base);
   font-weight: var(--cat-font-weight-bold);
@@ -33,7 +33,7 @@
 
 .accordion-content {
   display: none;
-  padding: 1rem;
+  padding: var(--cat-spacing-md);
   background-color: var(--cat-color-surface);
   color: var(--cat-color-text);
   font-size: var(--cat-font-size-base);

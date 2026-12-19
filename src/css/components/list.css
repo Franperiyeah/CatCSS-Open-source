@@ -10,25 +10,25 @@
 .list-item {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0;
+  gap: var(--cat-spacing-sm);
+  padding: var(--cat-spacing-sm) 0;
   border-bottom: 1px solid var(--cat-color-border);
 }
 
 /* Variantes de listas */
 .list-bullet {
   list-style: disc inside;
-  padding-left: 1.5rem;
+  padding-left: var(--cat-spacing-lg);
 }
 
 .list-numbered {
   list-style: decimal inside;
-  padding-left: 1.5rem;
+  padding-left: var(--cat-spacing-lg);
 }
 
 /* Listas con íconos */
 .list-icon .list-item {
-  gap: 1rem;
+  gap: var(--cat-spacing-md);
 }
 
 .list-icon .list-item-icon {
@@ -38,14 +38,14 @@
 
 /* Listas compactas */
 .list-compact .list-item {
-  padding: 0.25rem 0;
+  padding: var(--cat-spacing-xs) 0;
   font-size: var(--cat-font-size-sm);
 }
 
 /* Listas horizontales */
 .list-horizontal {
   display: flex;
-  gap: 1rem;
+  gap: var(--cat-spacing-md);
 }
 
 .list-horizontal .list-item {

@@ -2,13 +2,13 @@
 
 /* Base */
 .alert {
-  padding: 1rem;
+  padding: var(--cat-spacing-md);
   border-radius: 4px;
-  margin-bottom: 1rem;
+  margin-bottom: var(--cat-spacing-md);
   font-size: var(--cat-font-size-base);
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--cat-spacing-sm);
 }
 
 .alert-icon {

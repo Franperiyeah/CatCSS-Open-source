@@ -200,3 +200,41 @@ test('Both guides show live typography and semantic colors', async ({ page }) =>
     );
   }
 });
+
+test('Spacing tokens resize controls and preserve grid and card rows', async ({ page }) => {
+  await page.setContent(
+    '<button class="btn">Demo</button><div class="grid"><div class="grid-col-4">4</div><div class="grid-col-8">8</div></div><div class="card-row"><div class="card">A</div><div class="card">B</div><div class="card">C</div></div><div class="spinner"></div>',
+  );
+  await page.addStyleTag({ path: resolve('dist/catcss.css') });
+  await page.addStyleTag({ content: 'body{--cat-spacing-md:12px;--cat-spinner-size:32px}' });
+  await expect(page.locator('.btn')).toHaveCSS('padding-left', '12px');
+  await expect(page.locator('.spinner')).toHaveCSS('width', '32px');
+  for (const [size, gap] of [
+    ['', 12],
+    ['0', 0],
+    ['sm', 8],
+    ['lg', 24],
+    ['xl', 32],
+  ]) {
+    for (const name of ['grid', 'card-row']) {
+      const box = page.locator('.' + name);
+      const stats = await box.evaluate(
+        (el, { name, size }) => {
+          el.className = name + (size ? ' cat-gap-' + size : '');
+          const [a, b] = Array.from(el.children, (c) => c.getBoundingClientRect());
+          return [
+            Math.abs(a.top - b.top),
+            b.left - a.right,
+            Math.abs(
+              el.lastElementChild.getBoundingClientRect().right - el.getBoundingClientRect().right,
+            ),
+          ];
+        },
+        { name, size },
+      );
+      expect(stats[0]).toBe(0);
+      expect(stats[1]).toBeCloseTo(gap, 0);
+      expect(stats[2]).toBeLessThan(1);
+    }
+  }
+});

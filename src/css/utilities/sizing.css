@@ -15,3 +15,15 @@
 .cat-h-auto {
   height: auto;
 }
+
+.cat-max-w-full {
+  max-width: 100%;
+}
+
+.cat-min-w-0 {
+  min-width: 0;
+}
+
+.cat-w-fit {
+  width: fit-content;
+}

@@ -35,6 +35,7 @@
       <a class="palette-link" href="#palette">Color palette</a>
       <a class="palette-link" href="#semantic">Semantic colors</a>
       <a class="palette-link" href="#typography">Typography</a>
+      <a class="palette-link" href="#spacing">Spacing and sizing</a>
       <section id="getting-started">
         <h2>Start with one stylesheet</h2>
         <p>
@@ -223,6 +224,60 @@
 &lt;p class="cat-text-sm cat-text-semibold"&gt;Reading time · 3 min&lt;/p&gt;
 &lt;code class="cat-text-mono"&gt;--cat-font-size-lg&lt;/code&gt;</code></pre>
         <a href="../examples/playground/index.html#tipografia">Copy the example</a>
+      </section>
+      <section id="spacing">
+        <h2>Spacing and sizing</h2>
+        <p>
+          Use m for margin, p for padding and gap for the space between items. Each bar shows the
+          real size. Pixel values assume a 16px root.
+        </p>
+        <div class="space-scale">
+          <div>
+            <code>--cat-spacing-xs</code
+            ><i style="width: var(--cat-spacing-xs)" aria-hidden="true"></i
+            ><span>0.25rem · 4px</span><code>.cat-p-xs</code>
+          </div>
+          <div>
+            <code>--cat-spacing-sm</code
+            ><i style="width: var(--cat-spacing-sm)" aria-hidden="true"></i><span>0.5rem · 8px</span
+            ><code>.cat-p-sm</code>
+          </div>
+          <div>
+            <code>--cat-spacing-md</code
+            ><i style="width: var(--cat-spacing-md)" aria-hidden="true"></i><span>1rem · 16px</span
+            ><code>.cat-p-md</code>
+          </div>
+          <div>
+            <code>--cat-spacing-lg</code
+            ><i style="width: var(--cat-spacing-lg)" aria-hidden="true"></i
+            ><span>1.5rem · 24px</span><code>.cat-p-lg</code>
+          </div>
+          <div>
+            <code>--cat-spacing-xl</code
+            ><i style="width: var(--cat-spacing-xl)" aria-hidden="true"></i><span>2rem · 32px</span
+            ><code>.cat-p-xl</code>
+          </div>
+        </div>
+        <p>
+          Override a token on a container to change its children. The grid uses the same gap to size
+          its columns.
+        </p>
+        <pre tabindex="0"><code>.compact { --cat-spacing-md: 0.75rem; }
+
+&lt;div class="compact cat-flex cat-flex-wrap cat-gap-sm cat-p-md"&gt;
+  &lt;button class="btn btn-primary"&gt;Save&lt;/button&gt;
+  &lt;button class="btn btn-secondary"&gt;Cancel&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        <p>
+          Use <code>cat-max-w-full</code> to limit width, <code>cat-min-w-0</code> to allow flex
+          items to shrink and <code>cat-w-fit</code> to fit content.
+        </p>
+        <p>
+          Set the maximum width of forms and modals with <code>--cat-form-max-width</code> and
+          <code>--cat-modal-max-width</code>. Use <code>--cat-spinner-size</code> and
+          <code>--cat-tooltip-arrow-size</code> to resize the spinner and the tooltip arrow.
+        </p>
+        <a href="../examples/playground/index.html#espaciado">Try spacing</a>
       </section>
     </main>
   </body>

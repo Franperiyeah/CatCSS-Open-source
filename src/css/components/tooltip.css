@@ -11,7 +11,7 @@
   background-color: var(--cat-color-primary);
   color: var(--cat-color-on-primary);
   text-align: center;
-  padding: 0.5rem;
+  padding: var(--cat-spacing-sm);
   border-radius: 4px;
   position: absolute;
   z-index: 1;
@@ -33,8 +33,8 @@
   position: absolute;
   top: 100%;
   left: 50%;
-  margin-left: -5px;
-  border-width: 5px;
+  transform: translateX(-50%);
+  border-width: var(--cat-tooltip-arrow-size);
   border-style: solid;
   border-color: var(--cat-color-primary) transparent transparent transparent;
 }

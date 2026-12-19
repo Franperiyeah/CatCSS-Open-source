@@ -1,0 +1,7 @@
+/* CatCSS - Component dimensions */
+:root {
+  --cat-form-max-width: 31.25rem;
+  --cat-modal-max-width: 31.25rem;
+  --cat-spinner-size: 2.5rem;
+  --cat-tooltip-arrow-size: 0.3125rem;
+}

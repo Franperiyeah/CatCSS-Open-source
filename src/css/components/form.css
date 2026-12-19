@@ -1,8 +1,8 @@
 /* Form Styles */
 form {
-  max-width: 500px;
+  max-width: var(--cat-form-max-width);
   margin: 0 auto;
-  padding: 1rem;
+  padding: var(--cat-spacing-md);
   border: 1px solid var(--cat-color-border);
   border-radius: 5px;
   background-color: var(--cat-color-surface);
@@ -13,7 +13,7 @@ form label {
   display: block;
   font-size: var(--cat-font-size-base);
   font-weight: var(--cat-font-weight-bold);
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--cat-spacing-sm);
 }
 
 form input[type='text'],
@@ -22,8 +22,8 @@ form input[type='password'],
 form select,
 form textarea {
   width: 100%;
-  padding: 0.75rem;
-  margin-bottom: 1rem;
+  padding: calc(var(--cat-spacing-sm) + var(--cat-spacing-xs));
+  margin-bottom: var(--cat-spacing-md);
   border: 1px solid var(--cat-color-outline);
   border-radius: 5px;
   font-size: var(--cat-font-size-base);
@@ -42,13 +42,13 @@ form textarea:focus {
 
 form input[type='checkbox'],
 form input[type='radio'] {
-  margin-right: 0.5rem;
+  margin-right: var(--cat-spacing-sm);
 }
 
 form button {
   background-color: var(--cat-color-primary);
   color: var(--cat-color-on-primary);
-  padding: 0.75rem 1.5rem;
+  padding: calc(var(--cat-spacing-sm) + var(--cat-spacing-xs)) var(--cat-spacing-lg);
   border: none;
   border-radius: 5px;
   font-size: var(--cat-font-size-base);

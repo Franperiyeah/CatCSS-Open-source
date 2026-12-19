@@ -2,13 +2,13 @@
 .tabs {
   display: flex;
   border-bottom: 2px solid var(--cat-color-border);
-  margin-bottom: 1rem;
+  margin-bottom: var(--cat-spacing-md);
 }
 
 .tabs .tab {
   flex: 1;
   text-align: center;
-  padding: 0.5rem 1rem;
+  padding: var(--cat-spacing-sm) var(--cat-spacing-md);
   cursor: pointer;
   font-size: var(--cat-font-size-base);
   font-weight: var(--cat-font-weight-bold);
@@ -31,7 +31,7 @@
 
 .tab-content {
   display: none;
-  padding: 1rem;
+  padding: var(--cat-spacing-md);
   border: 1px solid var(--cat-color-border);
   border-radius: 4px;
   background-color: var(--cat-color-surface);
