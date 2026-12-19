@@ -332,3 +332,41 @@ test('The button editor keeps the example and HTML in sync', async ({ page }) =>
     );
   }
 });
+
+test('Card editor and copied markup match in both languages and themes', async ({ page }) => {
+  for (const lang of ['en', 'es']) {
+    await page.goto(local('docs/cards' + (lang === 'es' ? '-es' : '') + '.html'));
+    await page.check('#compact');
+    await page.check('#centered');
+    const card = page.locator('.card-preview article');
+    for (const colorScheme of ['dark', 'light']) {
+      await page.emulateMedia({ colorScheme });
+      for (const variant of ['primary', 'secondary', 'success', 'danger', 'warning', 'info', '']) {
+        await page.selectOption('#variant', variant);
+        await expect(card).toHaveClass(
+          'card' + (variant ? ' card-' + variant : '') + ' card-compact card-centered',
+        );
+        await expect(page.locator('#snippet')).toHaveText(
+          await card.evaluate((el) => el.outerHTML),
+        );
+        await expect(card.locator('footer')).toHaveCSS('text-align', 'right');
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+          true,
+        );
+      }
+    }
+    await page.evaluate(() =>
+      Object.defineProperty(navigator, 'clipboard', {
+        value: {
+          writeText: async (text) => {
+            window.copied = text;
+          },
+        },
+      }),
+    );
+    await page.click('#copy');
+    expect(await page.evaluate(() => window.copied)).toBe(
+      await page.locator('#snippet').textContent(),
+    );
+  }
+});

@@ -41,7 +41,16 @@ async function run() {
           ['en', 'index'],
           ['es', 'es'],
         ]) {
-          const guides = ['home', 'choose', 'start', 'brand', 'foundations', 'buttons', 'examples'];
+          const guides = [
+            'home',
+            'choose',
+            'start',
+            'brand',
+            'foundations',
+            'buttons',
+            'cards',
+            'examples',
+          ];
           for (const guide of guides) {
             const name = guide === 'home' ? file : guide + (lang === 'es' ? '-es' : '');
             await page.goto(pathToFileURL(resolve('docs', name + '.html')).href);

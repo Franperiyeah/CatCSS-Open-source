@@ -467,3 +467,14 @@ main {
 #copy[hidden] {
   display: none;
 }
+
+.card-preview {
+  padding: 1.5rem 1rem;
+  margin-top: 1rem;
+  background: var(--soft);
+  border-radius: 0.5rem;
+}
+.card-preview .card {
+  max-width: 28rem;
+  margin: auto;
+}

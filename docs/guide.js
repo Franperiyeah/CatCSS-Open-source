@@ -30,3 +30,24 @@ function syncSection() {
 }
 addEventListener('hashchange', syncSection);
 syncSection();
+
+const snippet = document.getElementById('snippet');
+const copyButton = document.getElementById('copy');
+const feedback = document.getElementById('feedback');
+if (copyButton) {
+  const spanishButtons = document.documentElement.lang === 'es';
+  copyButton.hidden = false;
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(snippet.textContent);
+      feedback.textContent = spanishButtons ? 'HTML copiado' : 'HTML copied';
+    } catch {
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.selectAllChildren(snippet);
+      feedback.textContent = spanishButtons
+        ? 'Código seleccionado. Usa el comando Copiar.'
+        : 'Code selected. Use the Copy command.';
+    }
+  });
+}
