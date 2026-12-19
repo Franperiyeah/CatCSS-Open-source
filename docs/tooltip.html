@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tooltips · CatCSS</title>
+    <script src="preferences.js"></script>
+    <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="es" href="tooltip-es.html" />
+    <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+    <script defer src="guide.js"></script>
+    <script defer src="search-index.js"></script>
+    <script defer src="explore.js"></script>
+    <script defer src="../dist/catcss.js"></script>
+    <script defer src="samples.js"></script>
+  </head>
+  <body>
+    <a class="skip-guide" href="#content">Skip to content</a>
+    <header>
+      <nav aria-label="Language">
+        <picture
+          ><source
+            media="(prefers-color-scheme: dark)"
+            srcset="../branding/logos/catcss-dark.svg" />
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
+        ><b>English</b>
+        <a lang="es" href="tooltip-es.html">Español</a>
+      </nav>
+    </header>
+    <div class="guide-layout">
+      <nav class="guide-nav" aria-label="Documentation">
+        <button hidden aria-expanded="false" aria-controls="guide-links" type="button">
+          Browse documentation
+        </button>
+        <div id="guide-links">
+          <strong>Documentation</strong> <a href="index.html">Home</a>
+          <a href="choose.html">Why CatCSS</a> <a href="start.html">Get started</a>
+          <a href="foundations.html">Foundations</a>
+          <a href="examples.html">Examples</a> <a href="brand.html">Brand</a
+          ><strong>Components</strong><a href="buttons.html">Buttons</a>
+          <a href="cards.html">Cards</a> <a href="forms.html">Forms</a>
+          <a href="alerts.html">Alerts</a> <a href="badges.html">Badges</a>
+          <a href="lists.html">Lists</a> <a href="navbar.html">Navigation bar</a>
+          <a href="breadcrumbs.html">Breadcrumbs</a> <a href="accordion.html">Accordion</a>
+          <a href="tabs.html">Tabs</a> <a href="modal.html">Modal dialogs</a>
+          <a aria-current="page" href="tooltip.html">Tooltips</a>
+          <a href="spinner.html">Loading indicators</a> <strong>On this page</strong
+          ><a href="#demo">Live example</a><a href="#usage">How it works</a
+          ><a href="#access">Accessibility</a><a href="#reference">Reference</a>
+        </div>
+      </nav>
+      <main tabindex="-1" id="content">
+        <small>CATCSS 2.0 / DOCUMENTATION</small>
+        <h1>Tooltips</h1>
+        <p>
+          Add a short explanation to an already clear control. Keep required instructions outside
+          the tooltip so they remain available on touch screens.
+        </p>
+        <section id="demo">
+          <h2>Live example</h2>
+          <div class="component-sample" data-example="tooltip">
+            <button class="btn btn-primary tooltip" type="button" aria-describedby="hint">
+              Delivery time<span class="tooltip-text" id="hint" role="tooltip"
+                >Two business days</span
+              >
+            </button>
+          </div>
+          <pre
+            tabindex="0"
+          ><code id="snippet">&lt;button class="btn btn-primary tooltip" type="button" aria-describedby="hint"&gt;Delivery time&lt;span class="tooltip-text" id="hint" role="tooltip"&gt;Two business days&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+          <button type="button" class="btn btn-secondary" id="copy" hidden>Copy HTML</button>
+          <span id="feedback" role="status"></span>
+          <p>Load the framework script once for this interaction.</p>
+          <pre
+            tabindex="0"
+          ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+        </section>
+        <section id="usage">
+          <h2>How it works</h2>
+          <p>
+            Hover over the trigger or reach it with Tab. Move the pointer over the hint to read it.
+            Escape dismisses it without moving focus.
+          </p>
+        </section>
+        <section id="access">
+          <h2>Accessibility</h2>
+          <p>
+            Link the text to its control with aria-describedby. Keep interactive links and buttons
+            out of the tooltip. Place the control where there is room above it.
+          </p>
+        </section>
+        <section id="reference">
+          <h2>Reference</h2>
+          <p><code>.tooltip</code> · <code>.tooltip-text</code></p>
+          <a href="examples.html">Explore all examples</a>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -155,11 +155,11 @@ const catalog = [
     'Componentes',
     'navegacion',
     'Navegación',
-    'El menú móvil usa un controlador del ejemplo incluido en el HTML.',
+    'Abre el menú móvil con catcss.js. Escape devuelve el foco al botón.',
     `<nav class="navbar" aria-label="Demo">
   <strong class="navbar-logo">CatCSS</strong>
-  <button class="navbar-toggle" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.nextElementSibling.classList.toggle('show'))">Menú</button>
-  <ul class="navbar-menu">
+  <button type="button" class="navbar-toggle" data-cat-menu aria-controls="demo-menu" aria-expanded="false">Menú</button>
+  <ul id="demo-menu" class="navbar-menu">
     <li><a class="navbar-item" href="#grid">Grid</a></li>
     <li><a class="navbar-item" href="#listas">Listas</a></li>
   </ul>
@@ -173,7 +173,7 @@ const catalog = [
     'Interacción',
     'acordeon',
     'Acordeón',
-    'Requiere catcss.js. La actualización de aria-expanded sigue pendiente.',
+    'Requiere catcss.js. Comprueba aria-expanded al abrir y cerrar.',
     `<div class="accordion">
   <div class="accordion-item">
     <button class="accordion-header">¿Qué incluye Core?</button>
@@ -189,8 +189,8 @@ const catalog = [
     'Interacción',
     'tabs',
     'Pestañas',
-    'Requiere catcss.js. Falta la navegación con flechas.',
-    `<div class="tabs">
+    'Requiere catcss.js. Usa las flechas izquierda y derecha.',
+    `<div class="tabs" aria-label="Lenguajes">
   <button class="tab active">HTML</button>
   <button class="tab">CSS</button>
 </div>
@@ -202,12 +202,12 @@ const catalog = [
     'modal',
     'Modal',
     'El ejemplo usa un diálogo nativo y los estilos de CatCSS. Pulsa Escape para cerrar.',
-    `<button onclick="document.getElementById('demo-dialog').showModal()">Abrir diálogo</button>
+    `<button type="button" data-cat-dialog="demo-dialog">Abrir diálogo</button>
 <dialog id="demo-dialog" aria-labelledby="modal-heading" style="padding:0;border:0">
   <div class="modal-header" id="modal-heading">Vista previa</div>
   <div class="modal-body">Este diálogo usa el navegador.</div>
   <div class="modal-footer">
-    <button onclick="this.closest('dialog').close()">Cerrar</button>
+    <button type="button" data-cat-close>Cerrar</button>
   </div>
 </dialog>`,
   ],
@@ -215,7 +215,7 @@ const catalog = [
     'Interacción',
     'tooltip',
     'Tooltip',
-    'El componente actual solo responde al puntero. Comprueba la diferencia al navegar con Tab.',
+    'Usa Tab para enfocar y Escape para cerrar.',
     `<button class="tooltip" aria-describedby="hint">Más información
   <span class="tooltip-text" id="hint" role="tooltip">Ayuda contextual</span>
 </button>`,
@@ -292,11 +292,11 @@ const lessons = {
   ],
   acordeon: [
     'Usa un acordeón para detalles opcionales, como respuestas a preguntas frecuentes. Mantén visibles las instrucciones imprescindibles. El script busca el panel justo después del botón.',
-    'Abre la primera respuesta con Intro y después la segunda. La primera se cierra. El script actual agrupa todas las cabeceras de acordeón de la página, incluso en contenedores distintos.',
+    'Abre la primera respuesta con Intro y después la segunda. La primera se cierra. Los demás acordeones permanecen abiertos.',
   ],
   tabs: [
     'Las pestañas sirven para alternar vistas del mismo tema. Si explicas pasos consecutivos, mantenlos juntos. El script asocia cada botón con un panel por su posición.',
-    'Añade un tercer botón y un tercer panel en el mismo orden. Por ahora usa un solo grupo por página porque el script selecciona las pestañas de todo el documento.',
+    'Añade un tercer botón y un tercer panel en el mismo orden. Cada grupo funciona de forma independiente.',
   ],
   modal: [
     'Usa un diálogo para una tarea breve que requiera atención antes de volver a la página. El navegador gestiona el comportamiento modal y CatCSS da estilo al contenido.',
@@ -304,7 +304,7 @@ const lessons = {
   ],
   tooltip: [
     'Una ayuda emergente puede añadir contexto a una etiqueta clara. Mantén las instrucciones, los errores y la información esencial visibles junto al control.',
-    'Pasa el puntero por el botón, retíralo y enfoca el botón con Tab. Observa qué explicación se perdería quien solo use el teclado.',
+    'Pasa el puntero por el botón, retíralo y enfoca el botón con Tab. Cierra la ayuda con Escape.',
   ],
   accesibilidad: [
     'El enlace de salto ofrece un atajo para quien navega con teclado. El texto comunica el estado de carga, por eso el indicador animado se oculta a las tecnologías de asistencia.',

@@ -10,22 +10,26 @@
   text-align: center;
 }
 
-.badge.success {
+.badge.success,
+.badge.badge-success {
   background-color: var(--cat-color-success);
   color: var(--cat-color-on-success);
 }
 
-.badge.warning {
+.badge.warning,
+.badge.badge-warning {
   background-color: var(--cat-color-warning);
   color: var(--cat-color-on-warning);
 }
 
-.badge.danger {
+.badge.danger,
+.badge.badge-danger {
   background-color: var(--cat-color-danger);
   color: var(--cat-color-on-danger);
 }
 
-.badge.info {
+.badge.info,
+.badge.badge-info {
   background-color: var(--cat-color-info);
   color: var(--cat-color-on-info);
 }

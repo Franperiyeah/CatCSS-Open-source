@@ -78,3 +78,16 @@
     animation: none;
   }
 }
+
+dialog.cat-dialog {
+  width: min(90%, var(--cat-modal-max-width));
+  padding: var(--cat-spacing-md);
+  border: 0;
+  border-radius: var(--cat-border-radius-md);
+  color: var(--cat-color-text);
+  background: var(--cat-color-surface);
+}
+
+dialog.cat-dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}

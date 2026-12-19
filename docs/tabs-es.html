@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pestañas · CatCSS</title>
+    <script src="preferences.js"></script>
+    <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="en" href="tabs.html" />
+    <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+    <script defer src="guide.js"></script>
+    <script defer src="search-index.js"></script>
+    <script defer src="explore.js"></script>
+    <script defer src="../dist/catcss.js"></script>
+    <script defer src="samples.js"></script>
+  </head>
+  <body>
+    <a class="skip-guide" href="#content">Saltar al contenido</a>
+    <header>
+      <nav aria-label="Idioma">
+        <picture
+          ><source
+            media="(prefers-color-scheme: dark)"
+            srcset="../branding/logos/catcss-dark.svg" />
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
+        ><a lang="en" href="tabs.html">English</a> <b>Español</b>
+      </nav>
+    </header>
+    <div class="guide-layout">
+      <nav class="guide-nav" aria-label="Documentación">
+        <button hidden aria-expanded="false" aria-controls="guide-links" type="button">
+          Índice de la guía
+        </button>
+        <div id="guide-links">
+          <strong>Documentación</strong> <a href="es.html">Inicio</a>
+          <a href="choose-es.html">Por qué CatCSS</a> <a href="start-es.html">Primeros pasos</a>
+          <a href="foundations-es.html">Fundamentos</a>
+          <a href="examples-es.html">Ejemplos</a>
+          <a href="brand-es.html">Marca</a><strong>Componentes</strong
+          ><a href="buttons-es.html">Botones</a> <a href="cards-es.html">Tarjetas</a>
+          <a href="forms-es.html">Formularios</a>
+          <a href="alerts-es.html">Alertas</a>
+          <a href="badges-es.html">Insignias</a> <a href="lists-es.html">Listas</a>
+          <a href="navbar-es.html">Barra de navegación</a>
+          <a href="breadcrumbs-es.html">Migas de pan</a> <a href="accordion-es.html">Acordeón</a>
+          <a aria-current="page" href="tabs-es.html">Pestañas</a>
+          <a href="modal-es.html">Modales</a> <a href="tooltip-es.html">Ayudas emergentes</a>
+          <a href="spinner-es.html">Indicadores de carga</a> <strong>En esta página</strong
+          ><a href="#demo">Ejemplo interactivo</a><a href="#usage">Cómo funciona</a
+          ><a href="#access">Accesibilidad</a><a href="#reference">Referencia</a>
+        </div>
+      </nav>
+      <main tabindex="-1" id="content">
+        <small>CATCSS 2.0 / DOCUMENTACIÓN</small>
+        <h1>Pestañas</h1>
+        <p>
+          Usa pestañas para alternar vistas del mismo tema. Si describes pasos consecutivos,
+          mantenlos juntos para que se vea el proceso completo.
+        </p>
+        <section id="demo">
+          <h2>Ejemplo interactivo</h2>
+          <div class="component-sample" data-example="tabs">
+            <div class="tabs" aria-label="Lenguajes">
+              <button type="button" class="tab active">HTML</button>
+              <button type="button" class="tab">CSS</button>
+              <button type="button" class="tab">JS</button>
+            </div>
+            <div class="tab-content active">Estructura</div>
+            <div class="tab-content">Estilos</div>
+            <div class="tab-content">Interacción</div>
+          </div>
+          <pre tabindex="0"><code id="snippet">&lt;div class="tabs" aria-label="Lenguajes"&gt;
+&lt;button type="button" class="tab active"&gt;HTML&lt;/button&gt;
+&lt;button type="button" class="tab"&gt;CSS&lt;/button&gt;
+&lt;button type="button" class="tab"&gt;JS&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="tab-content active"&gt;Estructura&lt;/div&gt;
+&lt;div class="tab-content"&gt;Estilos&lt;/div&gt;
+&lt;div class="tab-content"&gt;Interacción&lt;/div&gt;</code></pre>
+          <button type="button" class="btn btn-secondary" id="copy" hidden>Copiar HTML</button>
+          <span id="feedback" role="status"></span>
+          <p>Carga el script del framework una vez para activar esta interacción.</p>
+          <pre
+            tabindex="0"
+          ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+        </section>
+        <section id="usage">
+          <h2>Cómo funciona</h2>
+          <p>
+            Coloca un panel por botón justo después del contenedor de pestañas y en el mismo orden.
+            Cada grupo es independiente. Usa active para elegir la vista inicial.
+          </p>
+        </section>
+        <section id="access">
+          <h2>Accesibilidad</h2>
+          <p>
+            Entra con Tab y usa las flechas izquierda y derecha para cambiar de vista. Inicio y Fin
+            llevan a los extremos. Tab avanza al panel seleccionado.
+          </p>
+        </section>
+        <section id="reference">
+          <h2>Referencia</h2>
+          <p>
+            <code>.tabs</code> · <code>.tab</code> · <code>.tab-content</code> ·
+            <code>.active</code>
+          </p>
+          <a href="examples-es.html">Explora todos los ejemplos</a>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

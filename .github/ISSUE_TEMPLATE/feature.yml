@@ -1,0 +1,31 @@
+name: 'Feature / Propuesta'
+description: 'Suggest a change / Propón una mejora'
+title: '[Feature] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Spanish is welcome. Do not post secrets or vulnerability details. See [Security](https://github.com/Franperiyeah/CatCSS-Open-source/security).
+
+        Puedes escribir en español o inglés. No publiques secretos ni detalles de vulnerabilidades. Consulta [Seguridad](https://github.com/Franperiyeah/CatCSS-Open-source/security).
+  - type: textarea
+    id: need
+    attributes:
+      label: 'Use case / Caso de uso'
+      description: 'What are you building and where do you get stuck? / ¿Qué estás creando y qué te frena?'
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 'Proposed change / Cambio propuesto'
+      description: 'Show an example of how you would use it. / Muestra cómo lo utilizarías.'
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: 'Alternatives / Alternativas'
+      description: 'Existing workarounds, compatibility or bundle size. / Soluciones actuales, compatibilidad o tamaño.'
+    validations:
+      required: false

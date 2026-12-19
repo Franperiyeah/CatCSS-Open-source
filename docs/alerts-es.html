@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alertas · CatCSS</title>
+    <script src="preferences.js"></script>
+    <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="en" href="alerts.html" />
+    <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+    <script defer src="guide.js"></script>
+    <script defer src="search-index.js"></script>
+    <script defer src="explore.js"></script>
+    <script defer src="../dist/catcss.js"></script>
+    <script defer src="notices.js"></script>
+  </head>
+  <body>
+    <a class="skip-guide" href="#content">Saltar al contenido</a>
+    <header>
+      <nav aria-label="Idioma">
+        <picture
+          ><source
+            media="(prefers-color-scheme: dark)"
+            srcset="../branding/logos/catcss-dark.svg" />
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
+        ><a lang="en" href="alerts.html">English</a> <b>Español</b>
+      </nav>
+    </header>
+    <div class="guide-layout">
+      <nav class="guide-nav" aria-label="Documentación">
+        <button hidden aria-expanded="false" aria-controls="guide-links" type="button">
+          Índice de la guía
+        </button>
+        <div id="guide-links">
+          <strong>Documentación</strong> <a href="es.html">Inicio</a>
+          <a href="choose-es.html">Por qué CatCSS</a> <a href="start-es.html">Primeros pasos</a>
+          <a href="foundations-es.html">Fundamentos</a>
+          <a href="examples-es.html">Ejemplos</a>
+          <a href="brand-es.html">Marca</a><strong>Componentes</strong
+          ><a href="buttons-es.html">Botones</a> <a href="cards-es.html">Tarjetas</a>
+          <a href="forms-es.html">Formularios</a>
+          <a aria-current="page" href="alerts-es.html">Alertas</a>
+          <a href="badges-es.html">Insignias</a> <a href="lists-es.html">Listas</a>
+          <a href="navbar-es.html">Barra de navegación</a>
+          <a href="breadcrumbs-es.html">Migas de pan</a> <a href="accordion-es.html">Acordeón</a>
+          <a href="tabs-es.html">Pestañas</a> <a href="modal-es.html">Modales</a>
+          <a href="tooltip-es.html">Ayudas emergentes</a>
+          <a href="spinner-es.html">Indicadores de carga</a> <strong>En esta página</strong
+          ><a href="#demo">Prueba las variantes</a><a href="#usage">Elegir el mensaje</a
+          ><a href="#access">Accesibilidad</a><a href="#reference">Referencia de clases</a>
+        </div>
+      </nav>
+      <main tabindex="-1" id="content">
+        <small>CATCSS 2.0 / DOCUMENTACIÓN</small>
+        <h1>Alertas</h1>
+        <p>
+          Una alerta explica qué ha ocurrido y cómo actuar. Si falla el guardado, indica si se
+          conservan los cambios y cómo volver a intentarlo.
+        </p>
+        <section id="demo">
+          <h2>Prueba las variantes</h2>
+          <div id="controls" hidden>
+            <label
+              >Variante
+              <select id="variant">
+                <option value="success" data-message="Cambios guardados.">Éxito</option>
+                <option
+                  value="warning"
+                  data-message="Tu sesión termina en cinco minutos. Guarda el borrador."
+                >
+                  Aviso
+                </option>
+                <option
+                  value="danger"
+                  data-message="No se pudo guardar. Revisa la conexión y vuelve a intentarlo."
+                >
+                  Peligro
+                </option>
+                <option value="info" data-message="Hay una nueva versión disponible.">
+                  Información
+                </option>
+              </select></label
+            >
+            <label><input id="dismiss" type="checkbox" /> Permitir cierre</label
+            ><button class="btn btn-secondary" type="button" id="restore">Volver a mostrar</button>
+          </div>
+          <div class="notice-preview">
+            <div class="alert alert-success"><span>Cambios guardados.</span></div>
+          </div>
+          <pre
+            tabindex="0"
+          ><code id="snippet">&lt;div class="alert alert-success"&gt;&lt;span&gt;Cambios guardados.&lt;/span&gt;&lt;/div&gt;</code></pre>
+          <button id="copy" hidden class="btn btn-secondary" type="button">Copiar HTML</button>
+          <span id="feedback" role="status"></span>
+          <p>
+            Las alertas fijas solo requieren CSS. Para activar el cierre, carga este script una vez.
+            La vista previa incluye un botón aparte para recuperar el mensaje.
+          </p>
+          <pre
+            tabindex="0"
+          ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+        </section>
+        <section id="usage">
+          <h2>Elegir el mensaje</h2>
+          <p>
+            Mantén las instrucciones visibles mientras hagan falta. Ofrece un cierre para los avisos
+            opcionales. Al cerrar se añade hidden a la alerta más cercana y se conserva en el
+            documento.
+          </p>
+          <a href="badges-es.html">Insignias</a>
+        </section>
+        <section id="access">
+          <h2>Accesibilidad</h2>
+          <p>
+            Usa role="status" para actualizaciones ordinarias y reserva role="alert" para
+            interrupciones urgentes. Crea la región antes de insertar el mensaje. La clase CSS por
+            sí sola no anuncia los cambios.
+          </p>
+          <p>
+            Indica en data-cat-focus el id de un control enfocable externo a la alerta, sin #.
+            Sustituye restore en el ejemplo copiado por el id de tu control. Prueba el cierre con
+            Intro o Espacio y comprueba el foco.
+          </p>
+        </section>
+        <section id="reference">
+          <h2>Referencia de clases</h2>
+          <dl>
+            <dt><code>.alert</code></dt>
+            <dd>Clase base. Combínala con una variante.</dd>
+            <dt><code>.alert-success</code></dt>
+            <dd>Éxito · Cambios guardados.</dd>
+            <dt><code>.alert-warning</code></dt>
+            <dd>Aviso · Tu sesión termina en cinco minutos. Guarda el borrador.</dd>
+            <dt><code>.alert-danger</code></dt>
+            <dd>Peligro · No se pudo guardar. Revisa la conexión y vuelve a intentarlo.</dd>
+            <dt><code>.alert-info</code></dt>
+            <dd>Información · Hay una nueva versión disponible.</dd>
+            <dt><code>.alert-close</code></dt>
+            <dd>Usa un botón nativo con data-cat-dismiss="alert" y un nombre accesible.</dd>
+          </dl>
+          <a href="../examples/playground/es.html#avisos">Comparar ambos componentes</a>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

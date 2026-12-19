@@ -3,6 +3,8 @@
 /* Contenedor principal */
 .breadcrumb {
   display: flex;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: var(--cat-spacing-sm);
   font-size: var(--cat-font-size-base);

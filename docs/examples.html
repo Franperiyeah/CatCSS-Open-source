@@ -4,12 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Example library · CatCSS</title>
+    <script src="preferences.js"></script>
     <link rel="icon" href="../branding/favicon/favicon.svg" />
     <link rel="stylesheet" href="../dist/catcss.css" />
     <link rel="stylesheet" href="styles/guide.css" />
     <link rel="alternate" hreflang="es" href="examples-es.html" />
     <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
     <script defer src="guide.js"></script>
+    <script defer src="search-index.js"></script>
+    <script defer src="explore.js"></script>
   </head>
   <body>
     <a class="skip-guide" href="#content">Skip to content</a>
@@ -35,17 +38,32 @@
           <a href="foundations.html">Foundations</a>
           <a aria-current="page" href="examples.html">Examples</a> <a href="brand.html">Brand</a
           ><strong>Components</strong><a href="buttons.html">Buttons</a>
-          <a href="cards.html">Cards</a> <a href="forms.html">Forms</a> <strong>On this page</strong
-          ><a href="#components">Browse all 19 examples</a
+          <a href="cards.html">Cards</a> <a href="forms.html">Forms</a>
+          <a href="alerts.html">Alerts</a> <a href="badges.html">Badges</a>
+          <a href="lists.html">Lists</a> <a href="navbar.html">Navigation bar</a>
+          <a href="breadcrumbs.html">Breadcrumbs</a> <a href="accordion.html">Accordion</a>
+          <a href="tabs.html">Tabs</a> <a href="modal.html">Modal dialogs</a>
+          <a href="tooltip.html">Tooltips</a> <a href="spinner.html">Loading indicators</a>
+          <strong>On this page</strong><a href="#components">Browse all 19 examples</a
           ><a href="#api">Interaction and accessibility</a>
         </div>
       </nav>
       <main tabindex="-1" id="content">
         <small>CATCSS 2.0 / DOCUMENTATION</small>
         <h1>Example library</h1>
-        <p><a href="buttons.html">Button guide and live editor</a></p>
-        <p><a href="cards.html">Card guide and live editor</a></p>
-        <p><a href="forms.html">Forms and live validation</a></p>
+        <section id="guides">
+          <h2>Component guides</h2>
+          <p>Choose a component to try it and copy its HTML.</p>
+          <div class="guide-nav-list">
+            <a href="buttons.html">Buttons</a><a href="cards.html">Cards</a
+            ><a href="forms.html">Forms</a><a href="alerts.html">Alerts</a
+            ><a href="badges.html">Badges</a><a href="lists.html">Lists</a
+            ><a href="navbar.html">Navigation bar</a><a href="breadcrumbs.html">Breadcrumbs</a
+            ><a href="accordion.html">Accordion</a><a href="tabs.html">Tabs</a
+            ><a href="modal.html">Modal dialogs</a><a href="tooltip.html">Tooltips</a
+            ><a href="spinner.html">Loading indicators</a>
+          </div>
+        </section>
         <section id="components">
           <h2>Browse all 19 examples</h2>
           <div class="topics">
@@ -98,21 +116,13 @@
         <section id="api">
           <h2>Interaction and accessibility</h2>
           <p>
-            Load this script once for tabs and accordions. The mobile menu and dialog use example
-            code.
+            Load the script once for accordions, tabs, dismissible alerts, mobile menus, dialogs and
+            Escape on tooltips.
           </p>
           <pre
             tabindex="0"
           ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
-          <p>
-            Check keyboard navigation and contrast in both themes. Tabs still lack arrow key support
-            and tooltips require a pointer.
-          </p>
-          <p>
-            Use one tab group per document. The script matches panels by position across the page.
-            Opening an accordion also closes panels in other groups. Its buttons do not yet update
-            aria-expanded.
-          </p>
+          <p>Test each control with a keyboard and check contrast in both themes.</p>
         </section>
       </main>
     </div>

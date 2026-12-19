@@ -43,3 +43,9 @@
 .accordion-content.active {
   display: block;
 }
+
+button.accordion-header {
+  width: 100%;
+  border: 0;
+  text-align: start;
+}

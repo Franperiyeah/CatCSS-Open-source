@@ -15,7 +15,9 @@
   border-radius: var(--cat-border-radius-sm);
   position: absolute;
   z-index: 1;
-  bottom: 125%;
+  bottom: 100%;
+  max-width: min(16rem, 75vw);
+  overflow-wrap: anywhere;
   left: 50%;
   transform: translateX(-50%);
   opacity: 0;
@@ -23,7 +25,7 @@
   font-size: var(--cat-font-size-sm);
 }
 
-.tooltip:hover .tooltip-text {
+.tooltip:is(:hover, :focus-within):not(.cat-tooltip-dismissed) .tooltip-text {
   visibility: visible;
   opacity: 1;
 }
@@ -37,4 +39,10 @@
   border-width: var(--cat-tooltip-arrow-size);
   border-style: solid;
   border-color: var(--cat-color-primary) transparent transparent transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip .tooltip-text {
+    transition: none;
+  }
 }

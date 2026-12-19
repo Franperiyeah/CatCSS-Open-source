@@ -6,9 +6,14 @@
   border-radius: var(--cat-border-radius-sm);
   margin-bottom: var(--cat-spacing-md);
   font-size: var(--cat-font-size-base);
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   gap: var(--cat-spacing-sm);
+}
+
+.alert[hidden] {
+  display: none;
 }
 
 .alert-icon {
@@ -17,7 +22,10 @@
 
 .alert-close {
   color: inherit;
-  margin-left: auto;
+  margin-inline-start: auto;
+  min-width: 2rem;
+  min-height: 2rem;
+  flex-shrink: 0;
   font-size: var(--cat-font-size-xl);
   cursor: pointer;
   background: none;

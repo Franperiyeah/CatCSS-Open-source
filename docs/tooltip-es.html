@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ayudas emergentes · CatCSS</title>
+    <script src="preferences.js"></script>
+    <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="en" href="tooltip.html" />
+    <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+    <script defer src="guide.js"></script>
+    <script defer src="search-index.js"></script>
+    <script defer src="explore.js"></script>
+    <script defer src="../dist/catcss.js"></script>
+    <script defer src="samples.js"></script>
+  </head>
+  <body>
+    <a class="skip-guide" href="#content">Saltar al contenido</a>
+    <header>
+      <nav aria-label="Idioma">
+        <picture
+          ><source
+            media="(prefers-color-scheme: dark)"
+            srcset="../branding/logos/catcss-dark.svg" />
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
+        ><a lang="en" href="tooltip.html">English</a> <b>Español</b>
+      </nav>
+    </header>
+    <div class="guide-layout">
+      <nav class="guide-nav" aria-label="Documentación">
+        <button hidden aria-expanded="false" aria-controls="guide-links" type="button">
+          Índice de la guía
+        </button>
+        <div id="guide-links">
+          <strong>Documentación</strong> <a href="es.html">Inicio</a>
+          <a href="choose-es.html">Por qué CatCSS</a> <a href="start-es.html">Primeros pasos</a>
+          <a href="foundations-es.html">Fundamentos</a>
+          <a href="examples-es.html">Ejemplos</a>
+          <a href="brand-es.html">Marca</a><strong>Componentes</strong
+          ><a href="buttons-es.html">Botones</a> <a href="cards-es.html">Tarjetas</a>
+          <a href="forms-es.html">Formularios</a>
+          <a href="alerts-es.html">Alertas</a>
+          <a href="badges-es.html">Insignias</a> <a href="lists-es.html">Listas</a>
+          <a href="navbar-es.html">Barra de navegación</a>
+          <a href="breadcrumbs-es.html">Migas de pan</a> <a href="accordion-es.html">Acordeón</a>
+          <a href="tabs-es.html">Pestañas</a> <a href="modal-es.html">Modales</a>
+          <a aria-current="page" href="tooltip-es.html">Ayudas emergentes</a>
+          <a href="spinner-es.html">Indicadores de carga</a> <strong>En esta página</strong
+          ><a href="#demo">Ejemplo interactivo</a><a href="#usage">Cómo funciona</a
+          ><a href="#access">Accesibilidad</a><a href="#reference">Referencia</a>
+        </div>
+      </nav>
+      <main tabindex="-1" id="content">
+        <small>CATCSS 2.0 / DOCUMENTACIÓN</small>
+        <h1>Ayudas emergentes</h1>
+        <p>
+          Añade una explicación breve a un control que ya se entienda. Mantén las instrucciones
+          obligatorias fuera de la ayuda para que estén disponibles en pantallas táctiles.
+        </p>
+        <section id="demo">
+          <h2>Ejemplo interactivo</h2>
+          <div class="component-sample" data-example="tooltip">
+            <button class="btn btn-primary tooltip" type="button" aria-describedby="hint">
+              Plazo de entrega<span class="tooltip-text" id="hint" role="tooltip"
+                >Dos días laborables</span
+              >
+            </button>
+          </div>
+          <pre
+            tabindex="0"
+          ><code id="snippet">&lt;button class="btn btn-primary tooltip" type="button" aria-describedby="hint"&gt;Plazo de entrega&lt;span class="tooltip-text" id="hint" role="tooltip"&gt;Dos días laborables&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+          <button type="button" class="btn btn-secondary" id="copy" hidden>Copiar HTML</button>
+          <span id="feedback" role="status"></span>
+          <p>Carga el script del framework una vez para activar esta interacción.</p>
+          <pre
+            tabindex="0"
+          ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+        </section>
+        <section id="usage">
+          <h2>Cómo funciona</h2>
+          <p>
+            Pasa el puntero por el control o llega con Tab. Puedes pasar el puntero al mensaje para
+            leerlo. Escape lo oculta sin mover el foco.
+          </p>
+        </section>
+        <section id="access">
+          <h2>Accesibilidad</h2>
+          <p>
+            Asocia el texto con su control mediante aria-describedby. Evita enlaces o botones dentro
+            de la ayuda. Deja espacio encima del control para el mensaje.
+          </p>
+        </section>
+        <section id="reference">
+          <h2>Referencia</h2>
+          <p><code>.tooltip</code> · <code>.tooltip-text</code></p>
+          <a href="examples-es.html">Explora todos los ejemplos</a>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

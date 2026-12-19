@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Simple to start. Powerful to grow.</strong></p>
 
-<p align="center">Build a responsive page with one stylesheet. Add JavaScript for tabs and accordions.</p>
+<p align="center">Build a responsive page with one stylesheet. Add JavaScript for tabs, accordions and dismissible alerts.</p>
 
 **English** · [Español](./README.es.md) · [Visual identity](./branding/README.md) · [npm](https://www.npmjs.com/package/catcss) · [Report an issue](https://github.com/Franperiyeah/CatCSS-Open-source/issues)
 
@@ -55,13 +55,17 @@ Save this as `demo.html` at the repository root. The card uses the system theme.
 | `catcss-core.min.css`      | Design tokens, reset, typography, focus styles and themes |
 | `catcss-utilities.min.css` | Standalone utilities with spacing and typography tokens   |
 
-For tabs and accordions, add `<script defer src="./dist/catcss.min.js"></script>`. The mobile menu and dialog demos supply their own behavior.
+For tabs, accordions and dismissible alerts, add `<script defer src="./dist/catcss.min.js"></script>`. The bundle also includes mobile navigation, native dialog controls and Escape for tooltips.
 
 The [guide](./docs/index.html) and [19 examples](./examples/playground/index.html) are HTML files. Open them locally to interact with them.
 
 [Semantic colors](./docs/foundations.html#semantic) · [Typography](./docs/foundations.html#typography) · [Spacing and sizing](./docs/foundations.html#spacing) · [Borders and radii](./docs/foundations.html#borders)
 
 ## Contribute
+
+[Contributing](./CONTRIBUTING.md) · [Code of conduct](./CODE_OF_CONDUCT.md) · [Security](./SECURITY.md) · [Changelog](./CHANGELOG.md) · [Roadmap](./ROADMAP.md)
+
+Try a component and tell us what you wanted to build. We welcome [issues](https://github.com/Franperiyeah/CatCSS-Open-source/issues/new/choose) and pull requests in English or Spanish. Target the `develop` branch.
 
 Use Node.js and npm. Edit `src/`, then regenerate `dist/`.
 
@@ -71,6 +75,6 @@ npm run check
 npm run build:report
 ```
 
-Prettier and Stylelint check formatting and CSS rules. Test contrast in both themes and navigate with the keyboard. Known gaps include pastel button contrast, arrow keys in tabs and hover-only tooltips.
+Prettier and Stylelint check formatting and CSS rules. Test contrast in both themes and navigate with the keyboard. Check pastel button contrast manually.
 
-**License** · MIT · Fran Santaclara
+**License** · [MIT](./LICENSE) · Fran Santaclara

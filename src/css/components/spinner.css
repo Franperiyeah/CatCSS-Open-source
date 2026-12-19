@@ -24,3 +24,12 @@
     animation: none;
   }
 }
+
+.spinner-sm {
+  --cat-spinner-size: 1.25rem;
+  --cat-spinner-stroke: 2px;
+}
+
+.spinner-lg {
+  --cat-spinner-size: 3.5rem;
+}

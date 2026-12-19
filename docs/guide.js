@@ -8,6 +8,9 @@ function setMenu(open) {
   links.hidden = narrow.matches && !open;
 }
 setMenu(false);
+const currentPage = links.querySelector('[aria-current="page"]');
+if (!narrow.matches && currentPage && currentPage.offsetTop > menu.clientHeight - 80)
+  menu.scrollTop = currentPage.offsetTop - 120;
 narrow.addEventListener('change', () => setMenu(false));
 toggle.addEventListener('click', () => setMenu(links.hidden));
 menu.addEventListener('keydown', (event) => {

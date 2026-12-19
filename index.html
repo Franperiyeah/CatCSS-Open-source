@@ -3,7 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <title>CatCSS</title>
-    <meta http-equiv="refresh" content="0;url=docs/index.html" />
+    <script>
+      let home = 'docs/index.html';
+      try {
+        if (localStorage.getItem('catcss.docs.language') === 'es') home = 'docs/es.html';
+      } catch {
+        /* Storage can be blocked. */
+      }
+      location.replace(home + location.search + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0;url=docs/index.html" /></noscript>
   </head>
   <body>
     <a href="docs/index.html">English</a> · <a lang="es" href="docs/es.html">Español</a>

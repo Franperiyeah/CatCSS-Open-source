@@ -1,0 +1,31 @@
+name: 'Documentation / Documentación'
+description: 'Report confusing or missing information / Sugiere una aclaración'
+title: '[Docs] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Spanish is welcome. Do not post secrets or vulnerability details. See [Security](https://github.com/Franperiyeah/CatCSS-Open-source/security).
+
+        Puedes escribir en español o inglés. No publiques secretos ni detalles de vulnerabilidades. Consulta [Seguridad](https://github.com/Franperiyeah/CatCSS-Open-source/security).
+  - type: textarea
+    id: page
+    attributes:
+      label: 'Page and language / Página e idioma'
+      description: 'Link or file path and section. / Enlace o ruta del archivo y apartado.'
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 'What needs work? / ¿Qué mejorarías?'
+      description: 'Explain where you got stuck or what is missing. / Explica dónde te atascaste o qué falta.'
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 'Suggested wording / Texto sugerido'
+      description: 'A correction, translation or example. / Una corrección, traducción o ejemplo.'
+    validations:
+      required: false

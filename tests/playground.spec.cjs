@@ -417,3 +417,253 @@ test('Additional native field types use the form width', async ({ page }) => {
   expect(new Set(widths).size).toBe(1);
   expect(widths[0]).toBeGreaterThan(250);
 });
+
+test('Alerts close by keyboard and restore focus, badges keep legacy colors', async ({ page }) => {
+  for (const suffix of ['', '-es']) {
+    await page.goto(local('docs/alerts' + suffix + '.html'));
+    await page.check('#dismiss');
+    await page.selectOption('#variant', 'warning');
+    const alert = page.locator('.notice-preview .alert');
+    await expect(page.locator('#snippet')).toHaveText(await alert.evaluate((el) => el.outerHTML));
+    for (const key of ['Enter', 'Space']) {
+      await page.locator('.alert-close').press(key);
+      await expect(alert).toBeHidden();
+      await expect(page.locator('#restore')).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(alert).toBeVisible();
+    }
+    await page.locator('main a[href="badges' + suffix + '.html"]').click();
+    await page.check('#pill');
+    for (const variant of ['success', 'warning', 'danger', 'info']) {
+      await page.selectOption('#variant', variant);
+      const badge = page.locator('.notice-preview .badge');
+      await expect(page.locator('#snippet')).toHaveText(await badge.evaluate((el) => el.outerHTML));
+      await expect(badge).toHaveClass('badge badge-' + variant + ' cat-rounded-full');
+      const match = await badge.evaluate((el, v) => {
+        const old = el.cloneNode(true);
+        old.className = 'badge ' + v;
+        el.after(old);
+        const colors = (node) =>
+          [getComputedStyle(node).backgroundColor, getComputedStyle(node).color].join('/');
+        const same = colors(el) === colors(old);
+        old.remove();
+        return same;
+      }, variant);
+      expect(match).toBe(true);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  }
+});
+test('Minified bundle dismisses only the closest opted-in alert', async ({ page }) => {
+  await page.setContent(
+    '<div class="alert" id="outer"><button class="alert-close">Keep</button></div>',
+  );
+  await page.addScriptTag({ path: resolve('dist/catcss.min.js') });
+  await page.addStyleTag({ path: resolve('dist/catcss.min.css') });
+  await page.locator('.alert-close').click();
+  await page
+    .locator('#outer')
+    .evaluate((el) =>
+      el.insertAdjacentHTML(
+        'beforeend',
+        '<div class="alert" id="inner"><button data-cat-dismiss="alert"><span>Close</span></button></div>',
+      ),
+    );
+  await page.locator('#inner span').click();
+  await expect(page.locator('#inner')).toBeHidden();
+  await expect(page.locator('#outer')).toBeVisible();
+});
+
+for (const suffix of ['', '-es']) {
+  test('Eight component guides ' + (suffix || 'en'), async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+    for (const key of [
+      'lists',
+      'navbar',
+      'breadcrumbs',
+      'accordion',
+      'tabs',
+      'modal',
+      'tooltip',
+      'spinner',
+    ]) {
+      await page.goto(local('docs/' + key + suffix + '.html'));
+      await expect(page.locator('#guide-links [aria-current=page]')).toHaveAttribute(
+        'href',
+        key + suffix + '.html',
+      );
+      await expect(page.locator('#guide-links a:not([href^="#"])')).toHaveCount(19);
+      await expect(page.locator('header a[lang]')).toHaveAttribute(
+        'href',
+        key + (suffix ? '' : '-es') + '.html',
+      );
+      await expect(page.locator('#snippet')).not.toBeEmpty();
+      const demo = page.locator('.component-sample');
+      if (key === 'lists') {
+        for (const v of ['icon', 'horizontal', 'compact', 'bullet', 'numbered']) {
+          await page.selectOption('#variant', v);
+          await expect(demo.locator('.list-' + v)).toBeVisible();
+          await expect(page.locator('#snippet')).toContainText('list-' + v);
+        }
+        await expect(demo.locator('li').first()).toHaveCSS('display', 'list-item');
+      }
+      if (key === 'navbar' && page.viewportSize().width <= 768) {
+        const button = demo.locator('button');
+        await button.press('Enter');
+        await expect(demo.locator('ul')).toBeVisible();
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Escape');
+        await expect(button).toBeFocused();
+        await expect(demo.locator('ul')).toBeHidden();
+      }
+      if (key === 'breadcrumbs') {
+        await page.selectOption('#variant', '→');
+        await expect(demo.locator('.breadcrumb-separator').first()).toHaveText('→');
+      }
+      if (key === 'accordion') {
+        await demo.locator('button').first().press('Enter');
+        await expect(demo.locator('button').first()).toHaveAttribute('aria-expanded', 'true');
+      }
+      if (key === 'tabs') {
+        await demo.getByRole('tab').first().press('ArrowLeft');
+        await expect(demo.getByRole('tab').last()).toBeFocused();
+        await page.keyboard.press('Home');
+        await page.keyboard.press('ArrowRight');
+        await expect(demo.getByRole('tab').nth(1)).toHaveAttribute('aria-selected', 'true');
+        await page.keyboard.press('End');
+        await expect(demo.getByRole('tab').last()).toBeFocused();
+      }
+      if (key === 'modal') {
+        await demo.locator('[data-cat-dialog]').click();
+        await expect(demo.locator('dialog')).toBeVisible();
+        await demo.locator('[data-cat-close]').click();
+        await expect(demo.locator('[data-cat-dialog]')).toBeFocused();
+      }
+      if (key === 'tooltip') {
+        await demo.locator('button').focus();
+        await expect(demo.locator('[role=tooltip]')).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(demo.locator('[role=tooltip]')).toBeHidden();
+      }
+      if (key === 'spinner') {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.selectOption('#variant', 'spinner-sm');
+        await expect(demo.locator('.spinner')).toHaveCSS('animation-name', 'none');
+        await page.check('#done');
+        await expect(demo.locator('.spinner')).toHaveCount(0);
+      }
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        key,
+      ).toBe(true);
+    }
+    expect(errors).toEqual([]);
+  });
+}
+test('Independent accordions and tabs in minified bundle', async ({ page }) => {
+  await page.route('https://catcss.test/**', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body:
+        '<script defer src="https://bundle.test/app.js"></script>' +
+        '<div class="accordion"><button class="accordion-header">Open</button><div class="accordion-content">Text</div></div><div class="tabs"><button class="tab">A</button><button class="tab">B</button></div><div class="tab-content">A</div><div class="tab-content">B</div>'.repeat(
+          2,
+        ),
+    }),
+  );
+  await page.route('https://bundle.test/app.js', (route) =>
+    route.fulfill({ path: resolve('dist/catcss.min.js'), contentType: 'application/javascript' }),
+  );
+  await page.goto('https://catcss.test/');
+  await page.locator('.accordion-header').first().click();
+  await page.locator('.accordion-header').last().click();
+  await expect(page.locator('.accordion-header[aria-expanded=true]')).toHaveCount(2);
+  await page.locator('.tab').last().click();
+  await expect(page.locator('.tab.active')).toHaveText(['A', 'B']);
+  await expect(page.locator('.tab-content.active')).toHaveText(['A', 'B']);
+});
+
+test('Guide calls to action keep readable labels in both themes and languages', async ({
+  page,
+}) => {
+  for (const file of ['index', 'es', 'choose', 'choose-es', 'start', 'start-es']) {
+    await page.goto(local('docs/' + file + '.html'));
+    const link = page.locator('a.cta');
+    await expect(link).toBeVisible();
+    await expect(link).not.toHaveText('');
+    for (const colorScheme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme });
+      const colors = await link.evaluate((el) => {
+        const style = getComputedStyle(el);
+        return [style.color, style.backgroundColor];
+      });
+      expect(contrast(colors), file + ' ' + colorScheme).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});
+
+test('Guide search works offline with keyboard, classes, accents and no matches', async ({
+  page,
+}) => {
+  await page.goto(local('docs/es.html'));
+  await page.keyboard.press('Control+k');
+  const search = page.locator('#lookup');
+  await expect(search).toBeFocused();
+  await search.fill('pestanas');
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('#lookup-results a').first()).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/tabs-es.html$/);
+  await page.click('#find-doc');
+  await search.fill('zzzzxyz');
+  await expect(page.locator('#lookup-results a')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#find-doc')).toBeFocused();
+  await page.click('#find-doc');
+  await search.fill('.btn-primary');
+  await search.press('Enter');
+  await expect(page).toHaveURL(/buttons-es.html$/);
+  await page.click('#find-doc');
+  await search.fill('--cat-spacing-md');
+  await search.press('Enter');
+  await expect(page).toHaveURL(/foundations-es.html#spacing$/);
+});
+test('Language and theme persist while explicit links stay usable', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto(local('docs/index.html'));
+  await page.selectOption('#doc-theme', 'light');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await page.click('header a[lang]');
+  await expect(page.locator('#doc-theme')).toHaveValue('light');
+  await page.goto(local('index.html'));
+  await expect(page).toHaveURL(/docs\/es.html$/);
+  await page.click('.doc-pager [rel=next]');
+  await expect(page).toHaveURL(/choose-es.html$/);
+  await page.click('.doc-pager [rel=prev]');
+  await expect(page).toHaveURL(/docs\/es.html$/);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.selectOption('#doc-theme', 'dark');
+  await page.reload();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(11, 17, 32)');
+  await page.selectOption('#doc-theme', 'system');
+  await expect(page.locator('html')).not.toHaveAttribute('data-cat-theme', /.+/);
+  await page.goto(local('docs/index.html'));
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+test('Guide tools work when storage is disabled', async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new Error('blocked');
+      },
+    }),
+  );
+  await page.goto(local('index.html'));
+  await page.selectOption('#doc-theme', 'dark');
+  await page.click('#find-doc');
+  await expect(page.locator('#lookup')).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

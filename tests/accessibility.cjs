@@ -50,6 +50,16 @@ async function run() {
             'buttons',
             'cards',
             'forms',
+            'alerts',
+            'badges',
+            'lists',
+            'navbar',
+            'breadcrumbs',
+            'accordion',
+            'tabs',
+            'modal',
+            'tooltip',
+            'spinner',
             'examples',
           ];
           for (const guide of guides) {
@@ -57,6 +67,33 @@ async function run() {
             await page.goto(pathToFileURL(resolve('docs', name + '.html')).href);
             if (!routesOnly) await page.addScriptTag({ path: axePath });
             await scan(page, view, theme, lang, guide);
+            if (guide === 'home') {
+              await page.click('#find-doc');
+              await page.fill('#lookup', 'btn-primary');
+              await scan(page, view, theme, lang, 'search');
+              await page.keyboard.press('Escape');
+            }
+            if (guide === 'alerts' || guide === 'badges') {
+              if (guide === 'alerts') await page.check('#dismiss');
+              for (const variant of [
+                'success',
+                'warning',
+                'danger',
+                'info',
+                ...(guide === 'badges' ? [''] : []),
+              ]) {
+                await page.selectOption('#variant', variant);
+                await scan(page, view, theme, lang, guide + '-' + (variant || 'base'));
+              }
+            }
+            if (['accordion', 'modal', 'tooltip', 'navbar'].includes(guide)) {
+              const control = page.locator('.component-sample button').first();
+              if (await control.isVisible()) {
+                if (guide === 'tooltip') await control.focus();
+                else await control.click();
+                await scan(page, view, theme, lang, guide + '-open');
+              }
+            }
             if (guide === 'forms') {
               await page.locator('#demo-email').press('Enter');
               await scan(page, view, theme, lang, 'forms-error');

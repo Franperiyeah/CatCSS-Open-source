@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Fácil para empezar. Potente para crecer.</strong></p>
 
-<p align="center">Crea una página adaptable con una hoja de estilos. Añade JavaScript para las pestañas y los acordeones.</p>
+<p align="center">Crea una página adaptable con una hoja de estilos. Añade JavaScript para las pestañas, los acordeones y las alertas descartables.</p>
 
 [English](./README.md) · **Español** · [Identidad visual](./branding/README.md) · [npm](https://www.npmjs.com/package/catcss) · [Comunicar un problema](https://github.com/Franperiyeah/CatCSS-Open-source/issues)
 
@@ -55,13 +55,17 @@ Guarda este ejemplo como `demo.html` en la raíz del repositorio. La tarjeta res
 | `catcss-core.min.css`      | Variables de diseño, reset, tipografía, foco y temas              |
 | `catcss-utilities.min.css` | Utilidades independientes con variables de espaciado y tipografía |
 
-Para las pestañas y los acordeones, añade `<script defer src="./dist/catcss.min.js"></script>`. Los ejemplos de menú móvil y diálogo incluyen su propio código de interacción.
+Para las pestañas, los acordeones y las alertas descartables, añade `<script defer src="./dist/catcss.min.js"></script>`. El paquete también incluye navegación móvil, controles para diálogos nativos y cierre de ayudas con Escape.
 
 La [guía](./docs/es.html) y los [19 ejemplos](./examples/playground/es.html) son archivos HTML. Ábrelos en local para interactuar con ellos.
 
 [Colores semánticos](./docs/foundations-es.html#semantic) · [Tipografía](./docs/foundations-es.html#typography) · [Espaciado y dimensiones](./docs/foundations-es.html#spacing) · [Bordes y radios](./docs/foundations-es.html#borders)
 
 ## Contribuir
+
+[Cómo contribuir](./CONTRIBUTING.md#español) · [Código de conducta](./CODE_OF_CONDUCT.md#español) · [Seguridad](./SECURITY.md#español) · [Historial de cambios](./CHANGELOG.md#español) · [Hoja de ruta](./ROADMAP.md#español)
+
+Prueba un componente y cuéntanos qué querías construir. Puedes [abrir una incidencia](https://github.com/Franperiyeah/CatCSS-Open-source/issues/new/choose) o enviar una propuesta en español o inglés. Dirige los cambios a la rama `develop`.
 
 Usa Node.js y npm. Edita `src/` y vuelve a generar `dist/`.
 
@@ -71,6 +75,6 @@ npm run check
 npm run build:report
 ```
 
-Prettier y Stylelint comprueban el formato y las reglas de CSS. Revisa el contraste en ambos temas y prueba la navegación con teclado. Quedan pendientes el contraste de los botones pastel, las flechas en pestañas y los tooltips que solo aparecen al pasar el puntero.
+Prettier y Stylelint comprueban el formato y las reglas de CSS. Revisa el contraste en ambos temas y prueba la navegación con teclado. Revisa manualmente el contraste de los botones pastel.
 
-**Licencia** · MIT · Fran Santaclara
+**Licencia** · [MIT](./LICENSE) · Fran Santaclara

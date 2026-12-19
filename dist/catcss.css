@@ -530,6 +530,11 @@
   .accordion-content.active {
     display: block;
   }
+  button.accordion-header {
+    width: 100%;
+    border: 0;
+    text-align: start;
+  }
 }
 
 /* src/css/components/alert.css */
@@ -539,16 +544,23 @@
     border-radius: var(--cat-border-radius-sm);
     margin-bottom: var(--cat-spacing-md);
     font-size: var(--cat-font-size-base);
+    overflow-wrap: anywhere;
     display: flex;
     align-items: center;
     gap: var(--cat-spacing-sm);
+  }
+  .alert[hidden] {
+    display: none;
   }
   .alert-icon {
     font-size: var(--cat-font-size-xl);
   }
   .alert-close {
     color: inherit;
-    margin-left: auto;
+    margin-inline-start: auto;
+    min-width: 2rem;
+    min-height: 2rem;
+    flex-shrink: 0;
     font-size: var(--cat-font-size-xl);
     cursor: pointer;
     background: none;
@@ -584,19 +596,23 @@
     background-color: var(--cat-color-primary);
     text-align: center;
   }
-  .badge.success {
+  .badge.success,
+  .badge.badge-success {
     background-color: var(--cat-color-success);
     color: var(--cat-color-on-success);
   }
-  .badge.warning {
+  .badge.warning,
+  .badge.badge-warning {
     background-color: var(--cat-color-warning);
     color: var(--cat-color-on-warning);
   }
-  .badge.danger {
+  .badge.danger,
+  .badge.badge-danger {
     background-color: var(--cat-color-danger);
     color: var(--cat-color-on-danger);
   }
-  .badge.info {
+  .badge.info,
+  .badge.badge-info {
     background-color: var(--cat-color-info);
     color: var(--cat-color-on-info);
   }
@@ -606,6 +622,8 @@
 @layer cat-components {
   .breadcrumb {
     display: flex;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
     align-items: center;
     gap: var(--cat-spacing-sm);
     font-size: var(--cat-font-size-base);
@@ -882,16 +900,20 @@
     font-size: var(--cat-font-size-sm);
   }
   .list-horizontal {
+    flex-wrap: wrap;
     display: flex;
     gap: var(--cat-spacing-md);
   }
   .list-horizontal .list-item {
     border: none;
   }
-  .list-item:hover {
+  .list-numbered > .list-item,
+  .list-bullet > .list-item {
+    display: list-item;
+  }
+  .list-item:has(a, button):hover {
     background-color: var(--cat-color-surface-hover);
     color: var(--cat-color-text);
-    cursor: pointer;
   }
 }
 
@@ -960,6 +982,17 @@
       animation: none;
     }
   }
+  dialog.cat-dialog {
+    width: min(90%, var(--cat-modal-max-width));
+    padding: var(--cat-spacing-md);
+    border: 0;
+    border-radius: var(--cat-border-radius-md);
+    color: var(--cat-color-text);
+    background: var(--cat-color-surface);
+  }
+  dialog.cat-dialog::backdrop {
+    background: rgb(0 0 0 / 50%);
+  }
 }
 
 /* src/css/components/navbar.css */
@@ -971,6 +1004,7 @@
     padding: var(--cat-spacing-sm) var(--cat-spacing-md);
     background-color: var(--cat-color-primary);
     color: var(--cat-color-on-primary);
+    flex-wrap: wrap;
     position: relative;
     z-index: 1000;
   }
@@ -980,6 +1014,7 @@
   }
   .navbar-menu {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--cat-spacing-md);
     list-style: none;
     margin: 0;
@@ -1046,6 +1081,13 @@
       animation: none;
     }
   }
+  .spinner-sm {
+    --cat-spinner-size: 1.25rem;
+    --cat-spinner-stroke: 2px;
+  }
+  .spinner-lg {
+    --cat-spinner-size: 3.5rem;
+  }
 }
 
 /* src/css/components/tabs.css */
@@ -1106,14 +1148,16 @@
     border-radius: var(--cat-border-radius-sm);
     position: absolute;
     z-index: 1;
-    bottom: 125%;
+    bottom: 100%;
+    max-width: min(16rem, 75vw);
+    overflow-wrap: anywhere;
     left: 50%;
     transform: translateX(-50%);
     opacity: 0;
     transition: opacity 0.3s ease-in-out;
     font-size: var(--cat-font-size-sm);
   }
-  .tooltip:hover .tooltip-text {
+  .tooltip:is(:hover, :focus-within):not(.cat-tooltip-dismissed) .tooltip-text {
     visibility: visible;
     opacity: 1;
   }
@@ -1126,6 +1170,11 @@
     border-width: var(--cat-tooltip-arrow-size);
     border-style: solid;
     border-color: var(--cat-color-primary) transparent transparent transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tooltip .tooltip-text {
+      transition: none;
+    }
   }
 }
 

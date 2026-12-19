@@ -4,12 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Catálogo de ejemplos · CatCSS</title>
+    <script src="preferences.js"></script>
     <link rel="icon" href="../branding/favicon/favicon.svg" />
     <link rel="stylesheet" href="../dist/catcss.css" />
     <link rel="stylesheet" href="styles/guide.css" />
     <link rel="alternate" hreflang="en" href="examples.html" />
     <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
     <script defer src="guide.js"></script>
+    <script defer src="search-index.js"></script>
+    <script defer src="explore.js"></script>
   </head>
   <body>
     <a class="skip-guide" href="#content">Saltar al contenido</a>
@@ -35,7 +38,13 @@
           <a aria-current="page" href="examples-es.html">Ejemplos</a>
           <a href="brand-es.html">Marca</a><strong>Componentes</strong
           ><a href="buttons-es.html">Botones</a> <a href="cards-es.html">Tarjetas</a>
-          <a href="forms-es.html">Formularios</a> <strong>En esta página</strong
+          <a href="forms-es.html">Formularios</a> <a href="alerts-es.html">Alertas</a>
+          <a href="badges-es.html">Insignias</a> <a href="lists-es.html">Listas</a>
+          <a href="navbar-es.html">Barra de navegación</a>
+          <a href="breadcrumbs-es.html">Migas de pan</a> <a href="accordion-es.html">Acordeón</a>
+          <a href="tabs-es.html">Pestañas</a> <a href="modal-es.html">Modales</a>
+          <a href="tooltip-es.html">Ayudas emergentes</a>
+          <a href="spinner-es.html">Indicadores de carga</a> <strong>En esta página</strong
           ><a href="#components">Explora los 19 ejemplos</a
           ><a href="#api">Interacción y accesibilidad</a>
         </div>
@@ -43,9 +52,20 @@
       <main tabindex="-1" id="content">
         <small>CATCSS 2.0 / DOCUMENTACIÓN</small>
         <h1>Catálogo de ejemplos</h1>
-        <p><a href="buttons-es.html">Guía de botones y editor interactivo</a></p>
-        <p><a href="cards-es.html">Guía de tarjetas y editor interactivo</a></p>
-        <p><a href="forms-es.html">Formularios y validación interactiva</a></p>
+        <section id="guides">
+          <h2>Guías de componentes</h2>
+          <p>Elige un componente para probarlo y copiar su HTML.</p>
+          <div class="guide-nav-list">
+            <a href="buttons-es.html">Botones</a><a href="cards-es.html">Tarjetas</a
+            ><a href="forms-es.html">Formularios</a><a href="alerts-es.html">Alertas</a
+            ><a href="badges-es.html">Insignias</a><a href="lists-es.html">Listas</a
+            ><a href="navbar-es.html">Barra de navegación</a
+            ><a href="breadcrumbs-es.html">Migas de pan</a><a href="accordion-es.html">Acordeón</a
+            ><a href="tabs-es.html">Pestañas</a><a href="modal-es.html">Modales</a
+            ><a href="tooltip-es.html">Ayudas emergentes</a
+            ><a href="spinner-es.html">Indicadores de carga</a>
+          </div>
+        </section>
         <section id="components">
           <h2>Explora los 19 ejemplos</h2>
           <div class="topics">
@@ -98,21 +118,13 @@
         <section id="api">
           <h2>Interacción y accesibilidad</h2>
           <p>
-            Carga el script una vez para activar pestañas y acordeones. El menú móvil y el diálogo
-            usan código del ejemplo.
+            Carga el script una vez para acordeones, pestañas, alertas descartables, menús móviles,
+            diálogos y cierre de ayudas con Escape.
           </p>
           <pre
             tabindex="0"
           ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
-          <p>
-            Revisa la navegación por teclado y el contraste en ambos temas. Las pestañas aún no
-            admiten las flechas y los tooltips requieren un puntero.
-          </p>
-          <p>
-            Usa un grupo de pestañas por documento. El script empareja los paneles por posición en
-            toda la página. Abrir un acordeón también cierra paneles de otros grupos. Sus botones
-            aún no actualizan aria-expanded.
-          </p>
+          <p>Prueba cada control con teclado y revisa el contraste en ambos temas.</p>
         </section>
       </main>
     </div>

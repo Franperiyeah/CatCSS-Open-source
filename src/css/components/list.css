@@ -44,6 +44,7 @@
 
 /* Listas horizontales */
 .list-horizontal {
+  flex-wrap: wrap;
   display: flex;
   gap: var(--cat-spacing-md);
 }
@@ -52,9 +53,13 @@
   border: none;
 }
 
+.list-numbered > .list-item,
+.list-bullet > .list-item {
+  display: list-item;
+}
+
 /* Estados interactivos */
-.list-item:hover {
+.list-item:has(a, button):hover {
   background-color: var(--cat-color-surface-hover);
   color: var(--cat-color-text);
-  cursor: pointer;
 }

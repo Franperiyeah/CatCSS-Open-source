@@ -1,0 +1,38 @@
+name: 'Accessibility / Accesibilidad'
+description: 'Report a barrier / Informa de una barrera'
+title: '[A11y] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Spanish is welcome. Do not post secrets or vulnerability details. See [Security](https://github.com/Franperiyeah/CatCSS-Open-source/security).
+
+        Puedes escribir en español o inglés. No publiques secretos ni detalles de vulnerabilidades. Consulta [Seguridad](https://github.com/Franperiyeah/CatCSS-Open-source/security).
+  - type: textarea
+    id: context
+    attributes:
+      label: 'Page and task / Página y tarea'
+      description: 'Which component or example were you trying to use? / ¿Qué componente o ejemplo intentabas utilizar?'
+    validations:
+      required: true
+  - type: textarea
+    id: barrier
+    attributes:
+      label: 'Barrier / Barrera'
+      description: 'Describe what prevented you from continuing. / Describe qué te impidió continuar.'
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: 'Tools and settings / Herramientas y ajustes'
+      description: 'Keyboard, browser, zoom, theme or assistive technology if relevant. / Teclado, navegador, zoom, tema o tecnología de asistencia si procede.'
+    validations:
+      required: false
+  - type: textarea
+    id: result
+    attributes:
+      label: 'Expected experience / Experiencia esperada'
+      description: 'What would help you finish the task? / ¿Qué te ayudaría a terminar la tarea?'
+    validations:
+      required: false

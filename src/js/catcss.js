@@ -5,3 +5,5 @@
 
 import './components/accordion.js';
 import './components/tabs.js';
+import './components/alert.js';
+import './components/navigation.js';

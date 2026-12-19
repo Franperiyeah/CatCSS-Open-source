@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Badges · CatCSS</title>
+    <script src="preferences.js"></script>
+    <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="es" href="badges-es.html" />
+    <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+    <script defer src="guide.js"></script>
+    <script defer src="search-index.js"></script>
+    <script defer src="explore.js"></script>
+    <script defer src="notices.js"></script>
+  </head>
+  <body>
+    <a class="skip-guide" href="#content">Skip to content</a>
+    <header>
+      <nav aria-label="Language">
+        <picture
+          ><source
+            media="(prefers-color-scheme: dark)"
+            srcset="../branding/logos/catcss-dark.svg" />
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
+        ><b>English</b>
+        <a lang="es" href="badges-es.html">Español</a>
+      </nav>
+    </header>
+    <div class="guide-layout">
+      <nav class="guide-nav" aria-label="Documentation">
+        <button hidden aria-expanded="false" aria-controls="guide-links" type="button">
+          Browse documentation
+        </button>
+        <div id="guide-links">
+          <strong>Documentation</strong> <a href="index.html">Home</a>
+          <a href="choose.html">Why CatCSS</a> <a href="start.html">Get started</a>
+          <a href="foundations.html">Foundations</a>
+          <a href="examples.html">Examples</a> <a href="brand.html">Brand</a
+          ><strong>Components</strong><a href="buttons.html">Buttons</a>
+          <a href="cards.html">Cards</a> <a href="forms.html">Forms</a>
+          <a href="alerts.html">Alerts</a> <a aria-current="page" href="badges.html">Badges</a>
+          <a href="lists.html">Lists</a> <a href="navbar.html">Navigation bar</a>
+          <a href="breadcrumbs.html">Breadcrumbs</a> <a href="accordion.html">Accordion</a>
+          <a href="tabs.html">Tabs</a> <a href="modal.html">Modal dialogs</a>
+          <a href="tooltip.html">Tooltips</a> <a href="spinner.html">Loading indicators</a>
+          <strong>On this page</strong><a href="#demo">Try the variants</a
+          ><a href="#usage">Choosing a message</a><a href="#access">Accessibility</a
+          ><a href="#reference">Class reference</a>
+        </div>
+      </nav>
+      <main tabindex="-1" id="content">
+        <small>CATCSS 2.0 / DOCUMENTATION</small>
+        <h1>Badges</h1>
+        <p>
+          A badge is a short label attached to an item. Use it to scan the status of several
+          articles without opening each one.
+        </p>
+        <section id="demo">
+          <h2>Try the variants</h2>
+          <div id="controls" hidden>
+            <label
+              >Variant
+              <select id="variant">
+                <option value="success" data-message="Published">Success</option>
+                <option value="warning" data-message="Pending">Warning</option>
+                <option value="danger" data-message="Rejected">Danger</option>
+                <option value="info" data-message="In review">Information</option>
+                <option value="" data-message="Draft">Default</option>
+              </select></label
+            >
+            <label><input id="pill" type="checkbox" /> Pill shape</label>
+          </div>
+          <div class="notice-preview">
+            CSS guide <span class="badge badge-success">Published</span>
+          </div>
+          <pre
+            tabindex="0"
+          ><code id="snippet">&lt;span class="badge badge-success"&gt;Published&lt;/span&gt;</code></pre>
+          <button id="copy" hidden class="btn btn-secondary" type="button">Copy HTML</button>
+          <span id="feedback" role="status"></span>
+          <p>
+            The copied snippet contains the badge alone. Place it next to the item it describes. No
+            JavaScript is needed.
+          </p>
+        </section>
+        <section id="usage">
+          <h2>Choosing a message</h2>
+          <p>
+            Use a noun or short phrase such as “In review”. If an editor needs to fix an issue
+            before publishing, explain the next step in an alert.
+          </p>
+          <a href="alerts.html">Alerts</a>
+        </section>
+        <section id="access">
+          <h2>Accessibility</h2>
+          <p>
+            Include the status in words so color is optional. For a count, include what it counts,
+            such as “3 unread messages”. Use a link or button if the reader can act on it.
+          </p>
+        </section>
+        <section id="reference">
+          <h2>Class reference</h2>
+          <dl>
+            <dt><code>.badge</code></dt>
+            <dd>Base class. Combine it with one variant.</dd>
+            <dt><code>.badge-success</code></dt>
+            <dd>Success · Published</dd>
+            <dt><code>.badge-warning</code></dt>
+            <dd>Warning · Pending</dd>
+            <dt><code>.badge-danger</code></dt>
+            <dd>Danger · Rejected</dd>
+            <dt><code>.badge-info</code></dt>
+            <dd>Information · In review</dd>
+            <dt><code>.badge.success</code></dt>
+            <dd>
+              The earlier success, warning, danger and info classes still work alongside badge.
+            </dd>
+          </dl>
+          <a href="../examples/playground/index.html#avisos">Compare both components</a>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

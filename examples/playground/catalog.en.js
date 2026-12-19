@@ -155,11 +155,11 @@ const catalog = [
     'Components',
     'navegacion',
     'Navigation',
-    'The mobile menu uses a handler included in the example HTML.',
+    'Open the mobile menu with catcss.js. Escape returns focus to the button.',
     `<nav class="navbar" aria-label="Demo">
   <strong class="navbar-logo">CatCSS</strong>
-  <button class="navbar-toggle" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.nextElementSibling.classList.toggle('show'))">Menu</button>
-  <ul class="navbar-menu">
+  <button type="button" class="navbar-toggle" data-cat-menu aria-controls="demo-menu" aria-expanded="false">Menu</button>
+  <ul id="demo-menu" class="navbar-menu">
     <li><a class="navbar-item" href="#grid">Grid</a></li>
     <li><a class="navbar-item" href="#listas">Lists</a></li>
   </ul>
@@ -173,7 +173,7 @@ const catalog = [
     'Interaction',
     'acordeon',
     'Accordion',
-    'Requires catcss.js. The accordion does not yet update aria-expanded.',
+    'Requires catcss.js. Check aria-expanded when toggling.',
     `<div class="accordion">
   <div class="accordion-item">
     <button class="accordion-header">What does Core include?</button>
@@ -189,8 +189,8 @@ const catalog = [
     'Interaction',
     'tabs',
     'Tabs',
-    'Requires catcss.js. Arrow key navigation is still pending.',
-    `<div class="tabs">
+    'Requires catcss.js. Use the left and right arrows.',
+    `<div class="tabs" aria-label="Languages">
   <button class="tab active">HTML</button>
   <button class="tab">CSS</button>
 </div>
@@ -202,12 +202,12 @@ const catalog = [
     'modal',
     'Modal',
     'This example uses a native dialog with CatCSS styles. Press Escape to close.',
-    `<button onclick="document.getElementById('demo-dialog').showModal()">Open dialog</button>
+    `<button type="button" data-cat-dialog="demo-dialog">Open dialog</button>
 <dialog id="demo-dialog" aria-labelledby="modal-heading" style="padding:0;border:0">
   <div class="modal-header" id="modal-heading">Preview</div>
   <div class="modal-body">This is a native browser dialog.</div>
   <div class="modal-footer">
-    <button onclick="this.closest('dialog').close()">Close</button>
+    <button type="button" data-cat-close>Close</button>
   </div>
 </dialog>`,
   ],
@@ -215,7 +215,7 @@ const catalog = [
     'Interaction',
     'tooltip',
     'Tooltip',
-    'This component currently requires a pointer. Compare with Tab navigation.',
+    'Use Tab to focus and Escape to dismiss.',
     `<button class="tooltip" aria-describedby="hint">More information
   <span class="tooltip-text" id="hint" role="tooltip">Contextual help</span>
 </button>`,
@@ -292,11 +292,11 @@ const lessons = {
   ],
   acordeon: [
     'Use an accordion for optional details such as answers to common questions. Keep required instructions visible. The script looks for the panel immediately after its button.',
-    'Open the first answer with Enter, then the second. The first closes. The current script groups all accordion headers on the page, even in separate containers.',
+    'Open the first answer with Enter, then the second. The first closes. Other accordions stay open.',
   ],
   tabs: [
     'Tabs suit alternate views of the same subject. Keep sequential instructions together so readers can see every step. The script pairs each button with a panel by position.',
-    'Add a third button and a third panel in the same order. Keep one set per page for now because the script selects tabs across the document.',
+    'Add a third button and a third panel in the same order. Each group works independently.',
   ],
   modal: [
     'Use a dialog for a short task that needs attention before returning to the page. The browser handles the modal behavior and CatCSS styles the content.',
@@ -304,7 +304,7 @@ const lessons = {
   ],
   tooltip: [
     'A tooltip can add optional context to a clear label. Keep instructions, error messages and other essential information visible beside the control.',
-    'Hover over the button, then move the pointer away and focus it using Tab. Notice which explanation a keyboard user would miss.',
+    'Hover over the button, then move the pointer away and focus it using Tab. Close the hint with Escape.',
   ],
   accesibilidad: [
     'The skip link gives keyboard users a shortcut. The loading message carries the meaning of the animation, so the spinner itself is hidden from assistive technology.',

@@ -8,6 +8,7 @@
   padding: var(--cat-spacing-sm) var(--cat-spacing-md);
   background-color: var(--cat-color-primary);
   color: var(--cat-color-on-primary);
+  flex-wrap: wrap;
   position: relative;
   z-index: 1000;
 }
@@ -21,6 +22,7 @@
 /* Lista de navegación */
 .navbar-menu {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--cat-spacing-md);
   list-style: none;
   margin: 0;

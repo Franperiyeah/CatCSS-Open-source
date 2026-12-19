@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modales · CatCSS</title>
+    <script src="preferences.js"></script>
+    <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="en" href="modal.html" />
+    <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+    <script defer src="guide.js"></script>
+    <script defer src="search-index.js"></script>
+    <script defer src="explore.js"></script>
+    <script defer src="../dist/catcss.js"></script>
+    <script defer src="samples.js"></script>
+  </head>
+  <body>
+    <a class="skip-guide" href="#content">Saltar al contenido</a>
+    <header>
+      <nav aria-label="Idioma">
+        <picture
+          ><source
+            media="(prefers-color-scheme: dark)"
+            srcset="../branding/logos/catcss-dark.svg" />
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
+        ><a lang="en" href="modal.html">English</a> <b>Español</b>
+      </nav>
+    </header>
+    <div class="guide-layout">
+      <nav class="guide-nav" aria-label="Documentación">
+        <button hidden aria-expanded="false" aria-controls="guide-links" type="button">
+          Índice de la guía
+        </button>
+        <div id="guide-links">
+          <strong>Documentación</strong> <a href="es.html">Inicio</a>
+          <a href="choose-es.html">Por qué CatCSS</a> <a href="start-es.html">Primeros pasos</a>
+          <a href="foundations-es.html">Fundamentos</a>
+          <a href="examples-es.html">Ejemplos</a>
+          <a href="brand-es.html">Marca</a><strong>Componentes</strong
+          ><a href="buttons-es.html">Botones</a> <a href="cards-es.html">Tarjetas</a>
+          <a href="forms-es.html">Formularios</a>
+          <a href="alerts-es.html">Alertas</a>
+          <a href="badges-es.html">Insignias</a> <a href="lists-es.html">Listas</a>
+          <a href="navbar-es.html">Barra de navegación</a>
+          <a href="breadcrumbs-es.html">Migas de pan</a> <a href="accordion-es.html">Acordeón</a>
+          <a href="tabs-es.html">Pestañas</a>
+          <a aria-current="page" href="modal-es.html">Modales</a>
+          <a href="tooltip-es.html">Ayudas emergentes</a>
+          <a href="spinner-es.html">Indicadores de carga</a> <strong>En esta página</strong
+          ><a href="#demo">Ejemplo interactivo</a><a href="#usage">Cómo funciona</a
+          ><a href="#access">Accesibilidad</a><a href="#reference">Referencia</a>
+        </div>
+      </nav>
+      <main tabindex="-1" id="content">
+        <small>CATCSS 2.0 / DOCUMENTACIÓN</small>
+        <h1>Modales</h1>
+        <p>
+          Usa un diálogo para una tarea breve que requiera atención. Una vista previa permite
+          revisar el contenido antes de publicar.
+        </p>
+        <section id="demo">
+          <h2>Ejemplo interactivo</h2>
+          <div class="component-sample" data-example="modal">
+            <button class="btn btn-primary" type="button" data-cat-dialog="preview">
+              Abrir vista previa
+            </button>
+            <dialog class="cat-dialog" id="preview" aria-labelledby="preview-title">
+              <h3 id="preview-title" class="modal-header">Vista previa</h3>
+              <div class="modal-body">Tu borrador está listo para revisar.</div>
+              <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-cat-close>Cerrar</button>
+              </div>
+            </dialog>
+          </div>
+          <pre
+            tabindex="0"
+          ><code id="snippet">&lt;button class="btn btn-primary" type="button" data-cat-dialog="preview"&gt;Abrir vista previa&lt;/button&gt;
+&lt;dialog class="cat-dialog" id="preview" aria-labelledby="preview-title"&gt;
+&lt;h3 id="preview-title" class="modal-header"&gt;Vista previa&lt;/h3&gt;
+&lt;div class="modal-body"&gt;Tu borrador está listo para revisar.&lt;/div&gt;
+&lt;div class="modal-footer"&gt;
+&lt;button class="btn btn-secondary" type="button" data-cat-close&gt;Cerrar&lt;/button&gt;
+&lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+          <button type="button" class="btn btn-secondary" id="copy" hidden>Copiar HTML</button>
+          <span id="feedback" role="status"></span>
+          <p>Carga el script del framework una vez para activar esta interacción.</p>
+          <pre
+            tabindex="0"
+          ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+        </section>
+        <section id="usage">
+          <h2>Cómo funciona</h2>
+          <p>
+            Abre la vista previa. El botón apunta al id de un elemento dialog nativo. CatCSS llama a
+            showModal() para que el navegador gestione el resto de la página mientras esté abierto.
+          </p>
+        </section>
+        <section id="access">
+          <h2>Accesibilidad</h2>
+          <p>
+            Vincula el diálogo con un título visible mediante aria-labelledby. Incluye un botón de
+            cierre y comprueba que Escape devuelve el foco al origen. Evita duplicar identificadores
+            al copiar.
+          </p>
+        </section>
+        <section id="reference">
+          <h2>Referencia</h2>
+          <p>
+            <code>.cat-dialog</code> · <code>.modal-header</code> · <code>.modal-body</code> ·
+            <code>.modal-footer</code> · <code>data-cat-dialog</code> · <code>data-cat-close</code>
+          </p>
+          <a href="examples-es.html">Explora todos los ejemplos</a>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
