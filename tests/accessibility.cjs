@@ -49,6 +49,7 @@ async function run() {
             'foundations',
             'buttons',
             'cards',
+            'forms',
             'examples',
           ];
           for (const guide of guides) {
@@ -56,6 +57,10 @@ async function run() {
             await page.goto(pathToFileURL(resolve('docs', name + '.html')).href);
             if (!routesOnly) await page.addScriptTag({ path: axePath });
             await scan(page, view, theme, lang, guide);
+            if (guide === 'forms') {
+              await page.locator('#demo-email').press('Enter');
+              await scan(page, view, theme, lang, 'forms-error');
+            }
           }
           const links = await page
             .locator('#components a')

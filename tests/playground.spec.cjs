@@ -370,3 +370,50 @@ test('Card editor and copied markup match in both languages and themes', async (
     );
   }
 });
+
+test('Form validation, recovery and reset work in both languages', async ({ page }) => {
+  for (const suffix of ['', '-es']) {
+    await page.goto(local('docs/brand' + suffix + '.html'));
+    await expect(page.locator('header nav a')).toHaveCount(1);
+    await expect(page.locator('#guide-links a[href="forms' + suffix + '.html"]')).toHaveCount(1);
+    await page.goto(local('docs/forms' + suffix + '.html'));
+    const field = page.locator('#demo-email'),
+      error = page.locator('#demo-error');
+    await expect(error).toBeHidden();
+    await page.locator('#email-demo button[type=submit]').click();
+    await expect(field).toBeFocused();
+    await expect(field).toHaveAttribute('aria-invalid', 'true');
+    await expect(field).toHaveAttribute('aria-describedby', 'demo-help demo-error');
+    await expect(error).toBeVisible();
+    await field.fill('ana');
+    await field.press('Enter');
+    await expect(error).toContainText('ana@example.com');
+    await field.fill('ana@example.com');
+    await expect(error).toBeHidden();
+    await expect(field).toHaveAttribute('aria-describedby', 'demo-help');
+    await field.press('Enter');
+    await expect(page.locator('#result')).toContainText(suffix ? 'Formato válido' : 'Valid format');
+    await page.locator('#email-demo button[type=reset]').click();
+    await expect(field).toHaveValue('');
+    await expect(page.locator('#result')).toBeEmpty();
+    await expect(field).not.toHaveAttribute('aria-invalid', 'true');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  }
+});
+test('Additional native field types use the form width', async ({ page }) => {
+  await page.setContent(
+    '<form>' +
+      ['email', 'tel', 'url', 'search', 'number']
+        .map((type) => '<input type="' + type + '">')
+        .join('') +
+      '</form>',
+  );
+  await page.addStyleTag({ path: resolve('dist/catcss.min.css') });
+  const widths = await page
+    .locator('input')
+    .evaluateAll((fields) => fields.map((el) => el.offsetWidth));
+  expect(new Set(widths).size).toBe(1);
+  expect(widths[0]).toBeGreaterThan(250);
+});

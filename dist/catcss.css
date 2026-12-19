@@ -782,6 +782,10 @@
   form input[type=text],
   form input[type=email],
   form input[type=password],
+  form input[type=tel],
+  form input[type=url],
+  form input[type=search],
+  form input[type=number],
   form select,
   form textarea {
     width: 100%;
@@ -796,6 +800,10 @@
   form input[type=text]:focus,
   form input[type=email]:focus,
   form input[type=password]:focus,
+  form input[type=tel]:focus,
+  form input[type=url]:focus,
+  form input[type=search]:focus,
+  form input[type=number]:focus,
   form select:focus,
   form textarea:focus {
     border-color: var(--cat-color-primary);
@@ -817,6 +825,26 @@
   }
   form button:hover {
     background-color: var(--cat-color-primary-hover);
+  }
+  .cat-form-help,
+  .cat-form-error {
+    display: block;
+    margin-bottom: var(--cat-spacing-sm);
+    font-size: var(--cat-font-size-sm);
+    overflow-wrap: anywhere;
+  }
+  .cat-form-error {
+    padding: var(--cat-spacing-sm);
+    border-inline-start: var(--cat-border-width-strong) solid currentcolor;
+    background-color: var(--cat-color-danger);
+    color: var(--cat-color-on-danger);
+  }
+  .cat-form-error[hidden],
+  .cat-form-help[hidden] {
+    display: none;
+  }
+  form :is(input, select, textarea)[aria-invalid=true] {
+    border-color: var(--cat-color-on-danger);
   }
 }
 
