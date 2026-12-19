@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>When to choose CatCSS · CatCSS</title>
+    <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="es" href="choose-es.html" />
+    <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <picture
+          ><source
+            media="(prefers-color-scheme: dark)"
+            srcset="../branding/logos/catcss-dark.svg" />
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
+        ><b>English</b>
+        <a lang="es" href="choose-es.html">Español</a>
+        <div class="guide-nav">
+          <a href="index.html">Home</a> <a aria-current="page" href="choose.html">Why CatCSS</a>
+          <a href="start.html">Get started</a> <a href="foundations.html">Foundations</a>
+          <a href="examples.html">Examples</a> <a href="brand.html">Brand</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <small>CATCSS 2.0 / DOCUMENTATION</small>
+      <h1>When to choose CatCSS</h1>
+      <section id="why">
+        <p>
+          Imagine adding a product listing to a shop. With a component-first framework you would
+          start with a card and its variants. With a utility-first framework you would choose each
+          detail of the listing. CatCSS lets you combine both approaches on the same element.
+        </p>
+        <p>
+          In <code>class="card cat-p-lg"</code>, <code>card</code> provides the background, border
+          and shadow. <code>cat-p-lg</code> adds more padding. To change that spacing across your
+          catalog later, override <code>--cat-spacing-lg</code> on the catalog container.
+        </p>
+        <h2>Choose a starting point</h2>
+        <dl>
+          <dt>Building a page from scratch</dt>
+          <dd>
+            Use the full stylesheet for base styles, themes, grid, components and utilities. The
+            card below only needs CSS.
+          </dd>
+          <dt>Adding to a site with existing styles</dt>
+          <dd>
+            Try utilities alone. Align buttons or adjust margins without applying a global reset.
+            The <code>card</code> class needs the full stylesheet.
+          </dd>
+          <dt>Designing your own components</dt>
+          <dd>
+            Start with Core for shared colors, typography and themes. Add your own rules to define
+            how each component looks.
+          </dd>
+        </dl>
+        <p>
+          If you need independent tab groups or arrow key navigation from day one, review the
+          <a href="examples.html#api">interaction limitations</a> before choosing. Test the controls
+          on your page with a keyboard.
+        </p>
+      </section>
+      <a class="cta" href="start.html">Get started →</a>
+    </main>
+  </body>
+</html>

@@ -49,6 +49,24 @@ for (const [file, lang] of [
     page.on('pageerror', (err) => errors.push(err.message));
     await page.goto(local('docs/' + file + '.html'));
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('main pre')).toHaveCount(0);
+    for (const key of ['choose', 'start', 'brand', 'foundations', 'examples']) {
+      const path = key + (lang === 'es' ? '-es' : '') + '.html';
+      await page
+        .locator('.guide-nav a[href="' + path + '"]')
+        .first()
+        .click();
+      await expect(page.locator('nav [aria-current]')).toHaveAttribute('href', path);
+      await expect(page.locator('nav a[lang]')).toHaveAttribute(
+        'href',
+        key + (lang === 'en' ? '-es' : '') + '.html',
+      );
+      if (key === 'choose') await expect(page.locator('#why dt')).toHaveCount(3);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        path,
+      ).toBe(true);
+    }
     const urls = await page
       .locator('#components a')
       .evaluateAll((nodes) => nodes.map((a) => a.href));
@@ -56,6 +74,9 @@ for (const [file, lang] of [
     for (const url of urls) {
       await page.goto(url);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      const lesson = page.locator('.sheet:visible .lesson');
+      await expect(lesson.locator('h2').last()).toHaveText(lang === 'es' ? 'Pruébalo' : 'Try it');
+      await expect(lesson.locator('p')).toHaveCount(2);
       await expect(page.locator('.sheet:visible')).toHaveAttribute(
         'data-page',
         new URL(url).hash.slice(1),
@@ -99,7 +120,8 @@ test('Native example dialog closes with Escape', async ({ page }) => {
 });
 for (const file of ['index', 'es']) {
   test(file + ' palette has 88 readable shades in descending luminance order', async ({ page }) => {
-    await page.goto(local('docs/' + file + '.html') + '#palette');
+    await page.goto(local('docs/' + file + '.html') + '#palette', { waitUntil: 'commit' });
+    await page.waitForURL(/foundations(-es)?\.html#palette$/);
     const rows = page.locator('#scales div');
     await expect(rows).toHaveCount(8);
     const keys = new Set();
@@ -190,7 +212,7 @@ for (const bundle of ['catcss', 'catcss-utilities']) {
 }
 test('Both guides show live typography and semantic colors', async ({ page }) => {
   for (const file of ['index', 'es']) {
-    await page.goto(local('docs/' + file + '.html'));
+    await page.goto(local('docs/foundations' + (file === 'es' ? '-es' : '') + '.html'));
     await expect(page.locator('.type-scale span')).toHaveCount(8);
     await expect(page.locator('.role-grid div')).toHaveCount(6);
     await expect(page.locator('.type-scale .cat-text-lg')).toHaveCSS('font-size', '18px');

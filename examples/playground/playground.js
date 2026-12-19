@@ -27,6 +27,20 @@ for (const [category, id, title, , html] of catalog) {
     '</div><pre tabindex="0"><code></code></pre>';
   const code = section.querySelector('code');
   code.textContent = html;
+  const [context, exercise] = lessons[id];
+  const notes = document.createElement('div');
+  notes.className = 'lesson';
+  for (const [label, text] of [
+    [es ? 'Cuándo usarlo' : 'When to use it', context],
+    [es ? 'Pruébalo' : 'Try it', exercise],
+  ]) {
+    const heading = document.createElement('h2');
+    heading.textContent = label;
+    const paragraph = document.createElement('p');
+    paragraph.textContent = text;
+    notes.append(heading, paragraph);
+  }
+  section.querySelector('.sample').after(notes);
   const copy = section.querySelector('button');
   copy.setAttribute('aria-live', 'polite');
   copy.onclick = async () => {

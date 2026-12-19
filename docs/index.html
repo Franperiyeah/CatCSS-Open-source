@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CatCSS · Guide</title>
+    <title>What is CatCSS? · CatCSS</title>
     <link rel="icon" href="../branding/favicon/favicon.svg" />
     <link rel="stylesheet" href="../dist/catcss.css" />
     <link rel="stylesheet" href="styles/guide.css" />
     <link rel="alternate" hreflang="es" href="es.html" />
     <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
 
-    <script defer src="palette.js"></script>
+    <script src="redirect.js"></script>
   </head>
   <body>
     <header>
@@ -22,294 +22,40 @@
           <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
         ><b>English</b>
         <a lang="es" href="es.html">Español</a>
+        <div class="guide-nav">
+          <a aria-current="page" href="index.html">Home</a> <a href="choose.html">Why CatCSS</a>
+          <a href="start.html">Get started</a> <a href="foundations.html">Foundations</a>
+          <a href="examples.html">Examples</a> <a href="brand.html">Brand</a>
+        </div>
       </nav>
     </header>
     <main>
-      <small>02 / DEVELOPMENT GUIDE</small>
-      <h1>Your first CatCSS page</h1>
+      <small>CATCSS 2.0 / DOCUMENTATION</small>
+      <h1>What is CatCSS?</h1>
       <p>
-        Try a card, change its theme and inspect the HTML. These examples use the 2.0 development
-        branch. The version on npm is 1.1.0.
+        CatCSS is a modular CSS framework for building interfaces in HTML. Start with a ready-made
+        card, arrange its buttons with utility classes and adjust the design to your brand with CSS
+        variables.
       </p>
-      <a class="cta" href="../examples/playground/index.html">Open playground →</a>
-      <a class="palette-link" href="#palette">Color palette</a>
-      <a class="palette-link" href="#semantic">Semantic colors</a>
-      <a class="palette-link" href="#typography">Typography</a>
-      <a class="palette-link" href="#spacing">Spacing and sizing</a>
-      <a class="palette-link" href="#borders">Borders and radii</a>
-      <section id="getting-started">
-        <h2>Start with one stylesheet</h2>
-        <p>
-          Create <code>demo.html</code> in the repository root. Link the full stylesheet in the head
-          and place the card inside the body.
-        </p>
-        <pre
-          tabindex="0"
-        ><code>&lt;link rel="stylesheet" href="./dist/catcss.min.css" /&gt;</code></pre>
-        <pre tabindex="0"><code>&lt;article class="card cat-p-lg"&gt;
-  &lt;h2 class="card-header"&gt;CatCSS&lt;/h2&gt;
-  &lt;p class="card-body"&gt;My first card&lt;/p&gt;
-&lt;/article&gt;</code></pre>
-        <p>
-          For base styles only, use <code>catcss-core.min.css</code>. To add utilities without the
-          global reset, use <code>catcss-utilities.min.css</code>.
-        </p>
-      </section>
-      <section id="customization">
-        <h2>Customize the theme</h2>
-        <p>
-          Omit the theme attribute to follow the system, or set it to <code>light</code> or
-          <code>dark</code>. Override the spacing after the stylesheet to change every
-          <code>cat-p-lg</code>.
-        </p>
-        <pre tabindex="0"><code>&lt;html lang="en" data-cat-theme="dark"&gt;</code></pre>
-        <pre tabindex="0"><code>:root {
-  --cat-spacing-lg: 2rem;
-}</code></pre>
-      </section>
-      <section id="components">
-        <h2>Browse all 19 examples</h2>
-        <ul>
-          <li><a href="../examples/playground/index.html#resumen">Overview</a></li>
-          <li><a href="../examples/playground/index.html#colores">Colors</a></li>
-          <li><a href="../examples/playground/index.html#tipografia">Typography</a></li>
-          <li><a href="../examples/playground/index.html#espaciado">Spacing</a></li>
-          <li><a href="../examples/playground/index.html#bordes">Borders and radii</a></li>
-          <li><a href="../examples/playground/index.html#temas">Themes</a></li>
-          <li><a href="../examples/playground/index.html#grid">Grid</a></li>
-          <li><a href="../examples/playground/index.html#utilidades">Utilities</a></li>
-          <li><a href="../examples/playground/index.html#botones">Buttons</a></li>
-          <li><a href="../examples/playground/index.html#tarjetas">Cards</a></li>
-          <li><a href="../examples/playground/index.html#formularios">Forms</a></li>
-          <li><a href="../examples/playground/index.html#avisos">Alerts and badges</a></li>
-          <li><a href="../examples/playground/index.html#listas">Lists</a></li>
-          <li><a href="../examples/playground/index.html#navegacion">Navigation</a></li>
-          <li><a href="../examples/playground/index.html#acordeon">Accordion</a></li>
-          <li><a href="../examples/playground/index.html#tabs">Tabs</a></li>
-          <li><a href="../examples/playground/index.html#modal">Modal</a></li>
-          <li><a href="../examples/playground/index.html#tooltip">Tooltip</a></li>
-          <li><a href="../examples/playground/index.html#accesibilidad">Accessibility</a></li>
-        </ul>
-      </section>
-      <section id="api">
-        <h2>Interaction and accessibility</h2>
-        <p>
-          Load this script once for tabs and accordions. The mobile menu and dialog use example
-          code.
-        </p>
-        <pre
-          tabindex="0"
-        ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
-        <p>
-          Check keyboard navigation and contrast in both themes. Tabs still lack arrow key support
-          and tooltips require a pointer.
-        </p>
-      </section>
-      <section id="brand">
-        <h2>Visual identity</h2>
-        <p>
-          Use the full name in headers and the symbol in small spaces. Leave half the symbol height
-          clear on every side.
-        </p>
-        <div class="brand-pair">
-          <figure>
-            <div><img src="../branding/logos/catcss.svg" alt="CatCSS" /></div>
-            <figcaption><a download href="../branding/logos/catcss.svg">Light ↓ SVG</a></figcaption>
-          </figure>
-          <figure>
-            <div><img src="../branding/logos/catcss-dark.svg" alt="CatCSS" /></div>
-            <figcaption>
-              <a download href="../branding/logos/catcss-dark.svg">Dark ↓ SVG</a>
-            </figcaption>
-          </figure>
-          <figure>
-            <div><img src="../branding/logos/catcss-monochrome.svg" alt="CatCSS" /></div>
-            <figcaption>
-              <a download href="../branding/logos/catcss-monochrome.svg">One color ↓ SVG</a>
-            </figcaption>
-          </figure>
-          <figure>
-            <div><img src="../branding/logos/catcss-icon.svg" alt="CatCSS" /></div>
-            <figcaption>
-              <a download href="../branding/logos/catcss-icon.svg">Symbol ↓ SVG</a>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="brand-swatches">
-          <div style="--swatch: #38d9bc">Mint<code>#38D9BC</code></div>
-          <div style="--swatch: #008f78">Jade<code>#008F78</code></div>
-          <div style="--swatch: #006354">Deep teal<code>#006354</code></div>
-          <div style="--swatch: #0b1120">Midnight<code>#0B1120</code></div>
-          <div style="--swatch: #f1f5f9">Mist<code>#F1F5F9</code></div>
+      <a class="cta" href="start.html">Build my first card</a>
+      <a class="palette-link" href="choose.html">When to choose CatCSS →</a>
+      <section class="paths">
+        <h2>Explore the docs</h2>
+        <div>
+          <a href="start.html"
+            ><strong>Get started →</strong
+            ><span>Build a card in HTML, then change its theme and spacing.</span></a
+          ><a href="foundations.html"
+            ><strong>Foundations →</strong
+            ><span>Explore colors, type, spacing and borders with live samples.</span></a
+          ><a href="examples.html"
+            ><strong>Examples →</strong><span>Find a component, try it and copy its HTML.</span></a
+          >
         </div>
       </section>
-      <section id="palette">
-        <h2>Color palette</h2>
-        <p>
-          Select a shade to copy its CSS variable. The contrast ratio compares the background with
-          the black or white sample text.
-        </p>
-        <div id="palette-output" role="status"></div>
-        <div id="scales"></div>
-      </section>
-      <section id="semantic">
-        <h2>Semantic colors</h2>
-        <p>
-          Pair each background with its matching text variable. These samples follow your system
-          theme.
-        </p>
-        <div class="role-grid">
-          <div style="background: var(--cat-color-primary); color: var(--cat-color-on-primary)">
-            --cat-color-primary<br />--cat-color-on-primary
-          </div>
-          <div style="background: var(--cat-color-secondary); color: var(--cat-color-on-secondary)">
-            --cat-color-secondary<br />--cat-color-on-secondary
-          </div>
-          <div style="background: var(--cat-color-success); color: var(--cat-color-on-success)">
-            --cat-color-success<br />--cat-color-on-success
-          </div>
-          <div style="background: var(--cat-color-info); color: var(--cat-color-on-info)">
-            --cat-color-info<br />--cat-color-on-info
-          </div>
-          <div style="background: var(--cat-color-warning); color: var(--cat-color-on-warning)">
-            --cat-color-warning<br />--cat-color-on-warning
-          </div>
-          <div style="background: var(--cat-color-danger); color: var(--cat-color-on-danger)">
-            --cat-color-danger<br />--cat-color-on-danger
-          </div>
-        </div>
-        <a href="../examples/playground/index.html#colores">Switch themes in the playground</a>
-      </section>
-      <section id="typography">
-        <h2>Typography</h2>
-        <p>
-          CatCSS uses system fonts. The first five sizes use rem. The three largest scale with the
-          viewport within the limits shown. Headings h1 through h6 use 4xl through base.
-        </p>
-        <div class="type-scale">
-          <div>
-            <span class="cat-text-4xl">Read at your own pace</span
-            ><code>.cat-text-4xl<br />2rem – 2.75rem</code>
-          </div>
-          <div>
-            <span class="cat-text-3xl">Read at your own pace</span
-            ><code>.cat-text-3xl<br />1.625rem – 2rem</code>
-          </div>
-          <div>
-            <span class="cat-text-2xl">Read at your own pace</span
-            ><code>.cat-text-2xl<br />1.375rem – 1.625rem</code>
-          </div>
-          <div>
-            <span class="cat-text-xl">Read at your own pace</span
-            ><code>.cat-text-xl<br />1.25rem</code>
-          </div>
-          <div>
-            <span class="cat-text-lg">Read at your own pace</span
-            ><code>.cat-text-lg<br />1.125rem</code>
-          </div>
-          <div>
-            <span class="cat-text-base">Read at your own pace</span
-            ><code>.cat-text-base<br />1rem</code>
-          </div>
-          <div>
-            <span class="cat-text-sm">Read at your own pace</span
-            ><code>.cat-text-sm<br />0.875rem</code>
-          </div>
-          <div>
-            <span class="cat-text-xs">Read at your own pace</span
-            ><code>.cat-text-xs<br />0.8125rem</code>
-          </div>
-        </div>
-        <p>Use the full bundle for automatic heading sizes or Utilities for individual classes.</p>
-        <pre tabindex="0"><code>&lt;h2&gt;Read at your own pace&lt;/h2&gt;
-&lt;p class="cat-text-lg cat-leading-relaxed"&gt;A larger paragraph with room between lines.&lt;/p&gt;
-&lt;p class="cat-text-sm cat-text-semibold"&gt;Reading time · 3 min&lt;/p&gt;
-&lt;code class="cat-text-mono"&gt;--cat-font-size-lg&lt;/code&gt;</code></pre>
-        <a href="../examples/playground/index.html#tipografia">Copy the example</a>
-      </section>
-      <section id="spacing">
-        <h2>Spacing and sizing</h2>
-        <p>
-          Use m for margin, p for padding and gap for the space between items. Each bar shows the
-          real size. Pixel values assume a 16px root.
-        </p>
-        <div class="space-scale">
-          <div>
-            <code>--cat-spacing-xs</code
-            ><i style="width: var(--cat-spacing-xs)" aria-hidden="true"></i
-            ><span>0.25rem · 4px</span><code>.cat-p-xs</code>
-          </div>
-          <div>
-            <code>--cat-spacing-sm</code
-            ><i style="width: var(--cat-spacing-sm)" aria-hidden="true"></i><span>0.5rem · 8px</span
-            ><code>.cat-p-sm</code>
-          </div>
-          <div>
-            <code>--cat-spacing-md</code
-            ><i style="width: var(--cat-spacing-md)" aria-hidden="true"></i><span>1rem · 16px</span
-            ><code>.cat-p-md</code>
-          </div>
-          <div>
-            <code>--cat-spacing-lg</code
-            ><i style="width: var(--cat-spacing-lg)" aria-hidden="true"></i
-            ><span>1.5rem · 24px</span><code>.cat-p-lg</code>
-          </div>
-          <div>
-            <code>--cat-spacing-xl</code
-            ><i style="width: var(--cat-spacing-xl)" aria-hidden="true"></i><span>2rem · 32px</span
-            ><code>.cat-p-xl</code>
-          </div>
-        </div>
-        <p>
-          Override a token on a container to change its children. The grid uses the same gap to size
-          its columns.
-        </p>
-        <pre tabindex="0"><code>.compact { --cat-spacing-md: 0.75rem; }
-
-&lt;div class="compact cat-flex cat-flex-wrap cat-gap-sm cat-p-md"&gt;
-  &lt;button class="btn btn-primary"&gt;Save&lt;/button&gt;
-  &lt;button class="btn btn-secondary"&gt;Cancel&lt;/button&gt;
-&lt;/div&gt;</code></pre>
-        <p>
-          Use <code>cat-max-w-full</code> to limit width, <code>cat-min-w-0</code> to allow flex
-          items to shrink and <code>cat-w-fit</code> to fit content.
-        </p>
-        <p>
-          Set the maximum width of forms and modals with <code>--cat-form-max-width</code> and
-          <code>--cat-modal-max-width</code>. Use <code>--cat-spinner-size</code> and
-          <code>--cat-tooltip-arrow-size</code> to resize the spinner and the tooltip arrow.
-        </p>
-        <a href="../examples/playground/index.html#espaciado">Try spacing</a>
-      </section>
-      <section id="borders">
-        <h2>Borders and radii</h2>
-        <p>
-          Compare the five corner radii. Use <code>cat-border</code> to add a border and
-          <code>cat-border-0</code> to remove it.
-        </p>
-        <div class="cat-flex cat-flex-wrap cat-gap-md">
-          <span class="cat-border cat-rounded-none cat-p-md">cat-rounded-none</span>
-          <span class="cat-border cat-rounded-sm cat-p-md">cat-rounded-sm</span>
-          <span class="cat-border cat-rounded-md cat-p-md">cat-rounded-md</span>
-          <span class="cat-border cat-rounded-lg cat-p-md">cat-rounded-lg</span>
-          <span class="cat-border cat-rounded-full cat-p-md">cat-rounded-full</span>
-        </div>
-        <p>
-          To give buttons square corners and cards a thicker border, apply
-          <code>.compact-panel</code> to their container.
-        </p>
-        <pre><code>.compact-panel {
-  --cat-border-radius-sm: 0;
-  --cat-border-width: 2px;
-}</code></pre>
-        <p>
-          The sm, md and lg radii are 4, 8 and 12 px. Forms use
-          <code>--cat-border-radius-form</code> (5px). Tabs use
-          <code>--cat-border-width-strong</code> (2px) and spinners use
-          <code>--cat-spinner-stroke</code> (4px).
-        </p>
-        <a href="../examples/playground/index.html#bordes">Try borders</a>
-      </section>
+      <p>
+        This guide covers CatCSS 2.0 in development. Examples may differ from version 1.1.0 on npm.
+      </p>
     </main>
   </body>
 </html>

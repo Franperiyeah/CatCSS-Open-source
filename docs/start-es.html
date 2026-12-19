@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tu primera tarjeta · CatCSS</title>
+    <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="en" href="start.html" />
+    <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <picture
+          ><source
+            media="(prefers-color-scheme: dark)"
+            srcset="../branding/logos/catcss-dark.svg" />
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
+        ><a lang="en" href="start.html">English</a> <b>Español</b>
+        <div class="guide-nav">
+          <a href="es.html">Inicio</a> <a href="choose-es.html">Por qué CatCSS</a>
+          <a aria-current="page" href="start-es.html">Primeros pasos</a>
+          <a href="foundations-es.html">Fundamentos</a> <a href="examples-es.html">Ejemplos</a>
+          <a href="brand-es.html">Marca</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <small>CATCSS 2.0 / DOCUMENTACIÓN</small>
+      <h1>Tu primera tarjeta</h1>
+      <section id="getting-started">
+        <h2>Empieza con una hoja de estilos</h2>
+        <p>
+          Abre la carpeta del repositorio. Los archivos compilados ya están incluidos. Si falta
+          dist, ejecuta <code>npm ci</code> y <code>npm run build</code> en esa carpeta.
+        </p>
+        <p>
+          Crea <code>demo.html</code> en la raíz del repositorio. Enlaza la hoja completa en la
+          cabecera y coloca la tarjeta en el cuerpo.
+        </p>
+        <pre
+          tabindex="0"
+        ><code>&lt;link rel="stylesheet" href="./dist/catcss.min.css" /&gt;</code></pre>
+        <pre tabindex="0"><code>&lt;article class="card cat-p-lg"&gt;
+  &lt;h2 class="card-header"&gt;CatCSS&lt;/h2&gt;
+  &lt;p class="card-body"&gt;Mi primera tarjeta&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+        <p>
+          Para cargar solo los estilos base, usa <code>catcss-core.min.css</code>. Para añadir
+          utilidades sin el reset global, usa <code>catcss-utilities.min.css</code>.
+        </p>
+      </section>
+      <section id="customization">
+        <h2>Personaliza el tema</h2>
+        <p>
+          Omite el atributo para seguir el tema del sistema o usa <code>light</code> u
+          <code>dark</code>. Cambia el espaciado después de la hoja de estilos para ajustar todos
+          los elementos con <code>cat-p-lg</code>.
+        </p>
+        <pre tabindex="0"><code>&lt;html lang="es" data-cat-theme="dark"&gt;</code></pre>
+        <pre tabindex="0"><code>:root {
+  --cat-spacing-lg: 2rem;
+}</code></pre>
+      </section>
+      <a class="cta" href="../examples/playground/es.html#resumen"
+        >Ver una tarjeta en funcionamiento</a
+      >
+    </main>
+  </body>
+</html>

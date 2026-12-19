@@ -57,7 +57,7 @@ For tabs and accordions, add `<script defer src="./dist/catcss.min.js"></script>
 
 The [guide](./docs/index.html) and [19 examples](./examples/playground/index.html) are HTML files. Open them locally to interact with them.
 
-[Semantic colors](./docs/index.html#semantic) · [Typography](./docs/index.html#typography) · [Spacing and sizing](./docs/index.html#spacing) · [Borders and radii](./docs/index.html#borders)
+[Semantic colors](./docs/foundations.html#semantic) · [Typography](./docs/foundations.html#typography) · [Spacing and sizing](./docs/foundations.html#spacing) · [Borders and radii](./docs/foundations.html#borders)
 
 ## Contribute
 

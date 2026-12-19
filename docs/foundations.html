@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Foundations · CatCSS</title>
+    <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="es" href="foundations-es.html" />
+    <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+
+    <script defer src="palette.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <picture
+          ><source
+            media="(prefers-color-scheme: dark)"
+            srcset="../branding/logos/catcss-dark.svg" />
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
+        ><b>English</b>
+        <a lang="es" href="foundations-es.html">Español</a>
+        <div class="guide-nav">
+          <a href="index.html">Home</a> <a href="choose.html">Why CatCSS</a>
+          <a href="start.html">Get started</a>
+          <a aria-current="page" href="foundations.html">Foundations</a>
+          <a href="examples.html">Examples</a> <a href="brand.html">Brand</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <small>CATCSS 2.0 / DOCUMENTATION</small>
+      <h1>Foundations</h1>
+      <div class="guide-nav">
+        <a href="#palette">Color palette</a><a href="#semantic">Semantic colors</a
+        ><a href="#typography">Typography</a><a href="#spacing">Spacing and sizing</a
+        ><a href="#borders">Borders and radii</a>
+      </div>
+      <section id="palette">
+        <h2>Color palette</h2>
+        <p>
+          Select a shade to copy its CSS variable. The contrast ratio compares the background with
+          the black or white sample text.
+        </p>
+        <div id="palette-output" role="status"></div>
+        <div id="scales"></div>
+      </section>
+      <section id="semantic">
+        <h2>Semantic colors</h2>
+        <p>
+          Pair each background with its matching text variable. These samples follow your system
+          theme.
+        </p>
+        <div class="role-grid">
+          <div style="background: var(--cat-color-primary); color: var(--cat-color-on-primary)">
+            --cat-color-primary<br />--cat-color-on-primary
+          </div>
+          <div style="background: var(--cat-color-secondary); color: var(--cat-color-on-secondary)">
+            --cat-color-secondary<br />--cat-color-on-secondary
+          </div>
+          <div style="background: var(--cat-color-success); color: var(--cat-color-on-success)">
+            --cat-color-success<br />--cat-color-on-success
+          </div>
+          <div style="background: var(--cat-color-info); color: var(--cat-color-on-info)">
+            --cat-color-info<br />--cat-color-on-info
+          </div>
+          <div style="background: var(--cat-color-warning); color: var(--cat-color-on-warning)">
+            --cat-color-warning<br />--cat-color-on-warning
+          </div>
+          <div style="background: var(--cat-color-danger); color: var(--cat-color-on-danger)">
+            --cat-color-danger<br />--cat-color-on-danger
+          </div>
+        </div>
+        <a href="../examples/playground/index.html#colores">Switch themes in the playground</a>
+      </section>
+      <section id="typography">
+        <h2>Typography</h2>
+        <p>
+          CatCSS uses system fonts. The first five sizes use rem. The three largest scale with the
+          viewport within the limits shown. Headings h1 through h6 use 4xl through base.
+        </p>
+        <div class="type-scale">
+          <div>
+            <span class="cat-text-4xl">Read at your own pace</span
+            ><code>.cat-text-4xl<br />2rem – 2.75rem</code>
+          </div>
+          <div>
+            <span class="cat-text-3xl">Read at your own pace</span
+            ><code>.cat-text-3xl<br />1.625rem – 2rem</code>
+          </div>
+          <div>
+            <span class="cat-text-2xl">Read at your own pace</span
+            ><code>.cat-text-2xl<br />1.375rem – 1.625rem</code>
+          </div>
+          <div>
+            <span class="cat-text-xl">Read at your own pace</span
+            ><code>.cat-text-xl<br />1.25rem</code>
+          </div>
+          <div>
+            <span class="cat-text-lg">Read at your own pace</span
+            ><code>.cat-text-lg<br />1.125rem</code>
+          </div>
+          <div>
+            <span class="cat-text-base">Read at your own pace</span
+            ><code>.cat-text-base<br />1rem</code>
+          </div>
+          <div>
+            <span class="cat-text-sm">Read at your own pace</span
+            ><code>.cat-text-sm<br />0.875rem</code>
+          </div>
+          <div>
+            <span class="cat-text-xs">Read at your own pace</span
+            ><code>.cat-text-xs<br />0.8125rem</code>
+          </div>
+        </div>
+        <p>Use the full bundle for automatic heading sizes or Utilities for individual classes.</p>
+        <pre tabindex="0"><code>&lt;h2&gt;Read at your own pace&lt;/h2&gt;
+&lt;p class="cat-text-lg cat-leading-relaxed"&gt;A larger paragraph with room between lines.&lt;/p&gt;
+&lt;p class="cat-text-sm cat-text-semibold"&gt;Reading time · 3 min&lt;/p&gt;
+&lt;code class="cat-text-mono"&gt;--cat-font-size-lg&lt;/code&gt;</code></pre>
+        <a href="../examples/playground/index.html#tipografia">Copy the example</a>
+      </section>
+      <section id="spacing">
+        <h2>Spacing and sizing</h2>
+        <p>
+          Use m for margin, p for padding and gap for the space between items. Each bar shows the
+          real size. Pixel values assume a 16px root.
+        </p>
+        <div class="space-scale">
+          <div>
+            <code>--cat-spacing-xs</code
+            ><i style="width: var(--cat-spacing-xs)" aria-hidden="true"></i
+            ><span>0.25rem · 4px</span><code>.cat-p-xs</code>
+          </div>
+          <div>
+            <code>--cat-spacing-sm</code
+            ><i style="width: var(--cat-spacing-sm)" aria-hidden="true"></i><span>0.5rem · 8px</span
+            ><code>.cat-p-sm</code>
+          </div>
+          <div>
+            <code>--cat-spacing-md</code
+            ><i style="width: var(--cat-spacing-md)" aria-hidden="true"></i><span>1rem · 16px</span
+            ><code>.cat-p-md</code>
+          </div>
+          <div>
+            <code>--cat-spacing-lg</code
+            ><i style="width: var(--cat-spacing-lg)" aria-hidden="true"></i
+            ><span>1.5rem · 24px</span><code>.cat-p-lg</code>
+          </div>
+          <div>
+            <code>--cat-spacing-xl</code
+            ><i style="width: var(--cat-spacing-xl)" aria-hidden="true"></i><span>2rem · 32px</span
+            ><code>.cat-p-xl</code>
+          </div>
+        </div>
+        <p>
+          Override a token on a container to change its children. The grid uses the same gap to size
+          its columns.
+        </p>
+        <pre tabindex="0"><code>.compact { --cat-spacing-md: 0.75rem; }
+
+&lt;div class="compact cat-flex cat-flex-wrap cat-gap-sm cat-p-md"&gt;
+  &lt;button class="btn btn-primary"&gt;Save&lt;/button&gt;
+  &lt;button class="btn btn-secondary"&gt;Cancel&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        <p>
+          Use <code>cat-max-w-full</code> to limit width, <code>cat-min-w-0</code> to allow flex
+          items to shrink and <code>cat-w-fit</code> to fit content.
+        </p>
+        <p>
+          Set the maximum width of forms and modals with <code>--cat-form-max-width</code> and
+          <code>--cat-modal-max-width</code>. Use <code>--cat-spinner-size</code> and
+          <code>--cat-tooltip-arrow-size</code> to resize the spinner and the tooltip arrow.
+        </p>
+        <a href="../examples/playground/index.html#espaciado">Try spacing</a>
+      </section>
+      <section id="borders">
+        <h2>Borders and radii</h2>
+        <p>
+          Compare the five corner radii. Use <code>cat-border</code> to add a border and
+          <code>cat-border-0</code> to remove it.
+        </p>
+        <div class="cat-flex cat-flex-wrap cat-gap-md">
+          <span class="cat-border cat-rounded-none cat-p-md">cat-rounded-none</span>
+          <span class="cat-border cat-rounded-sm cat-p-md">cat-rounded-sm</span>
+          <span class="cat-border cat-rounded-md cat-p-md">cat-rounded-md</span>
+          <span class="cat-border cat-rounded-lg cat-p-md">cat-rounded-lg</span>
+          <span class="cat-border cat-rounded-full cat-p-md">cat-rounded-full</span>
+        </div>
+        <p>
+          To give buttons square corners and cards a thicker border, apply
+          <code>.compact-panel</code> to their container.
+        </p>
+        <pre><code>.compact-panel {
+  --cat-border-radius-sm: 0;
+  --cat-border-width: 2px;
+}</code></pre>
+        <p>
+          The sm, md and lg radii are 4, 8 and 12 px. Forms use
+          <code>--cat-border-radius-form</code> (5px). Tabs use
+          <code>--cat-border-width-strong</code> (2px) and spinners use
+          <code>--cat-spinner-stroke</code> (4px).
+        </p>
+        <a href="../examples/playground/index.html#bordes">Try borders</a>
+      </section>
+    </main>
+  </body>
+</html>

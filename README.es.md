@@ -57,7 +57,7 @@ Para las pestañas y los acordeones, añade `<script defer src="./dist/catcss.mi
 
 La [guía](./docs/es.html) y los [19 ejemplos](./examples/playground/es.html) son archivos HTML. Ábrelos en local para interactuar con ellos.
 
-[Colores semánticos](./docs/es.html#semantic) · [Tipografía](./docs/es.html#typography) · [Espaciado y dimensiones](./docs/es.html#spacing) · [Bordes y radios](./docs/es.html#borders)
+[Colores semánticos](./docs/foundations-es.html#semantic) · [Tipografía](./docs/foundations-es.html#typography) · [Espaciado y dimensiones](./docs/foundations-es.html#spacing) · [Bordes y radios](./docs/foundations-es.html#borders)
 
 ## Contribuir
 

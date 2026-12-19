@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your first card · CatCSS</title>
+    <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="es" href="start-es.html" />
+    <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <picture
+          ><source
+            media="(prefers-color-scheme: dark)"
+            srcset="../branding/logos/catcss-dark.svg" />
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
+        ><b>English</b>
+        <a lang="es" href="start-es.html">Español</a>
+        <div class="guide-nav">
+          <a href="index.html">Home</a> <a href="choose.html">Why CatCSS</a>
+          <a aria-current="page" href="start.html">Get started</a>
+          <a href="foundations.html">Foundations</a> <a href="examples.html">Examples</a>
+          <a href="brand.html">Brand</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <small>CATCSS 2.0 / DOCUMENTATION</small>
+      <h1>Your first card</h1>
+      <section id="getting-started">
+        <h2>Start with one stylesheet</h2>
+        <p>
+          Open the repository folder. The compiled files are included. If dist is missing, run
+          <code>npm ci</code> and <code>npm run build</code> in that folder.
+        </p>
+        <p>
+          Create <code>demo.html</code> in the repository root. Link the full stylesheet in the head
+          and place the card inside the body.
+        </p>
+        <pre
+          tabindex="0"
+        ><code>&lt;link rel="stylesheet" href="./dist/catcss.min.css" /&gt;</code></pre>
+        <pre tabindex="0"><code>&lt;article class="card cat-p-lg"&gt;
+  &lt;h2 class="card-header"&gt;CatCSS&lt;/h2&gt;
+  &lt;p class="card-body"&gt;My first card&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+        <p>
+          For base styles only, use <code>catcss-core.min.css</code>. To add utilities without the
+          global reset, use <code>catcss-utilities.min.css</code>.
+        </p>
+      </section>
+      <section id="customization">
+        <h2>Customize the theme</h2>
+        <p>
+          Omit the theme attribute to follow the system, or set it to <code>light</code> or
+          <code>dark</code>. Override the spacing after the stylesheet to change every
+          <code>cat-p-lg</code>.
+        </p>
+        <pre tabindex="0"><code>&lt;html lang="en" data-cat-theme="dark"&gt;</code></pre>
+        <pre tabindex="0"><code>:root {
+  --cat-spacing-lg: 2rem;
+}</code></pre>
+      </section>
+      <a class="cta" href="../examples/playground/index.html#resumen">See a working card</a>
+    </main>
+  </body>
+</html>

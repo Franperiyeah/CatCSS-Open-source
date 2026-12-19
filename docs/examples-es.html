@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catálogo de ejemplos · CatCSS</title>
+    <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="en" href="examples.html" />
+    <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <picture
+          ><source
+            media="(prefers-color-scheme: dark)"
+            srcset="../branding/logos/catcss-dark.svg" />
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
+        ><a lang="en" href="examples.html">English</a> <b>Español</b>
+        <div class="guide-nav">
+          <a href="es.html">Inicio</a> <a href="choose-es.html">Por qué CatCSS</a>
+          <a href="start-es.html">Primeros pasos</a> <a href="foundations-es.html">Fundamentos</a>
+          <a aria-current="page" href="examples-es.html">Ejemplos</a>
+          <a href="brand-es.html">Marca</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <small>CATCSS 2.0 / DOCUMENTACIÓN</small>
+      <h1>Catálogo de ejemplos</h1>
+      <section id="components">
+        <h2>Explora los 19 ejemplos</h2>
+        <div class="topics">
+          <div>
+            <h3>Vista general</h3>
+            <ul>
+              <li><a href="../examples/playground/es.html#resumen">Vista general</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Bases del diseño</h3>
+            <ul>
+              <li><a href="../examples/playground/es.html#colores">Colores</a></li>
+              <li><a href="../examples/playground/es.html#tipografia">Tipografía</a></li>
+              <li><a href="../examples/playground/es.html#espaciado">Espaciado</a></li>
+              <li><a href="../examples/playground/es.html#bordes">Bordes y radios</a></li>
+              <li><a href="../examples/playground/es.html#temas">Temas</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Distribución</h3>
+            <ul>
+              <li><a href="../examples/playground/es.html#grid">Grid</a></li>
+              <li><a href="../examples/playground/es.html#utilidades">Utilidades</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Componentes</h3>
+            <ul>
+              <li><a href="../examples/playground/es.html#botones">Botones</a></li>
+              <li><a href="../examples/playground/es.html#tarjetas">Tarjetas</a></li>
+              <li><a href="../examples/playground/es.html#formularios">Formularios</a></li>
+              <li><a href="../examples/playground/es.html#avisos">Alertas e insignias</a></li>
+              <li><a href="../examples/playground/es.html#listas">Listas</a></li>
+              <li><a href="../examples/playground/es.html#navegacion">Navegación</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Interacción y accesibilidad</h3>
+            <ul>
+              <li><a href="../examples/playground/es.html#acordeon">Acordeón</a></li>
+              <li><a href="../examples/playground/es.html#tabs">Pestañas</a></li>
+              <li><a href="../examples/playground/es.html#modal">Modal</a></li>
+              <li><a href="../examples/playground/es.html#tooltip">Tooltip</a></li>
+              <li><a href="../examples/playground/es.html#accesibilidad">Accesibilidad</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section id="api">
+        <h2>Interacción y accesibilidad</h2>
+        <p>
+          Carga el script una vez para activar pestañas y acordeones. El menú móvil y el diálogo
+          usan código del ejemplo.
+        </p>
+        <pre
+          tabindex="0"
+        ><code>&lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;</code></pre>
+        <p>
+          Revisa la navegación por teclado y el contraste en ambos temas. Las pestañas aún no
+          admiten las flechas y los tooltips requieren un puntero.
+        </p>
+        <p>
+          Usa un grupo de pestañas por documento. El script empareja los paneles por posición en
+          toda la página. Abrir un acordeón también cierra paneles de otros grupos. Sus botones aún
+          no actualizan aria-expanded.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

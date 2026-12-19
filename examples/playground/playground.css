@@ -227,3 +227,22 @@
 #bar {
   flex-wrap: wrap;
 }
+
+.lesson {
+  padding: 20px;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.lesson h2 {
+  font-size: 1rem;
+  color: var(--accent);
+  margin: 0 0 0.25rem;
+}
+.lesson p {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--ink);
+}
+.lesson p + h2 {
+  margin-top: 1rem;
+}

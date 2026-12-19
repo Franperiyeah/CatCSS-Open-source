@@ -232,3 +232,82 @@ const catalog = [
 </div>`,
   ],
 ];
+
+const lessons = {
+  resumen: [
+    'A card groups related content. Here the two links lead to other examples, so they remain links even though they look like buttons.',
+    'Copy the HTML into a page with the full stylesheet. Remove cat-flex-wrap and narrow the window to see why the links need room to wrap.',
+  ],
+  colores: [
+    'Choose colors by purpose. A primary background has a companion text color, --cat-color-on-primary, that can change with the theme.',
+    'Switch between light and dark. Compare the values under each swatch and keep the text and background together when copying a pair.',
+  ],
+  tipografia: [
+    'Use headings to describe the document structure. Set the size and line height of a paragraph independently with cat-text-lg and cat-leading-relaxed.',
+    'In your copy, remove only cat-leading-relaxed. Compare a paragraph that spans several lines at a narrow width.',
+  ],
+  espaciado: [
+    'Padding creates space inside a box. A gap separates its children without adding space at the outer edges. The dashed lines mark the boundary of each box.',
+    'Change cat-gap-sm to cat-gap-lg on the button group. Then change cat-p-md and watch the space around the whole group.',
+  ],
+  bordes: [
+    'The border and its corner radius are independent. Use cat-rounded-full for a capsule that grows with its label.',
+    'Remove cat-border from one sample and give it a background color. The corners still clip the background even without a visible line.',
+  ],
+  temas: [
+    'Let the system choose the theme until a reader explicitly picks one. A fixed color in your own styles will stay the same when the theme changes.',
+    'Switch themes and check the link against its background. Inspect the html element and select System to see the data-cat-theme attribute disappear.',
+  ],
+  grid: [
+    'Think of a row as twelve shares. Four for a sidebar and eight for the article give the article twice as many shares. The grid accounts for the gap.',
+    'Change both columns to grid-col-6 and add cat-gap-lg to the grid. Check that the columns still fit on one row.',
+  ],
+  utilidades: [
+    'A utility changes one layout decision. Here cat-justify-between pushes the status to the opposite edge and cat-items-center aligns it vertically.',
+    'Replace the project name with a longer one. Add cat-flex-wrap so the status can move to another line when space runs out.',
+  ],
+  botones: [
+    'Use a button for an action such as saving and a link for navigation. The btn class sets the base appearance. The primary variant draws attention to the main action.',
+    'Move through the controls with Tab. The disabled button is skipped. Inside a form, set type="button" on actions that should not submit it.',
+  ],
+  tarjetas: [
+    'A card works well when its content makes sense on its own, like one release note. Keep the title, details and metadata in separate regions.',
+    'Remove the footer if you have no metadata. When listing several cards, put a heading of the appropriate level inside each header.',
+  ],
+  formularios: [
+    'A visible label explains what belongs in a field even after typing. Its for value matches the input id. The placeholder gives an example of the format.',
+    'Click the email label to focus the field. If you duplicate the example, change both the id and the matching for value to keep them unique.',
+  ],
+  avisos: [
+    'An alert explains an outcome such as a failed save. A badge labels a state such as Pending. Include the outcome in words so color is optional.',
+    'Imagine a failed save. Rewrite the alert to tell the reader what happened, whether their work is safe and what they can do next.',
+  ],
+  listas: [
+    'Use a list for related items that belong together. Choose ul when order is unimportant and ol when changing the order changes the meaning.',
+    'Turn one item into a destination by adding a link inside the li. Check that you can reach it with Tab and open it with Enter.',
+  ],
+  navegacion: [
+    'The main menu offers destinations. The breadcrumb shows where you are. Give each navigation region a distinct name so readers can tell them apart.',
+    'Narrow the window and activate the menu twice. In the inspector, check that aria-expanded follows the visibility of the links.',
+  ],
+  acordeon: [
+    'Use an accordion for optional details such as answers to common questions. Keep required instructions visible. The script looks for the panel immediately after its button.',
+    'Open the first answer with Enter, then the second. The first closes. The current script groups all accordion headers on the page, even in separate containers.',
+  ],
+  tabs: [
+    'Tabs suit alternate views of the same subject. Keep sequential instructions together so readers can see every step. The script pairs each button with a panel by position.',
+    'Add a third button and a third panel in the same order. Keep one set per page for now because the script selects tabs across the document.',
+  ],
+  modal: [
+    'Use a dialog for a short task that needs attention before returning to the page. The browser handles the modal behavior and CatCSS styles the content.',
+    'Open the dialog with the keyboard. Press Tab, then Escape, and check that focus returns to the button that opened it.',
+  ],
+  tooltip: [
+    'A tooltip can add optional context to a clear label. Keep instructions, error messages and other essential information visible beside the control.',
+    'Hover over the button, then move the pointer away and focus it using Tab. Notice which explanation a keyboard user would miss.',
+  ],
+  accesibilidad: [
+    'The skip link gives keyboard users a shortcut. The loading message carries the meaning of the animation, so the spinner itself is hidden from assistive technology.',
+    'Replace the shortcut target with the main content of your page. Follow it with Enter and confirm the next Tab moves into that content.',
+  ],
+};

@@ -41,9 +41,13 @@ async function run() {
           ['en', 'index'],
           ['es', 'es'],
         ]) {
-          await page.goto(pathToFileURL(resolve('docs', file + '.html')).href);
-          if (!routesOnly) await page.addScriptTag({ path: axePath });
-          await scan(page, view, theme, lang, 'guide');
+          const guides = ['home', 'choose', 'start', 'brand', 'foundations', 'examples'];
+          for (const guide of guides) {
+            const name = guide === 'home' ? file : guide + (lang === 'es' ? '-es' : '');
+            await page.goto(pathToFileURL(resolve('docs', name + '.html')).href);
+            if (!routesOnly) await page.addScriptTag({ path: axePath });
+            await scan(page, view, theme, lang, guide);
+          }
           const links = await page
             .locator('#components a')
             .evaluateAll((nodes) => nodes.map((a) => a.href));
@@ -59,7 +63,7 @@ async function run() {
             );
             await scan(page, view, theme, lang, id);
           }
-          console.log(view, theme, lang, links.length + 1, 'pages');
+          console.log(view, theme, lang, links.length + guides.length, 'pages');
         }
         await page.close();
       }

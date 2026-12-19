@@ -271,3 +271,60 @@ a:focus-visible {
     grid-column: 1/-1;
   }
 }
+
+#why dt {
+  font-weight: 700;
+  margin-top: 1rem;
+}
+#why dd {
+  max-width: 68ch;
+  margin: 0.25rem 0;
+  color: var(--muted);
+}
+
+.guide-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  width: 100%;
+  font-size: 0.95rem;
+}
+.guide-nav a {
+  text-decoration: none;
+  color: var(--muted);
+}
+.guide-nav a:hover,
+.guide-nav a[aria-current] {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.paths > div,
+.topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.paths a {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--soft);
+  text-decoration: none;
+}
+.paths a:hover strong {
+  text-decoration: underline;
+}
+.paths span {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+.topics ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.5rem 0;
+}
+.topics h3 {
+  font-size: 1.05rem;
+}
