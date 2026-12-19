@@ -179,6 +179,9 @@
     --cat-border-radius-sm: 4px;
     --cat-border-radius-md: 8px;
     --cat-border-radius-lg: 12px;
+    --cat-border-radius-form: 5px;
+    --cat-border-width-strong: 2px;
+    --cat-spinner-stroke: 4px;
     --cat-border-width: 1px;
     --cat-border-color: var(--cat-color-muted);
   }

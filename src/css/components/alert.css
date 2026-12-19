@@ -3,7 +3,7 @@
 /* Base */
 .alert {
   padding: var(--cat-spacing-md);
-  border-radius: 4px;
+  border-radius: var(--cat-border-radius-sm);
   margin-bottom: var(--cat-spacing-md);
   font-size: var(--cat-font-size-base);
   display: flex;

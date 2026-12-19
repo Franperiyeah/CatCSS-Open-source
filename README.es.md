@@ -49,15 +49,15 @@ Guarda este ejemplo como `demo.html` en la raíz del repositorio. La tarjeta res
 
 | Archivo en `dist/`         | Contenido                                                         |
 | -------------------------- | ----------------------------------------------------------------- |
-| `catcss.min.css`           | Core, grid de 12 columnas, 13 componentes y 107 utilidades        |
+| `catcss.min.css`           | Core, grid de 12 columnas, 13 componentes y 114 utilidades        |
 | `catcss-core.min.css`      | Variables de diseño, reset, tipografía, foco y temas              |
 | `catcss-utilities.min.css` | Utilidades independientes con variables de espaciado y tipografía |
 
 Para las pestañas y los acordeones, añade `<script defer src="./dist/catcss.min.js"></script>`. Los ejemplos de menú móvil y diálogo incluyen su propio código de interacción.
 
-La [guía](./docs/es.html) y los [18 ejemplos](./examples/playground/es.html) son archivos HTML. Ábrelos en local para interactuar con ellos.
+La [guía](./docs/es.html) y los [19 ejemplos](./examples/playground/es.html) son archivos HTML. Ábrelos en local para interactuar con ellos.
 
-[Colores semánticos](./docs/es.html#semantic) · [Tipografía](./docs/es.html#typography) · [Espaciado y dimensiones](./docs/es.html#spacing)
+[Colores semánticos](./docs/es.html#semantic) · [Tipografía](./docs/es.html#typography) · [Espaciado y dimensiones](./docs/es.html#spacing) · [Bordes y radios](./docs/es.html#borders)
 
 ## Contribuir
 

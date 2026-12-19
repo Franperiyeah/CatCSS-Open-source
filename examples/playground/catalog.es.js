@@ -55,6 +55,19 @@ const catalog = [
   ],
   [
     'Fundamentos',
+    'bordes',
+    'Bordes y radios',
+    'Compara los cinco radios. Usa cat-border para añadir un borde y cat-border-0 para quitarlo.',
+    `<div class="cat-flex cat-flex-wrap cat-gap-md">
+  <span class="cat-border cat-rounded-none cat-p-md">cat-rounded-none</span>
+  <span class="cat-border cat-rounded-sm cat-p-md">cat-rounded-sm</span>
+  <span class="cat-border cat-rounded-md cat-p-md">cat-rounded-md</span>
+  <span class="cat-border cat-rounded-lg cat-p-md">cat-rounded-lg</span>
+  <span class="cat-border cat-rounded-full cat-p-md">cat-rounded-full</span>
+</div>`,
+  ],
+  [
+    'Fundamentos',
     'temas',
     'Temas',
     'El selector superior cambia data-cat-theme en el documento. Sistema elimina el atributo.',

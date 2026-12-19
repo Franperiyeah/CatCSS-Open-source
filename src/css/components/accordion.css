@@ -1,11 +1,11 @@
 /* Accordion */
 .accordion {
-  border: 1px solid var(--cat-color-border);
-  border-radius: 4px;
+  border: var(--cat-border-width) solid var(--cat-color-border);
+  border-radius: var(--cat-border-radius-sm);
 }
 
 .accordion-item {
-  border-bottom: 1px solid var(--cat-color-border);
+  border-bottom: var(--cat-border-width) solid var(--cat-color-border);
 }
 
 .accordion-item:last-child {

@@ -5,7 +5,7 @@
   font-weight: var(--cat-font-weight-bold);
   padding: calc(var(--cat-spacing-xs) * 0.8) var(--cat-spacing-sm);
   color: var(--cat-color-on-primary);
-  border-radius: 12px;
+  border-radius: var(--cat-border-radius-lg);
   background-color: var(--cat-color-primary);
   text-align: center;
 }

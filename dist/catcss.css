@@ -179,6 +179,9 @@
     --cat-border-radius-sm: 4px;
     --cat-border-radius-md: 8px;
     --cat-border-radius-lg: 12px;
+    --cat-border-radius-form: 5px;
+    --cat-border-width-strong: 2px;
+    --cat-spinner-stroke: 4px;
     --cat-border-width: 1px;
     --cat-border-color: var(--cat-color-muted);
   }
@@ -491,11 +494,11 @@
 /* src/css/components/accordion.css */
 @layer cat-components {
   .accordion {
-    border: 1px solid var(--cat-color-border);
-    border-radius: 4px;
+    border: var(--cat-border-width) solid var(--cat-color-border);
+    border-radius: var(--cat-border-radius-sm);
   }
   .accordion-item {
-    border-bottom: 1px solid var(--cat-color-border);
+    border-bottom: var(--cat-border-width) solid var(--cat-color-border);
   }
   .accordion-item:last-child {
     border-bottom: none;
@@ -533,7 +536,7 @@
 @layer cat-components {
   .alert {
     padding: var(--cat-spacing-md);
-    border-radius: 4px;
+    border-radius: var(--cat-border-radius-sm);
     margin-bottom: var(--cat-spacing-md);
     font-size: var(--cat-font-size-base);
     display: flex;
@@ -577,7 +580,7 @@
     font-weight: var(--cat-font-weight-bold);
     padding: calc(var(--cat-spacing-xs) * 0.8) var(--cat-spacing-sm);
     color: var(--cat-color-on-primary);
-    border-radius: 12px;
+    border-radius: var(--cat-border-radius-lg);
     background-color: var(--cat-color-primary);
     text-align: center;
   }
@@ -636,7 +639,7 @@
   .btn {
     display: inline-block;
     padding: var(--cat-spacing-sm) var(--cat-spacing-md);
-    border-radius: 4px;
+    border-radius: var(--cat-border-radius-sm);
     text-align: center;
     font-size: var(--cat-font-size-base);
     cursor: pointer;
@@ -663,8 +666,8 @@
 @layer cat-components {
   .card {
     display: block;
-    border-radius: 8px;
-    border: 1px solid var(--cat-color-border);
+    border-radius: var(--cat-border-radius-md);
+    border: var(--cat-border-width) solid var(--cat-color-border);
     background-color: var(--cat-color-surface, #f8f9fa);
     color: var(--cat-color-text);
     box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
@@ -679,7 +682,7 @@
     font-size: var(--cat-font-size-xl);
     font-weight: var(--cat-font-weight-bold);
     margin-bottom: var(--cat-spacing-sm);
-    border-bottom: 1px solid var(--cat-color-border);
+    border-bottom: var(--cat-border-width) solid var(--cat-color-border);
     padding-bottom: var(--cat-spacing-sm);
   }
   .card-body {
@@ -692,13 +695,13 @@
     font-size: var(--cat-font-size-sm);
     text-align: right;
     color: inherit;
-    border-top: 1px solid var(--cat-color-border);
+    border-top: var(--cat-border-width) solid var(--cat-color-border);
     padding-top: var(--cat-spacing-sm);
   }
   .card img {
     width: 100%;
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
+    border-top-left-radius: var(--cat-border-radius-md);
+    border-top-right-radius: var(--cat-border-radius-md);
     margin-bottom: var(--cat-spacing-sm);
   }
   .card-primary {
@@ -765,8 +768,8 @@
     max-width: var(--cat-form-max-width);
     margin: 0 auto;
     padding: var(--cat-spacing-md);
-    border: 1px solid var(--cat-color-border);
-    border-radius: 5px;
+    border: var(--cat-border-width) solid var(--cat-color-border);
+    border-radius: var(--cat-border-radius-form);
     background-color: var(--cat-color-surface);
     color: var(--cat-color-text);
   }
@@ -784,8 +787,8 @@
     width: 100%;
     padding: calc(var(--cat-spacing-sm) + var(--cat-spacing-xs));
     margin-bottom: var(--cat-spacing-md);
-    border: 1px solid var(--cat-color-outline);
-    border-radius: 5px;
+    border: var(--cat-border-width) solid var(--cat-color-outline);
+    border-radius: var(--cat-border-radius-form);
     font-size: var(--cat-font-size-base);
     color: var(--cat-color-text);
     background-color: var(--cat-color-background);
@@ -807,7 +810,7 @@
     color: var(--cat-color-on-primary);
     padding: calc(var(--cat-spacing-sm) + var(--cat-spacing-xs)) var(--cat-spacing-lg);
     border: none;
-    border-radius: 5px;
+    border-radius: var(--cat-border-radius-form);
     font-size: var(--cat-font-size-base);
     cursor: pointer;
     transition: background-color 0.3s ease;
@@ -829,7 +832,7 @@
     align-items: center;
     gap: var(--cat-spacing-sm);
     padding: var(--cat-spacing-sm) 0;
-    border-bottom: 1px solid var(--cat-color-border);
+    border-bottom: var(--cat-border-width) solid var(--cat-color-border);
   }
   .list-bullet {
     list-style: disc inside;
@@ -886,7 +889,7 @@
     max-width: var(--cat-modal-max-width);
     background-color: var(--cat-color-surface);
     color: var(--cat-color-text);
-    border-radius: 8px;
+    border-radius: var(--cat-border-radius-md);
     box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
     z-index: 1001;
     padding: var(--cat-spacing-md);
@@ -896,7 +899,7 @@
     font-size: var(--cat-font-size-xl);
     font-weight: var(--cat-font-weight-bold);
     margin-bottom: var(--cat-spacing-sm);
-    border-bottom: 1px solid var(--cat-color-border);
+    border-bottom: var(--cat-border-width) solid var(--cat-color-border);
     padding-bottom: var(--cat-spacing-sm);
   }
   .modal-body {
@@ -908,7 +911,7 @@
     display: flex;
     justify-content: flex-end;
     gap: var(--cat-spacing-sm);
-    border-top: 1px solid var(--cat-color-border);
+    border-top: var(--cat-border-width) solid var(--cat-color-border);
     padding-top: var(--cat-spacing-sm);
   }
   @keyframes modal-fade-in {
@@ -997,7 +1000,7 @@
     display: inline-block;
     width: var(--cat-spinner-size);
     height: var(--cat-spinner-size);
-    border: 4px solid var(--cat-color-primary);
+    border: var(--cat-spinner-stroke) solid var(--cat-color-primary);
     border-radius: 50%;
     border-top-color: transparent;
     animation: spin 1s linear infinite;
@@ -1021,7 +1024,7 @@
 @layer cat-components {
   .tabs {
     display: flex;
-    border-bottom: 2px solid var(--cat-color-border);
+    border-bottom: var(--cat-border-width-strong) solid var(--cat-color-border);
     margin-bottom: var(--cat-spacing-md);
   }
   .tabs .tab {
@@ -1033,13 +1036,13 @@
     font-weight: var(--cat-font-weight-bold);
     color: var(--cat-color-text);
     background-color: var(--cat-color-surface);
-    border: 1px solid var(--cat-color-border);
+    border: var(--cat-border-width) solid var(--cat-color-border);
     border-bottom: none;
   }
   .tabs .tab.active {
     background-color: var(--cat-color-primary);
     color: var(--cat-color-on-primary);
-    border-bottom: 2px solid var(--cat-color-primary);
+    border-bottom: var(--cat-border-width-strong) solid var(--cat-color-primary);
   }
   .tabs .tab:hover {
     background-color: var(--cat-color-surface-hover);
@@ -1048,8 +1051,8 @@
   .tab-content {
     display: none;
     padding: var(--cat-spacing-md);
-    border: 1px solid var(--cat-color-border);
-    border-radius: 4px;
+    border: var(--cat-border-width) solid var(--cat-color-border);
+    border-radius: var(--cat-border-radius-sm);
     background-color: var(--cat-color-surface);
     color: var(--cat-color-text);
   }
@@ -1072,7 +1075,7 @@
     color: var(--cat-color-on-primary);
     text-align: center;
     padding: var(--cat-spacing-sm);
-    border-radius: 4px;
+    border-radius: var(--cat-border-radius-sm);
     position: absolute;
     z-index: 1;
     bottom: 125%;
@@ -1469,6 +1472,31 @@
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
+  }
+}
+
+/* src/css/utilities/borders.css */
+@layer cat-utilities {
+  .cat-border {
+    border: var(--cat-border-width) solid var(--cat-color-border, currentcolor);
+  }
+  .cat-border-0 {
+    border: 0;
+  }
+  .cat-rounded-none {
+    border-radius: 0;
+  }
+  .cat-rounded-sm {
+    border-radius: var(--cat-border-radius-sm);
+  }
+  .cat-rounded-md {
+    border-radius: var(--cat-border-radius-md);
+  }
+  .cat-rounded-lg {
+    border-radius: var(--cat-border-radius-lg);
+  }
+  .cat-rounded-full {
+    border-radius: 9999px;
   }
 }
 

@@ -12,7 +12,7 @@
   color: var(--cat-color-on-primary);
   text-align: center;
   padding: var(--cat-spacing-sm);
-  border-radius: 4px;
+  border-radius: var(--cat-border-radius-sm);
   position: absolute;
   z-index: 1;
   bottom: 125%;

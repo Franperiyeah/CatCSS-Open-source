@@ -1,0 +1,27 @@
+.cat-border {
+  border: var(--cat-border-width) solid var(--cat-color-border, currentcolor);
+}
+
+.cat-border-0 {
+  border: 0;
+}
+
+.cat-rounded-none {
+  border-radius: 0;
+}
+
+.cat-rounded-sm {
+  border-radius: var(--cat-border-radius-sm);
+}
+
+.cat-rounded-md {
+  border-radius: var(--cat-border-radius-md);
+}
+
+.cat-rounded-lg {
+  border-radius: var(--cat-border-radius-lg);
+}
+
+.cat-rounded-full {
+  border-radius: 9999px;
+}

@@ -3,8 +3,8 @@ form {
   max-width: var(--cat-form-max-width);
   margin: 0 auto;
   padding: var(--cat-spacing-md);
-  border: 1px solid var(--cat-color-border);
-  border-radius: 5px;
+  border: var(--cat-border-width) solid var(--cat-color-border);
+  border-radius: var(--cat-border-radius-form);
   background-color: var(--cat-color-surface);
   color: var(--cat-color-text);
 }
@@ -24,8 +24,8 @@ form textarea {
   width: 100%;
   padding: calc(var(--cat-spacing-sm) + var(--cat-spacing-xs));
   margin-bottom: var(--cat-spacing-md);
-  border: 1px solid var(--cat-color-outline);
-  border-radius: 5px;
+  border: var(--cat-border-width) solid var(--cat-color-outline);
+  border-radius: var(--cat-border-radius-form);
   font-size: var(--cat-font-size-base);
   color: var(--cat-color-text);
   background-color: var(--cat-color-background);
@@ -50,7 +50,7 @@ form button {
   color: var(--cat-color-on-primary);
   padding: calc(var(--cat-spacing-sm) + var(--cat-spacing-xs)) var(--cat-spacing-lg);
   border: none;
-  border-radius: 5px;
+  border-radius: var(--cat-border-radius-form);
   font-size: var(--cat-font-size-base);
   cursor: pointer;
   transition: background-color 0.3s ease;

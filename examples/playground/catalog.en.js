@@ -55,6 +55,19 @@ const catalog = [
   ],
   [
     'Foundations',
+    'bordes',
+    'Borders and radii',
+    'Compare the five corner radii. Use cat-border to add a border and cat-border-0 to remove it.',
+    `<div class="cat-flex cat-flex-wrap cat-gap-md">
+  <span class="cat-border cat-rounded-none cat-p-md">cat-rounded-none</span>
+  <span class="cat-border cat-rounded-sm cat-p-md">cat-rounded-sm</span>
+  <span class="cat-border cat-rounded-md cat-p-md">cat-rounded-md</span>
+  <span class="cat-border cat-rounded-lg cat-p-md">cat-rounded-lg</span>
+  <span class="cat-border cat-rounded-full cat-p-md">cat-rounded-full</span>
+</div>`,
+  ],
+  [
+    'Foundations',
     'temas',
     'Themes',
     'The menu changes data-cat-theme. System removes the attribute.',

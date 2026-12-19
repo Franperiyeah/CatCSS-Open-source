@@ -3,7 +3,7 @@
   display: inline-block;
   width: var(--cat-spinner-size);
   height: var(--cat-spinner-size);
-  border: 4px solid var(--cat-color-primary);
+  border: var(--cat-spinner-stroke) solid var(--cat-color-primary);
   border-radius: 50%;
   border-top-color: transparent;
   animation: spin 1s linear infinite;

@@ -52,7 +52,7 @@ for (const [file, lang] of [
     const urls = await page
       .locator('#components a')
       .evaluateAll((nodes) => nodes.map((a) => a.href));
-    expect(new Set(urls).size).toBe(18);
+    expect(new Set(urls).size).toBe(19);
     for (const url of urls) {
       await page.goto(url);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
@@ -237,4 +237,20 @@ test('Spacing tokens resize controls and preserve grid and card rows', async ({ 
       expect(stats[2]).toBeLessThan(1);
     }
   }
+});
+
+test('Border tokens respect local overrides and standalone utilities', async ({ page }) => {
+  await page.setContent(
+    '<button class="btn">A</button><div style="--cat-border-radius-sm:0;--cat-border-width:3px"><button class="btn">B</button><div class="card">C</div><div class="card cat-border-0 cat-rounded-lg">D</div></div>',
+  );
+  await page.addStyleTag({ path: resolve('dist/catcss.css') });
+  await expect(page.locator('.btn').first()).toHaveCSS('border-radius', '4px');
+  await expect(page.locator('.btn').last()).toHaveCSS('border-radius', '0px');
+  await expect(page.locator('.card').first()).toHaveCSS('border-top-width', '3px');
+  await expect(page.locator('.card').last()).toHaveCSS('border-top-width', '0px');
+  await expect(page.locator('.card').last()).toHaveCSS('border-radius', '12px');
+  await page.setContent('<span class="cat-border cat-rounded-md">E</span>');
+  await page.addStyleTag({ path: resolve('dist/catcss-utilities.css') });
+  await expect(page.locator('span')).toHaveCSS('border-radius', '8px');
+  await expect(page.locator('span')).toHaveCSS('border-top-width', '1px');
 });

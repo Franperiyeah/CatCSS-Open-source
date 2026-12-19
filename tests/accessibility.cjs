@@ -47,7 +47,7 @@ async function run() {
           const links = await page
             .locator('#components a')
             .evaluateAll((nodes) => nodes.map((a) => a.href));
-          if (new Set(links).size !== 18) throw Error('Expected 18 examples');
+          if (new Set(links).size !== 19) throw Error('Expected 19 examples');
           await page.goto(links[0]);
           if (!routesOnly) await page.addScriptTag({ path: axePath });
           for (const link of links) {
@@ -59,7 +59,7 @@ async function run() {
             );
             await scan(page, view, theme, lang, id);
           }
-          console.log(view, theme, lang, '19 pages');
+          console.log(view, theme, lang, links.length + 1, 'pages');
         }
         await page.close();
       }

@@ -3,8 +3,8 @@
 /* Base de las tarjetas */
 .card {
   display: block;
-  border-radius: 8px;
-  border: 1px solid var(--cat-color-border);
+  border-radius: var(--cat-border-radius-md);
+  border: var(--cat-border-width) solid var(--cat-color-border);
   background-color: var(--cat-color-surface, #f8f9fa);
   color: var(--cat-color-text);
   box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
@@ -24,7 +24,7 @@
   font-size: var(--cat-font-size-xl);
   font-weight: var(--cat-font-weight-bold);
   margin-bottom: var(--cat-spacing-sm);
-  border-bottom: 1px solid var(--cat-color-border);
+  border-bottom: var(--cat-border-width) solid var(--cat-color-border);
   padding-bottom: var(--cat-spacing-sm);
 }
 
@@ -39,15 +39,15 @@
   font-size: var(--cat-font-size-sm);
   text-align: right;
   color: inherit;
-  border-top: 1px solid var(--cat-color-border);
+  border-top: var(--cat-border-width) solid var(--cat-color-border);
   padding-top: var(--cat-spacing-sm);
 }
 
 /* Tarjetas con imagen */
 .card img {
   width: 100%;
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
+  border-top-left-radius: var(--cat-border-radius-md);
+  border-top-right-radius: var(--cat-border-radius-md);
   margin-bottom: var(--cat-spacing-sm);
 }
 
