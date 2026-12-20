@@ -45,6 +45,12 @@ function classNames(path) {
   ];
 }
 const sections = {
+  shadows: ['tokens/shadows', 'utilities/shadows'],
+  motion: ['tokens/transitions', 'utilities/motion'],
+  opacity: ['utilities/opacity'],
+  position: ['utilities/position'],
+  overflow: ['utilities/overflow'],
+  interaction: ['utilities/interaction'],
   palette: ['tokens/colors'],
   semantic: ['themes/index'],
   typography: ['tokens/typography', 'utilities/text'],

@@ -667,3 +667,75 @@ test('Guide tools work when storage is disabled', async ({ page }) => {
   await expect(page.locator('#lookup')).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+for (const bundle of ['catcss', 'catcss-utilities']) {
+  test(bundle + ' effects, layout and reduced motion', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' });
+    await page.setContent(
+      '<div id="box" class="cat-relative cat-shadow-md cat-overflow-x-auto cat-scroll-smooth cat-cursor-grab cat-select-all"><span class="cat-absolute cat-inset-inline-end-0 cat-opacity-25 cat-pointer-events-none">x</span></div><div id="move" class="cat-transition cat-transition-fast cat-animate-rise"></div><article class="card">A</article>',
+    );
+    await page.addStyleTag({ path: resolve('dist/' + bundle + '.min.css') });
+    const box = page.locator('#box'),
+      tag = box.locator('span'),
+      move = page.locator('#move');
+    await expect(box).toHaveCSS('position', 'relative');
+    await expect(box).toHaveCSS('overflow-x', 'auto');
+    await expect(box).toHaveCSS('scroll-behavior', 'smooth');
+    await expect(box).toHaveCSS('cursor', 'grab');
+    await expect(box).toHaveCSS('user-select', 'all');
+    await expect(tag).toHaveCSS('opacity', '0.25');
+    await expect(tag).toHaveCSS('pointer-events', 'none');
+    await expect(tag).toHaveCSS('right', '0px');
+    await box.evaluate((el) => (el.dir = 'rtl'));
+    await expect(tag).toHaveCSS('left', '0px');
+    const shadow = () => box.evaluate((el) => getComputedStyle(el).boxShadow);
+    const light = await shadow();
+    expect(light).not.toBe('none');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    expect(await shadow()).not.toBe(light);
+    await page.evaluate(() => (document.documentElement.dataset.catTheme = 'light'));
+    expect(await shadow()).toBe(light);
+    await box.evaluate((el) => el.style.setProperty('--cat-box-shadow-md', 'none'));
+    await expect(box).toHaveCSS('box-shadow', 'none');
+    await expect(move).toHaveCSS('animation-name', 'cat-rise-in');
+    await expect(move).toHaveCSS('transition-duration', '0.2s');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(move).toHaveCSS('animation-name', 'none');
+    await expect(move).toHaveCSS('transition-duration', '0s');
+    await expect(box).toHaveCSS('scroll-behavior', 'auto');
+    if (bundle === 'catcss') {
+      await page.locator('.card').hover();
+      await expect(page.locator('.card')).toHaveCSS('transform', 'none');
+    }
+  });
+}
+test('Six utility demos update their code in English and Spanish', async ({ page }) => {
+  for (const suffix of ['', '-es']) {
+    await page.goto(local('docs/foundations' + suffix + '.html'));
+    await expect(page.locator('.lab-classes code')).toHaveCount(58);
+    for (const [id, value] of Object.entries({
+      shadows: 'cat-shadow-xl',
+      motion: 'cat-animate-rise',
+      opacity: 'cat-opacity-25',
+      position: 'cat-bottom-0 cat-inset-inline-start-0',
+      overflow: 'cat-overflow-y-scroll',
+      interaction: 'cat-cursor-help',
+    })) {
+      const lab = page.locator('#' + id + ' .utility-lab');
+      await lab.locator('select').selectOption(value);
+      if (id === 'motion') await lab.locator('button').click();
+      await expect(lab.locator('pre code')).toContainText(value);
+      await expect(lab.locator('.lab-stage .' + value.split(' ')[0])).toHaveCount(1);
+      await page.click('#find-doc');
+      await page.fill('#lookup', value.split(' ')[0]);
+      await expect(page.locator('#lookup-results a').first()).toHaveAttribute(
+        'href',
+        'foundations' + suffix + '.html#' + id,
+      );
+      await page.keyboard.press('Escape');
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  }
+});

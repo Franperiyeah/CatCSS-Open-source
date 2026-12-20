@@ -190,18 +190,33 @@
 /* src/css/tokens/shadows.css */
 @layer cat-tokens {
   :root {
-    --cat-box-shadow-sm: 0 2px 4px var(--cat-color-shadow);
-    --cat-box-shadow-md: 0 4px 6px var(--cat-color-shadow);
-    --cat-box-shadow-lg: 0 6px 8px var(--cat-color-shadow);
+    --cat-box-shadow-xs: 0 1px 2px var(--cat-color-shadow, rgb(0 0 0 / 10%));
+    --cat-box-shadow-sm: 0 2px 4px var(--cat-color-shadow, rgb(0 0 0 / 10%));
+    --cat-box-shadow-md: 0 4px 6px var(--cat-color-shadow, rgb(0 0 0 / 10%));
+    --cat-box-shadow-lg: 0 6px 8px var(--cat-color-shadow-strong, rgb(0 0 0 / 15%));
+    --cat-box-shadow-xl: 0 12px 24px var(--cat-color-shadow-strong, rgb(0 0 0 / 15%));
+  }
+  :root[data-cat-theme=dark] {
+    --cat-color-shadow: rgb(0 0 0 / 35%);
+    --cat-color-shadow-strong: rgb(0 0 0 / 50%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-cat-theme]) {
+      --cat-color-shadow: rgb(0 0 0 / 35%);
+      --cat-color-shadow-strong: rgb(0 0 0 / 50%);
+    }
   }
 }
 
 /* src/css/tokens/transitions.css */
 @layer cat-tokens {
   :root {
-    --cat-transition-fast: 0.2s ease-in-out;
-    --cat-transition-medium: 0.3s ease-in-out;
-    --cat-transition-slow: 0.5s ease-in-out;
+    --cat-duration-fast: 0.2s;
+    --cat-duration-medium: 0.3s;
+    --cat-duration-slow: 0.5s;
+    --cat-transition-fast: var(--cat-duration-fast) ease-in-out;
+    --cat-transition-medium: var(--cat-duration-medium) ease-in-out;
+    --cat-transition-slow: var(--cat-duration-slow) ease-in-out;
   }
 }
 
@@ -637,7 +652,7 @@
   .breadcrumb-item a {
     text-decoration: none;
     color: var(--cat-color-link);
-    transition: color 0.2s ease-in-out;
+    transition: color var(--cat-transition-fast);
   }
   .breadcrumb-item a:hover {
     color: var(--cat-color-text);
@@ -688,13 +703,13 @@
     border: var(--cat-border-width) solid var(--cat-color-border);
     background-color: var(--cat-color-surface, #f8f9fa);
     color: var(--cat-color-text);
-    box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
+    box-shadow: var(--cat-box-shadow-md);
     padding: var(--cat-spacing-md);
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    transition: transform var(--cat-transition-medium), box-shadow var(--cat-transition-medium);
   }
   .card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 6px 8px rgb(0 0 0 / 15%);
+    box-shadow: var(--cat-box-shadow-lg);
   }
   .card-header {
     font-size: var(--cat-font-size-xl);
@@ -778,6 +793,14 @@
   :is(.card-primary, .card-secondary, .card-success, .card-danger, .card-warning, .card-info) a:not(.btn) {
     color: inherit;
   }
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+    .card:hover {
+      transform: none;
+    }
+  }
 }
 
 /* src/css/components/form.css */
@@ -839,7 +862,7 @@
     border-radius: var(--cat-border-radius-form);
     font-size: var(--cat-font-size-base);
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: background-color var(--cat-duration-medium) ease;
   }
   form button:hover {
     background-color: var(--cat-color-primary-hover);
@@ -940,10 +963,10 @@
     background-color: var(--cat-color-surface);
     color: var(--cat-color-text);
     border-radius: var(--cat-border-radius-md);
-    box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
+    box-shadow: var(--cat-box-shadow-md);
     z-index: 1001;
     padding: var(--cat-spacing-md);
-    animation: modal-fade-in 0.3s ease-in-out;
+    animation: modal-fade-in var(--cat-transition-medium);
   }
   .modal-header {
     font-size: var(--cat-font-size-xl);
@@ -983,6 +1006,7 @@
     }
   }
   dialog.cat-dialog {
+    box-shadow: var(--cat-box-shadow-xl);
     width: min(90%, var(--cat-modal-max-width));
     padding: var(--cat-spacing-md);
     border: 0;
@@ -1023,7 +1047,7 @@
   .navbar-item {
     color: inherit;
     cursor: pointer;
-    transition: color 0.2s ease-in-out;
+    transition: color var(--cat-transition-fast);
   }
   .navbar-item:hover {
     text-decoration: underline;
@@ -1154,7 +1178,7 @@
     left: 50%;
     transform: translateX(-50%);
     opacity: 0;
-    transition: opacity 0.3s ease-in-out;
+    transition: opacity var(--cat-transition-medium);
     font-size: var(--cat-font-size-sm);
   }
   .tooltip:is(:hover, :focus-within):not(.cat-tooltip-dismissed) .tooltip-text {
@@ -1574,6 +1598,225 @@
   }
   .cat-rounded-full {
     border-radius: 9999px;
+  }
+}
+
+/* src/css/utilities/shadows.css */
+@layer cat-utilities {
+  .cat-shadow-xs {
+    box-shadow: var(--cat-box-shadow-xs);
+  }
+  .cat-shadow-sm {
+    box-shadow: var(--cat-box-shadow-sm);
+  }
+  .cat-shadow-md {
+    box-shadow: var(--cat-box-shadow-md);
+  }
+  .cat-shadow-lg {
+    box-shadow: var(--cat-box-shadow-lg);
+  }
+  .cat-shadow-xl {
+    box-shadow: var(--cat-box-shadow-xl);
+  }
+  .cat-shadow-none {
+    box-shadow: none;
+  }
+}
+
+/* src/css/utilities/motion.css */
+@layer cat-utilities {
+  @keyframes cat-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes cat-rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cat-transition {
+      transition:
+        color var(--cat-transition-medium),
+        background-color var(--cat-transition-medium),
+        border-color var(--cat-transition-medium),
+        opacity var(--cat-transition-medium),
+        transform var(--cat-transition-medium),
+        box-shadow var(--cat-transition-medium);
+    }
+    .cat-transition-fast {
+      transition-duration: var(--cat-duration-fast);
+    }
+    .cat-transition-slow {
+      transition-duration: var(--cat-duration-slow);
+    }
+    .cat-animate-fade {
+      animation: cat-fade-in var(--cat-transition-medium);
+    }
+    .cat-animate-rise {
+      animation: cat-rise-in var(--cat-transition-medium);
+    }
+  }
+  .cat-transition-none {
+    transition: none;
+  }
+  .cat-animate-none {
+    animation: none;
+  }
+}
+
+/* src/css/utilities/opacity.css */
+@layer cat-utilities {
+  .cat-opacity-0 {
+    opacity: 0;
+  }
+  .cat-opacity-25 {
+    opacity: 0.25;
+  }
+  .cat-opacity-50 {
+    opacity: 0.5;
+  }
+  .cat-opacity-75 {
+    opacity: 0.75;
+  }
+  .cat-opacity-100 {
+    opacity: 1;
+  }
+}
+
+/* src/css/utilities/position.css */
+@layer cat-utilities {
+  .cat-static {
+    position: static;
+  }
+  .cat-relative {
+    position: relative;
+  }
+  .cat-absolute {
+    position: absolute;
+  }
+  .cat-fixed {
+    position: fixed;
+  }
+  .cat-sticky {
+    position: sticky;
+  }
+  .cat-inset-0 {
+    inset: 0;
+  }
+  .cat-top-0 {
+    top: 0;
+  }
+  .cat-bottom-0 {
+    bottom: 0;
+  }
+  .cat-left-0 {
+    left: 0;
+  }
+  .cat-right-0 {
+    right: 0;
+  }
+  .cat-inset-inline-start-0 {
+    inset-inline-start: 0;
+  }
+  .cat-inset-inline-end-0 {
+    inset-inline-end: 0;
+  }
+}
+
+/* src/css/utilities/overflow.css */
+@layer cat-utilities {
+  .cat-overflow-auto {
+    overflow: auto;
+  }
+  .cat-overflow-hidden {
+    overflow: hidden;
+  }
+  .cat-overflow-visible {
+    overflow: visible;
+  }
+  .cat-overflow-scroll {
+    overflow: scroll;
+  }
+  .cat-overflow-clip {
+    overflow: clip;
+  }
+  .cat-overflow-x-auto {
+    overflow-x: auto;
+  }
+  .cat-overflow-x-hidden {
+    overflow-x: hidden;
+  }
+  .cat-overflow-x-scroll {
+    overflow-x: scroll;
+  }
+  .cat-overflow-y-auto {
+    overflow-y: auto;
+  }
+  .cat-overflow-y-hidden {
+    overflow-y: hidden;
+  }
+  .cat-overflow-y-scroll {
+    overflow-y: scroll;
+  }
+  .cat-scroll-auto {
+    scroll-behavior: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cat-scroll-smooth {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* src/css/utilities/interaction.css */
+@layer cat-utilities {
+  .cat-cursor-auto {
+    cursor: auto;
+  }
+  .cat-cursor-default {
+    cursor: default;
+  }
+  .cat-cursor-pointer {
+    cursor: pointer;
+  }
+  .cat-cursor-wait {
+    cursor: wait;
+  }
+  .cat-cursor-text {
+    cursor: text;
+  }
+  .cat-cursor-not-allowed {
+    cursor: not-allowed;
+  }
+  .cat-cursor-grab {
+    cursor: grab;
+  }
+  .cat-cursor-grabbing {
+    cursor: grabbing;
+  }
+  .cat-cursor-help {
+    cursor: help;
+  }
+  .cat-pointer-events-auto {
+    pointer-events: auto;
+  }
+  .cat-pointer-events-none {
+    pointer-events: none;
+  }
+  .cat-select-auto {
+    user-select: auto;
+  }
+  .cat-select-none {
+    user-select: none;
+  }
+  .cat-select-text {
+    user-select: text;
+  }
+  .cat-select-all {
+    user-select: all;
   }
 }
 

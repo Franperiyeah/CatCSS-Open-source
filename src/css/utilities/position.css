@@ -1,0 +1,47 @@
+.cat-static {
+  position: static;
+}
+
+.cat-relative {
+  position: relative;
+}
+
+.cat-absolute {
+  position: absolute;
+}
+
+.cat-fixed {
+  position: fixed;
+}
+
+.cat-sticky {
+  position: sticky;
+}
+
+.cat-inset-0 {
+  inset: 0;
+}
+
+.cat-top-0 {
+  top: 0;
+}
+
+.cat-bottom-0 {
+  bottom: 0;
+}
+
+.cat-left-0 {
+  left: 0;
+}
+
+.cat-right-0 {
+  right: 0;
+}
+
+.cat-inset-inline-start-0 {
+  inset-inline-start: 0;
+}
+
+.cat-inset-inline-end-0 {
+  inset-inline-end: 0;
+}

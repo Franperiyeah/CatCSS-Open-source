@@ -730,3 +730,65 @@ main {
     padding: 0.75rem;
   }
 }
+
+.lab-controls:not([hidden]),
+.lab-classes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+}
+.lab-controls label {
+  display: grid;
+  max-width: 100%;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+.lab-controls select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+  background: var(--soft);
+  border: 1px solid var(--muted);
+  font: inherit;
+  font-weight: 400;
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+}
+.lab-stage {
+  margin-top: 1rem;
+  background: var(--soft);
+  padding: 1.75rem;
+  border-radius: 0.75rem;
+}
+.lab-stage > .cat-p-md {
+  max-width: 20rem;
+  margin: auto;
+  text-align: center;
+  background: var(--cat-color-background);
+  color: var(--cat-color-text);
+}
+.lab-stage > [aria-hidden] {
+  margin: auto;
+}
+.utility-lab pre {
+  white-space: pre-wrap;
+}
+.utility-lab pre code {
+  overflow-wrap: anywhere;
+}
+.utility-lab + details summary {
+  cursor: pointer;
+  color: var(--brand);
+  font-weight: 600;
+}
+.lab-classes {
+  margin-block: 1rem;
+  gap: 0.5rem;
+}
+.lab-classes code {
+  padding: 0.25rem 0.5rem;
+  background: var(--soft);
+  border-radius: 0.3rem;
+}

@@ -1,7 +1,20 @@
-/* CatCSS - Shadow tokens */
-
+/* The fallback also works in the standalone utilities bundle. */
 :root {
-  --cat-box-shadow-sm: 0 2px 4px var(--cat-color-shadow);
-  --cat-box-shadow-md: 0 4px 6px var(--cat-color-shadow);
-  --cat-box-shadow-lg: 0 6px 8px var(--cat-color-shadow);
+  --cat-box-shadow-xs: 0 1px 2px var(--cat-color-shadow, rgb(0 0 0 / 10%));
+  --cat-box-shadow-sm: 0 2px 4px var(--cat-color-shadow, rgb(0 0 0 / 10%));
+  --cat-box-shadow-md: 0 4px 6px var(--cat-color-shadow, rgb(0 0 0 / 10%));
+  --cat-box-shadow-lg: 0 6px 8px var(--cat-color-shadow-strong, rgb(0 0 0 / 15%));
+  --cat-box-shadow-xl: 0 12px 24px var(--cat-color-shadow-strong, rgb(0 0 0 / 15%));
+}
+
+:root[data-cat-theme='dark'] {
+  --cat-color-shadow: rgb(0 0 0 / 35%);
+  --cat-color-shadow-strong: rgb(0 0 0 / 50%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-cat-theme]) {
+    --cat-color-shadow: rgb(0 0 0 / 35%);
+    --cat-color-shadow-strong: rgb(0 0 0 / 50%);
+  }
 }

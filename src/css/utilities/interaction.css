@@ -1,0 +1,59 @@
+.cat-cursor-auto {
+  cursor: auto;
+}
+
+.cat-cursor-default {
+  cursor: default;
+}
+
+.cat-cursor-pointer {
+  cursor: pointer;
+}
+
+.cat-cursor-wait {
+  cursor: wait;
+}
+
+.cat-cursor-text {
+  cursor: text;
+}
+
+.cat-cursor-not-allowed {
+  cursor: not-allowed;
+}
+
+.cat-cursor-grab {
+  cursor: grab;
+}
+
+.cat-cursor-grabbing {
+  cursor: grabbing;
+}
+
+.cat-cursor-help {
+  cursor: help;
+}
+
+.cat-pointer-events-auto {
+  pointer-events: auto;
+}
+
+.cat-pointer-events-none {
+  pointer-events: none;
+}
+
+.cat-select-auto {
+  user-select: auto;
+}
+
+.cat-select-none {
+  user-select: none;
+}
+
+.cat-select-text {
+  user-select: text;
+}
+
+.cat-select-all {
+  user-select: all;
+}

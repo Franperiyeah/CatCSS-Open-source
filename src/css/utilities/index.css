@@ -7,3 +7,9 @@
 @import url('./sizing.css');
 @import url('./visibility.css');
 @import url('./borders.css');
+@import url('./shadows.css');
+@import url('./motion.css');
+@import url('./opacity.css');
+@import url('./position.css');
+@import url('./overflow.css');
+@import url('./interaction.css');

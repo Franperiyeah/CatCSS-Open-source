@@ -49,17 +49,17 @@ Save this as `demo.html` at the repository root. The card uses the system theme.
 
 ## Pick one stylesheet
 
-| File in `dist/`            | Includes                                                  |
-| -------------------------- | --------------------------------------------------------- |
-| `catcss.min.css`           | Core, 12-column grid, 13 components and 114 utilities     |
-| `catcss-core.min.css`      | Design tokens, reset, typography, focus styles and themes |
-| `catcss-utilities.min.css` | Standalone utilities with spacing and typography tokens   |
+| File in `dist/`            | Includes                                                             |
+| -------------------------- | -------------------------------------------------------------------- |
+| `catcss.min.css`           | Core, 12-column grid, 13 components and 172 utilities                |
+| `catcss-core.min.css`      | Design tokens, reset, typography, focus styles and themes            |
+| `catcss-utilities.min.css` | Standalone utilities with spacing, type, borders, shadows and motion |
 
 For tabs, accordions and dismissible alerts, add `<script defer src="./dist/catcss.min.js"></script>`. The bundle also includes mobile navigation, native dialog controls and Escape for tooltips.
 
 The [guide](./docs/index.html) and [19 examples](./examples/playground/index.html) are HTML files. Open them locally to interact with them.
 
-[Semantic colors](./docs/foundations.html#semantic) · [Typography](./docs/foundations.html#typography) · [Spacing and sizing](./docs/foundations.html#spacing) · [Borders and radii](./docs/foundations.html#borders)
+[Semantic colors](./docs/foundations.html#semantic) · [Typography](./docs/foundations.html#typography) · [Spacing and sizing](./docs/foundations.html#spacing) · [Borders and radii](./docs/foundations.html#borders) · [Shadows and interaction](./docs/foundations.html#shadows)
 
 ## Contribute
 

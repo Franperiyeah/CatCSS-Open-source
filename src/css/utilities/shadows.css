@@ -1,0 +1,23 @@
+.cat-shadow-xs {
+  box-shadow: var(--cat-box-shadow-xs);
+}
+
+.cat-shadow-sm {
+  box-shadow: var(--cat-box-shadow-sm);
+}
+
+.cat-shadow-md {
+  box-shadow: var(--cat-box-shadow-md);
+}
+
+.cat-shadow-lg {
+  box-shadow: var(--cat-box-shadow-lg);
+}
+
+.cat-shadow-xl {
+  box-shadow: var(--cat-box-shadow-xl);
+}
+
+.cat-shadow-none {
+  box-shadow: none;
+}

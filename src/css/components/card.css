@@ -7,16 +7,16 @@
   border: var(--cat-border-width) solid var(--cat-color-border);
   background-color: var(--cat-color-surface, #f8f9fa);
   color: var(--cat-color-text);
-  box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
+  box-shadow: var(--cat-box-shadow-md);
   padding: var(--cat-spacing-md);
   transition:
-    transform 0.3s ease-in-out,
-    box-shadow 0.3s ease-in-out;
+    transform var(--cat-transition-medium),
+    box-shadow var(--cat-transition-medium);
 }
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 6px 8px rgb(0 0 0 / 15%);
+  box-shadow: var(--cat-box-shadow-lg);
 }
 
 /* Header, Body y Footer */
@@ -126,4 +126,14 @@
 :is(.card-primary, .card-secondary, .card-success, .card-danger, .card-warning, .card-info)
   a:not(.btn) {
   color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
 }

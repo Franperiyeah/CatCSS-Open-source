@@ -1,0 +1,53 @@
+.cat-overflow-auto {
+  overflow: auto;
+}
+
+.cat-overflow-hidden {
+  overflow: hidden;
+}
+
+.cat-overflow-visible {
+  overflow: visible;
+}
+
+.cat-overflow-scroll {
+  overflow: scroll;
+}
+
+.cat-overflow-clip {
+  overflow: clip;
+}
+
+.cat-overflow-x-auto {
+  overflow-x: auto;
+}
+
+.cat-overflow-x-hidden {
+  overflow-x: hidden;
+}
+
+.cat-overflow-x-scroll {
+  overflow-x: scroll;
+}
+
+.cat-overflow-y-auto {
+  overflow-y: auto;
+}
+
+.cat-overflow-y-hidden {
+  overflow-y: hidden;
+}
+
+.cat-overflow-y-scroll {
+  overflow-y: scroll;
+}
+
+.cat-scroll-auto {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cat-scroll-smooth {
+    scroll-behavior: smooth;
+  }
+}

@@ -190,18 +190,33 @@
 /* src/css/tokens/shadows.css */
 @layer cat-tokens {
   :root {
-    --cat-box-shadow-sm: 0 2px 4px var(--cat-color-shadow);
-    --cat-box-shadow-md: 0 4px 6px var(--cat-color-shadow);
-    --cat-box-shadow-lg: 0 6px 8px var(--cat-color-shadow);
+    --cat-box-shadow-xs: 0 1px 2px var(--cat-color-shadow, rgb(0 0 0 / 10%));
+    --cat-box-shadow-sm: 0 2px 4px var(--cat-color-shadow, rgb(0 0 0 / 10%));
+    --cat-box-shadow-md: 0 4px 6px var(--cat-color-shadow, rgb(0 0 0 / 10%));
+    --cat-box-shadow-lg: 0 6px 8px var(--cat-color-shadow-strong, rgb(0 0 0 / 15%));
+    --cat-box-shadow-xl: 0 12px 24px var(--cat-color-shadow-strong, rgb(0 0 0 / 15%));
+  }
+  :root[data-cat-theme=dark] {
+    --cat-color-shadow: rgb(0 0 0 / 35%);
+    --cat-color-shadow-strong: rgb(0 0 0 / 50%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-cat-theme]) {
+      --cat-color-shadow: rgb(0 0 0 / 35%);
+      --cat-color-shadow-strong: rgb(0 0 0 / 50%);
+    }
   }
 }
 
 /* src/css/tokens/transitions.css */
 @layer cat-tokens {
   :root {
-    --cat-transition-fast: 0.2s ease-in-out;
-    --cat-transition-medium: 0.3s ease-in-out;
-    --cat-transition-slow: 0.5s ease-in-out;
+    --cat-duration-fast: 0.2s;
+    --cat-duration-medium: 0.3s;
+    --cat-duration-slow: 0.5s;
+    --cat-transition-fast: var(--cat-duration-fast) ease-in-out;
+    --cat-transition-medium: var(--cat-duration-medium) ease-in-out;
+    --cat-transition-slow: var(--cat-duration-slow) ease-in-out;
   }
 }
 

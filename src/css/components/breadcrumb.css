@@ -21,7 +21,7 @@
 .breadcrumb-item a {
   text-decoration: none;
   color: var(--cat-color-link);
-  transition: color 0.2s ease-in-out;
+  transition: color var(--cat-transition-fast);
 }
 
 .breadcrumb-item a:hover {

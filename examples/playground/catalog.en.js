@@ -90,8 +90,8 @@ const catalog = [
     'Layout',
     'utilidades',
     'Utilities',
-    'Flexbox, spacing and alignment with semantic utilities.',
-    `<div class="cat-flex cat-justify-between cat-items-center cat-gap-md">
+    'Flexbox, spacing, rounded corners and a medium shadow.',
+    `<div class="cat-flex cat-justify-between cat-items-center cat-gap-md cat-p-md cat-rounded-md cat-shadow-md cat-transition">
   <strong>Project status</strong>
   <span class="badge success">Active</span>
 </div>`,

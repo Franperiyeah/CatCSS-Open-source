@@ -24,10 +24,10 @@
   background-color: var(--cat-color-surface);
   color: var(--cat-color-text);
   border-radius: var(--cat-border-radius-md);
-  box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
+  box-shadow: var(--cat-box-shadow-md);
   z-index: 1001;
   padding: var(--cat-spacing-md);
-  animation: modal-fade-in 0.3s ease-in-out;
+  animation: modal-fade-in var(--cat-transition-medium);
 }
 
 /* Encabezado del modal */
@@ -80,6 +80,7 @@
 }
 
 dialog.cat-dialog {
+  box-shadow: var(--cat-box-shadow-xl);
   width: min(90%, var(--cat-modal-max-width));
   padding: var(--cat-spacing-md);
   border: 0;

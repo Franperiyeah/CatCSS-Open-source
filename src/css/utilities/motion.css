@@ -1,0 +1,48 @@
+@keyframes cat-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cat-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cat-transition {
+    transition:
+      color var(--cat-transition-medium),
+      background-color var(--cat-transition-medium),
+      border-color var(--cat-transition-medium),
+      opacity var(--cat-transition-medium),
+      transform var(--cat-transition-medium),
+      box-shadow var(--cat-transition-medium);
+  }
+
+  .cat-transition-fast {
+    transition-duration: var(--cat-duration-fast);
+  }
+
+  .cat-transition-slow {
+    transition-duration: var(--cat-duration-slow);
+  }
+
+  .cat-animate-fade {
+    animation: cat-fade-in var(--cat-transition-medium);
+  }
+
+  .cat-animate-rise {
+    animation: cat-rise-in var(--cat-transition-medium);
+  }
+}
+
+.cat-transition-none {
+  transition: none;
+}
+
+.cat-animate-none {
+  animation: none;
+}

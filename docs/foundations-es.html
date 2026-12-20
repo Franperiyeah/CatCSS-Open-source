@@ -15,6 +15,7 @@
     <script defer src="guide.js"></script>
     <script defer src="search-index.js"></script>
     <script defer src="explore.js"></script>
+    <script defer src="utilities.js"></script>
   </head>
   <body>
     <a class="skip-guide" href="#content">Saltar al contenido</a>
@@ -49,7 +50,11 @@
           <a href="spinner-es.html">Indicadores de carga</a> <strong>En esta página</strong
           ><a href="#palette">Paleta de colores</a><a href="#semantic">Colores semánticos</a
           ><a href="#typography">Tipografía</a><a href="#spacing">Espaciado y dimensiones</a
-          ><a href="#borders">Bordes y radios</a>
+          ><a href="#borders">Bordes y radios</a><a href="#shadows">Sombras y elevación</a
+          ><a href="#motion">Transiciones y animación</a><a href="#opacity">Opacidad</a
+          ><a href="#position">Posicionamiento</a
+          ><a href="#overflow">Desbordamiento y desplazamiento</a
+          ><a href="#interaction">Cursor e interacción</a>
         </div>
       </nav>
       <main tabindex="-1" id="content">
@@ -225,6 +230,246 @@
             <code>--cat-spinner-stroke</code> (4px).
           </p>
           <a href="../examples/playground/es.html#bordes">Probar los bordes</a>
+        </section>
+        <section id="shadows">
+          <h2>Sombras y elevación</h2>
+          <p>
+            Una sombra pequeña separa un panel del fondo. Reserva las más amplias para elementos
+            flotantes. Compara los cinco niveles en ambos temas. Redefine --cat-box-shadow-md en un
+            contenedor para personalizar sus tarjetas.
+          </p>
+          <div class="utility-lab" data-base="cat-p-md cat-rounded-md">
+            <div class="lab-controls" hidden>
+              <label
+                >Prueba una clase
+                <select>
+                  <option>cat-shadow-md</option>
+                  <option>cat-shadow-xs</option>
+                  <option>cat-shadow-sm</option>
+                  <option>cat-shadow-lg</option>
+                  <option>cat-shadow-xl</option>
+                  <option>cat-shadow-none</option>
+                </select></label
+              >
+            </div>
+            <div class="lab-stage">
+              <div class="cat-p-md cat-rounded-md cat-shadow-md">Resumen del curso</div>
+            </div>
+            <pre tabindex="0"><code></code></pre>
+          </div>
+          <details>
+            <summary>Todas las clases (6)</summary>
+            <div class="lab-classes">
+              <code>.cat-shadow-xs</code> <code>.cat-shadow-sm</code> <code>.cat-shadow-md</code>
+              <code>.cat-shadow-lg</code> <code>.cat-shadow-xl</code> <code>.cat-shadow-none</code>
+            </div>
+          </details>
+        </section>
+        <section id="motion">
+          <h2>Transiciones y animación</h2>
+          <p>
+            Una transición conecta dos estados. Pulsa el botón para alternar la sombra o repetir una
+            animación de entrada. Combina cat-transition con una clase de velocidad. Las utilidades
+            de movimiento respetan la preferencia de movimiento reducido.
+          </p>
+          <div class="utility-lab" data-base="cat-p-md cat-rounded-md cat-shadow-sm">
+            <div class="lab-controls" hidden>
+              <label
+                >Prueba una clase
+                <select>
+                  <option>cat-transition cat-transition-fast</option>
+                  <option>cat-transition</option>
+                  <option>cat-transition cat-transition-slow</option>
+                  <option>cat-animate-fade</option>
+                  <option>cat-animate-rise</option>
+                  <option>cat-transition-none</option>
+                  <option>cat-animate-none</option>
+                </select></label
+              ><button type="button" class="btn btn-secondary">Probar efecto</button>
+            </div>
+            <div class="lab-stage">
+              <div class="cat-p-md cat-rounded-md cat-shadow-sm cat-transition cat-transition-fast">
+                Resumen del curso
+              </div>
+            </div>
+            <pre tabindex="0"><code></code></pre>
+          </div>
+          <details>
+            <summary>Todas las clases (7)</summary>
+            <div class="lab-classes">
+              <code>.cat-transition</code> <code>.cat-transition-fast</code>
+              <code>.cat-transition-slow</code> <code>.cat-animate-fade</code>
+              <code>.cat-animate-rise</code> <code>.cat-transition-none</code>
+              <code>.cat-animate-none</code>
+            </div>
+          </details>
+        </section>
+        <section id="opacity">
+          <h2>Opacidad</h2>
+          <p>
+            La opacidad afecta a todo el elemento, incluido el texto. Aplícala a elementos
+            decorativos y deja la etiqueta fuera. Un control transparente puede seguir recibiendo el
+            foco.
+          </p>
+          <div class="utility-lab" data-base="">
+            <div class="lab-controls" hidden>
+              <label
+                >Prueba una clase
+                <select>
+                  <option>cat-opacity-50</option>
+                  <option>cat-opacity-0</option>
+                  <option>cat-opacity-25</option>
+                  <option>cat-opacity-75</option>
+                  <option>cat-opacity-100</option>
+                </select></label
+              >
+            </div>
+            <div class="lab-stage">
+              <div
+                class="cat-opacity-50"
+                aria-hidden="true"
+                style="
+                  width: 4rem;
+                  height: 4rem;
+                  background: var(--cat-color-primary);
+                  border-radius: 50%;
+                "
+              ></div>
+            </div>
+            <pre tabindex="0"><code></code></pre>
+          </div>
+          <details>
+            <summary>Todas las clases (5)</summary>
+            <div class="lab-classes">
+              <code>.cat-opacity-0</code> <code>.cat-opacity-25</code> <code>.cat-opacity-50</code>
+              <code>.cat-opacity-75</code> <code>.cat-opacity-100</code>
+            </div>
+          </details>
+        </section>
+        <section id="position">
+          <h2>Posicionamiento</h2>
+          <p>
+            Coloca una insignia dentro de un contenedor relativo. Los extremos lógicos siguen el
+            sentido de lectura. Usa fixed para controles anclados a la ventana y sticky con un
+            límite como cat-top-0 en una zona desplazable.
+          </p>
+          <div class="utility-lab" data-base="badge cat-absolute">
+            <div class="lab-controls" hidden>
+              <label
+                >Prueba una clase
+                <select>
+                  <option>cat-top-0 cat-inset-inline-end-0</option>
+                  <option>cat-bottom-0 cat-inset-inline-start-0</option>
+                  <option>cat-top-0 cat-inset-inline-start-0</option>
+                  <option>cat-bottom-0 cat-inset-inline-end-0</option>
+                </select></label
+              >
+            </div>
+            <div class="lab-stage">
+              <div class="cat-relative" style="min-height: 6rem">
+                <span class="badge cat-absolute cat-top-0 cat-inset-inline-end-0">Nuevo</span>
+              </div>
+            </div>
+            <pre tabindex="0"><code></code></pre>
+          </div>
+          <details>
+            <summary>Todas las clases (12)</summary>
+            <div class="lab-classes">
+              <code>.cat-static</code> <code>.cat-relative</code> <code>.cat-absolute</code>
+              <code>.cat-fixed</code> <code>.cat-sticky</code> <code>.cat-inset-0</code>
+              <code>.cat-top-0</code> <code>.cat-bottom-0</code> <code>.cat-left-0</code>
+              <code>.cat-right-0</code> <code>.cat-inset-inline-start-0</code>
+              <code>.cat-inset-inline-end-0</code>
+            </div>
+          </details>
+        </section>
+        <section id="overflow">
+          <h2>Desbordamiento y desplazamiento</h2>
+          <p>
+            Limita la altura de una lista y desplázate con el teclado. Hidden puede ocultar
+            elementos. Mantén accesibles los controles imprescindibles. Aplica cat-scroll-smooth al
+            contenedor para suavizar los saltos a enlaces internos cuando se permita el movimiento.
+          </p>
+          <div class="utility-lab" data-base="">
+            <div class="lab-controls" hidden>
+              <label
+                >Prueba una clase
+                <select>
+                  <option>cat-overflow-y-auto</option>
+                  <option>cat-overflow-y-scroll</option>
+                  <option>cat-overflow-y-hidden</option>
+                </select></label
+              >
+            </div>
+            <div class="lab-stage">
+              <div
+                class="cat-overflow-y-auto"
+                style="height: 5rem"
+                role="region"
+                aria-label="Lista de ejemplo"
+                tabindex="0"
+              >
+                HTML<br />CSS<br />JavaScript<br />SVG<br />Canvas<br />WebGL
+              </div>
+            </div>
+            <pre tabindex="0"><code></code></pre>
+          </div>
+          <details>
+            <summary>Todas las clases (13)</summary>
+            <div class="lab-classes">
+              <code>.cat-overflow-auto</code> <code>.cat-overflow-hidden</code>
+              <code>.cat-overflow-visible</code> <code>.cat-overflow-scroll</code>
+              <code>.cat-overflow-clip</code> <code>.cat-overflow-x-auto</code>
+              <code>.cat-overflow-x-hidden</code> <code>.cat-overflow-x-scroll</code>
+              <code>.cat-overflow-y-auto</code> <code>.cat-overflow-y-hidden</code>
+              <code>.cat-overflow-y-scroll</code> <code>.cat-scroll-auto</code>
+              <code>.cat-scroll-smooth</code>
+            </div>
+          </details>
+        </section>
+        <section id="interaction">
+          <h2>Cursor e interacción</h2>
+          <p>
+            Pasa el puntero por la muestra o selecciona el texto. El cursor solo cambia la
+            apariencia. Usa un botón nativo con disabled para impedir su activación. Los eventos de
+            puntero por sí solos no bloquean el teclado.
+          </p>
+          <div class="utility-lab" data-base="">
+            <div class="lab-controls" hidden>
+              <label
+                >Prueba una clase
+                <select>
+                  <option>cat-select-all</option>
+                  <option>cat-select-text</option>
+                  <option>cat-select-none</option>
+                  <option>cat-cursor-auto</option>
+                  <option>cat-cursor-default</option>
+                  <option>cat-cursor-pointer</option>
+                  <option>cat-cursor-wait</option>
+                  <option>cat-cursor-text</option>
+                  <option>cat-cursor-not-allowed</option>
+                  <option>cat-cursor-grab</option>
+                  <option>cat-cursor-grabbing</option>
+                  <option>cat-cursor-help</option>
+                </select></label
+              >
+            </div>
+            <div class="lab-stage"><code class="cat-select-all">npm install catcss</code></div>
+            <pre tabindex="0"><code></code></pre>
+          </div>
+          <details>
+            <summary>Todas las clases (15)</summary>
+            <div class="lab-classes">
+              <code>.cat-cursor-auto</code> <code>.cat-cursor-default</code>
+              <code>.cat-cursor-pointer</code> <code>.cat-cursor-wait</code>
+              <code>.cat-cursor-text</code> <code>.cat-cursor-not-allowed</code>
+              <code>.cat-cursor-grab</code> <code>.cat-cursor-grabbing</code>
+              <code>.cat-cursor-help</code> <code>.cat-pointer-events-auto</code>
+              <code>.cat-pointer-events-none</code> <code>.cat-select-auto</code>
+              <code>.cat-select-none</code> <code>.cat-select-text</code>
+              <code>.cat-select-all</code>
+            </div>
+          </details>
         </section>
       </main>
     </div>

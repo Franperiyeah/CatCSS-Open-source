@@ -21,7 +21,7 @@
   left: 50%;
   transform: translateX(-50%);
   opacity: 0;
-  transition: opacity 0.3s ease-in-out;
+  transition: opacity var(--cat-transition-medium);
   font-size: var(--cat-font-size-sm);
 }
 

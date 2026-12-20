@@ -9,4 +9,6 @@
 @import url('./tokens/borders.css') layer(cat-tokens);
 @import url('./tokens/spacing.css') layer(cat-tokens);
 @import url('./tokens/typography.css') layer(cat-tokens);
+@import url('./tokens/shadows.css') layer(cat-tokens);
+@import url('./tokens/transitions.css') layer(cat-tokens);
 @import url('./utilities/index.css') layer(cat-utilities);

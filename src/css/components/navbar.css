@@ -32,7 +32,7 @@
 .navbar-item {
   color: inherit;
   cursor: pointer;
-  transition: color 0.2s ease-in-out;
+  transition: color var(--cat-transition-fast);
 }
 
 .navbar-item:hover {

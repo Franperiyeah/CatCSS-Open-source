@@ -49,17 +49,17 @@ Guarda este ejemplo como `demo.html` en la raíz del repositorio. La tarjeta res
 
 ## Elige una hoja de estilos
 
-| Archivo en `dist/`         | Contenido                                                         |
-| -------------------------- | ----------------------------------------------------------------- |
-| `catcss.min.css`           | Core, grid de 12 columnas, 13 componentes y 114 utilidades        |
-| `catcss-core.min.css`      | Variables de diseño, reset, tipografía, foco y temas              |
-| `catcss-utilities.min.css` | Utilidades independientes con variables de espaciado y tipografía |
+| Archivo en `dist/`         | Contenido                                                          |
+| -------------------------- | ------------------------------------------------------------------ |
+| `catcss.min.css`           | Core, grid de 12 columnas, 13 componentes y 172 utilidades         |
+| `catcss-core.min.css`      | Variables de diseño, reset, tipografía, foco y temas               |
+| `catcss-utilities.min.css` | Utilidades con espaciado, tipografía, bordes, sombras y movimiento |
 
 Para las pestañas, los acordeones y las alertas descartables, añade `<script defer src="./dist/catcss.min.js"></script>`. El paquete también incluye navegación móvil, controles para diálogos nativos y cierre de ayudas con Escape.
 
 La [guía](./docs/es.html) y los [19 ejemplos](./examples/playground/es.html) son archivos HTML. Ábrelos en local para interactuar con ellos.
 
-[Colores semánticos](./docs/foundations-es.html#semantic) · [Tipografía](./docs/foundations-es.html#typography) · [Espaciado y dimensiones](./docs/foundations-es.html#spacing) · [Bordes y radios](./docs/foundations-es.html#borders)
+[Colores semánticos](./docs/foundations-es.html#semantic) · [Tipografía](./docs/foundations-es.html#typography) · [Espaciado y dimensiones](./docs/foundations-es.html#spacing) · [Bordes y radios](./docs/foundations-es.html#borders) · [Sombras e interacción](./docs/foundations-es.html#shadows)
 
 ## Contribuir
 

@@ -1,0 +1,19 @@
+.cat-opacity-0 {
+  opacity: 0;
+}
+
+.cat-opacity-25 {
+  opacity: 0.25;
+}
+
+.cat-opacity-50 {
+  opacity: 0.5;
+}
+
+.cat-opacity-75 {
+  opacity: 0.75;
+}
+
+.cat-opacity-100 {
+  opacity: 1;
+}
