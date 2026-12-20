@@ -34,7 +34,7 @@ dialog.innerHTML = `
   <label>${t('Theme', 'Tema')} <select id="studio-theme"><option value="light">${t('Light', 'Claro')}</option><option value="dark">${t('Dark', 'Oscuro')}</option></select></label></div>
  </div>
 </div>
-<div class="studio-status"><span id="studio-note">${t('Edit body HTML. Only CatCSS scripts run. External resources and form submissions are disabled.', 'Edita el HTML del cuerpo. Solo se ejecuta CatCSS. Recursos externos y envíos de formularios desactivados.')}</span>
+<div class="studio-status"><span id="studio-note">${t('Type cat- inside class="..." or press Ctrl + Space. Only CatCSS scripts run. External requests and form submissions are disabled.', 'Escribe cat- dentro de class="..." o pulsa Ctrl + Espacio. Solo se ejecuta CatCSS. Sin recursos externos ni envío de formularios.')}</span>
 <span role="status"></span></div>`;
 document.body.append(dialog);
 const $ = (s) => dialog.querySelector(s);

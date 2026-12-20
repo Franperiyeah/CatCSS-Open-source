@@ -1,3 +1,4 @@
+import { suggestions } from './suggestions.mjs';
 import { createHash } from 'node:crypto';
 import { lesson } from './lesson.mjs';
 import { generate } from './optimize.mjs';
@@ -305,11 +306,18 @@ export async function buildDocs(directory = 'dist') {
     .replaceAll('\r\n', '\n')
     .trim();
   const assets = {
+    catalog: suggestions(read(directory + '/catcss.css')),
     css: read(directory + '/catcss.min.css').replaceAll('\r\n', '\n'),
     js,
     hash: createHash('sha256').update(js).digest('base64'),
   };
-  const source = 'const assets=' + JSON.stringify(assets) + ';\n' + read('scripts/editor.js');
+  const source =
+    'const assets=' +
+    JSON.stringify(assets) +
+    ';\n' +
+    read('scripts/editor.js') +
+    '\n' +
+    read('scripts/completion.js');
   const compiled = require('esbuild').transformSync(source, {
     format: 'iife',
     minify: true,

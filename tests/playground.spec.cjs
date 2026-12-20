@@ -1289,3 +1289,41 @@ test('Header Studio opens a bilingual starter without replacing snippet drafts',
   await page.click('#studio-reset');
   await expect(page.locator('#studio-code')).toHaveValue(/Hola, mundo/);
 });
+
+test('Studio class completion preserves surrounding HTML and supports keyboard navigation', async ({
+  page,
+}) => {
+  await page.goto(local('docs/es.html'));
+  await page.click('.studio-launch');
+  const ed = page.locator('#studio-code'),
+    list = page.locator('#studio-completion');
+  async function typeAt(s) {
+    await ed.fill(s.replace('|', ''));
+    await ed.evaluate((e, i) => {
+      e.setSelectionRange(i, i);
+      e.dispatchEvent(new Event('input', { bubbles: true }));
+    }, s.indexOf('|'));
+  }
+  await typeAt('<div class="cat-p-md cat-bg-| cat-rounded-md"></div>');
+  await expect(list).toBeVisible();
+  await expect(page.locator('#studio-option-0')).toContainText('Color de fondo');
+  await ed.press('ArrowDown');
+  await ed.press('Enter');
+  await expect(ed).toHaveValue('<div class="cat-p-md cat-bg-secondary cat-rounded-md"></div>');
+  await typeAt('<div class="md:cat-flex-ro|"></div>');
+  await ed.press('Tab');
+  await expect(ed).toHaveValue(/md:cat-flex-row/);
+  await typeAt('<div class="hover:cat-bg-pri|"></div>');
+  await page.locator('#studio-option-0').click();
+  await expect(ed).toHaveValue('<div class="hover:cat-bg-primary"></div>');
+  await typeAt('<div class="cat-bg-|"></div>');
+  await ed.press('Escape');
+  await expect(list).toBeHidden();
+  await expect(ed).toBeVisible();
+  await ed.press('Control+Space');
+  await expect(list).toBeVisible();
+  for (const s of ['<p>cat-bg-|', '<p data-class="cat-bg-|">', '<!-- <p class="cat-bg-|"> -->']) {
+    await typeAt(s);
+    await expect(list).toBeHidden();
+  }
+});
