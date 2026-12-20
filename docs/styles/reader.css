@@ -572,3 +572,130 @@ body:has(.cat-studio[open]) {
   pointer-events: none;
   border: none;
 }
+#studio-picker input[type='search'] {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #536783;
+  border-radius: 9px;
+  background: #0a1220;
+  color: white;
+  font: inherit;
+  color-scheme: dark;
+}
+#studio-picker input::placeholder {
+  color: #afbed3;
+}
+#studio-picker input:focus-visible {
+  outline: 2px solid #91f5db;
+}
+.picker-filters {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+#studio-picker .picker-filters button {
+  border-radius: 24px;
+  color: #cad9ef;
+  background: #20304a;
+}
+#studio-picker .picker-filters [aria-pressed='true'] {
+  color: #102238;
+  background: #91f5db;
+}
+#studio-picker output {
+  display: block;
+  color: #cad9ef;
+  font-size: 0.86rem;
+  margin-bottom: 12px;
+}
+#studio-picker .picker-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+}
+.picker-grid [data-group='sections'] iframe {
+  width: 285.714%;
+  height: 285.714%;
+  transform: scale(0.35);
+}
+.picker-grid [data-group='variants'] iframe {
+  width: 200%;
+  height: 200%;
+  transform: scale(0.5);
+}
+#studio-saved {
+  color: #31574e;
+  font: 600 0.78rem system-ui;
+}
+#studio-zip,
+#studio-customize[aria-expanded='true'] {
+  background: #dcf7ee;
+  color: #005647;
+}
+#studio-settings:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background: #eef5f5;
+  color: #142738;
+  font: 600 0.8rem system-ui;
+}
+#studio-settings label {
+  display: block;
+  flex: 1 1 92px;
+}
+#studio-settings :is(input, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 180px;
+  height: 32px;
+  margin-top: 4px;
+  padding: 2px;
+  accent-color: #006354;
+  border-radius: 6px;
+}
+#studio-settings :is(select, input[type='color']) {
+  background: white;
+  border: 1px solid #718a91;
+}
+#studio-clear {
+  color: #982724;
+}
+@media (max-width: 650px) {
+  .studio-head {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  }
+  .studio-head h2 {
+    grid-column: span 2;
+  }
+  #studio-close {
+    grid-area: 1/4;
+  }
+  #studio-saved {
+    font-size: 0.7rem;
+    grid-column: 3/4;
+  }
+  .studio-head #studio-download {
+    grid-column: 3/5;
+  }
+  .studio-head :is(#studio-download, #studio-zip, #studio-customize) {
+    font-size: 0.75rem;
+    padding: 8px 2px;
+  }
+  #studio-settings {
+    grid-column: 1/-1;
+    gap: 8px;
+    padding: 8px;
+  }
+  #studio-settings label {
+    flex: 1 1 25%;
+  }
+  #studio-settings button {
+    font-size: 0.74rem;
+  }
+}

@@ -1337,15 +1337,99 @@ test('Studio inserts components without losing the draft', async ({ page }) => {
     await ed.evaluate((e) => e.setSelectionRange(9, 9));
     await page.click('#studio-insert');
     const picker = page.locator('#studio-picker');
-    await expect(picker.locator('.picker-grid button')).toHaveCount(6);
+    await expect(picker.locator('.picker-grid button')).toHaveCount(12);
     await page.keyboard.press('Escape');
     await expect(ed).toBeVisible();
     await page.click('#studio-insert');
-    await picker.getByRole('button', { name: es ? 'Tarjeta' : 'Card' }).click();
+    await picker
+      .locator('[data-group=basic]')
+      .filter({ hasText: es ? 'Tarjeta' : 'Card' })
+      .click();
     await expect(ed).toBeFocused();
     await expect(ed).toHaveValue(/^<p>A<\/p>\n<article[\s\S]*<\/article>\n<p>B<\/p>$/);
     await expect(page.frameLocator('.studio-screen iframe').locator('.card')).toContainText(
       es ? 'Revisión' : 'Design',
     );
   }
+});
+
+test('Studio filters blocks and variants and replaces only the selection', async ({ page }) => {
+  await page.goto(local('docs/es.html'));
+  await page.click('.studio-launch');
+  const ed = page.locator('#studio-code');
+  await ed.fill('antes\nX\ndespués');
+  await ed.evaluate((e) => e.setSelectionRange(6, 7));
+  await page.click('#studio-insert');
+  const search = page.locator('#studio-picker input');
+  await expect(search).toBeFocused();
+  const items = page.locator('.picker-grid button:visible');
+  await page.click('[data-category="variants"]');
+  await expect(items).toHaveCount(3);
+  await search.fill('badge-success');
+  await expect(items).toHaveCount(1);
+  await page.click('[data-category="sections"]');
+  await expect(items).toHaveCount(0);
+  await search.fill('sesion');
+  await expect(items).toHaveCount(1);
+  await items.first().press('Enter');
+  await expect(ed).toHaveValue(/^antes\n<form[\s\S]*password[\s\S]*<\/form>\ndespués$/);
+});
+test('Studio saves code and theme locally and exports a project', async ({ page }, info) => {
+  await page.goto(local('docs/es.html'));
+  await page.click('.studio-launch');
+  const ed = page.locator('#studio-code');
+  await ed.fill('<button class="btn btn-primary">Diseño</button>');
+  await page.click('#studio-customize');
+  await page.fill('#studio-primary', '#663399');
+  await page.selectOption('#studio-font', 'serif');
+  await page.fill('#studio-space', '20');
+  await page.fill('#studio-radius', '24');
+  await page.reload();
+  await page.click('.studio-launch');
+  await expect(ed).toHaveValue(/Diseño/);
+  const b = page.frameLocator('.studio-screen iframe').locator('button');
+  await expect(b).toHaveCSS('background-color', 'rgb(102, 51, 153)');
+  await expect(b).toHaveCSS('border-radius', '12px');
+  const pending = page.waitForEvent('download');
+  await page.click('#studio-zip');
+  const d = await pending;
+  const path = info.outputPath('project.zip');
+  await d.saveAs(path);
+  const zip = require('node:fs').readFileSync(path);
+  expect(zip.readUInt32LE(0)).toBe(0x04034b50);
+  for (const text of [
+    'index.html',
+    'LICENSE-CatCSS.txt',
+    'css/theme.css',
+    'css/catcss.min.css',
+    'js/catcss.min.js',
+    '--cat-spacing-md: 1.25rem',
+    'Georgia',
+    'Diseño',
+  ])
+    expect(zip.includes(text)).toBeTruthy();
+  await page.click('#studio-customize');
+  await page.click('#studio-defaults');
+  await expect(b).toHaveCSS('border-radius', '4px');
+  page.once('dialog', (d) => d.accept());
+  await page.click('#studio-clear');
+  await page.reload();
+  await page.click('.studio-launch');
+  await expect(ed).toHaveValue(/Hola, mundo/);
+});
+test('Studio keeps editing when storage is denied', async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new Error('disabled');
+      },
+    }),
+  );
+  await page.goto(local('docs/index.html'));
+  await page.click('.studio-launch');
+  await page.fill('#studio-code', '<p>Memory</p>');
+  await expect(page.locator('#studio-saved')).toContainText('Memory only');
+  await page.click('#studio-close');
+  await page.click('.studio-launch');
+  await expect(page.locator('#studio-code')).toHaveValue('<p>Memory</p>');
 });

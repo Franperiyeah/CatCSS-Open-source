@@ -193,7 +193,9 @@ function suggest(manual = false) {
     code.textContent = prop + ': ' + value;
     row.append(label, desc, code);
     if (colors[key]) {
-      const color = colors[key][theme.value === 'dark' ? 1 : 0];
+      const color =
+        (key.startsWith('cat-bg-') && custom[key.slice(7)]) ||
+        colors[key][theme.value === 'dark' ? 1 : 0];
       const chip = document.createElement('i');
       chip.style.backgroundColor = color;
       chip.title = color;

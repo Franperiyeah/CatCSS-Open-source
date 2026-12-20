@@ -9,8 +9,20 @@ dialog.innerHTML = `
 <div class="studio-head">
  <span class="studio-logo" aria-hidden="true">&lt;/&gt;</span>
  <h2 id="studio-title">CatCSS <span>Studio</span></h2>
+ <span id="studio-saved"></span>
+ <button type="button" id="studio-customize" aria-expanded="false" aria-controls="studio-settings">${t('Customize', 'Personalizar')}</button>
+ ${button('zip', t('Export ZIP', 'Exportar ZIP'))}
  ${button('download', t('Download HTML', 'Descargar HTML'))}
  <button type="button" id="studio-close" aria-label="${t('Close editor', 'Cerrar editor')}">×</button>
+ <div id="studio-settings" hidden>
+<label>${t('Primary', 'Principal')}<input type="color" id="studio-primary"></label>
+<label>${t('Secondary', 'Secundario')}<input type="color" id="studio-secondary"></label>
+<label>${t('Font', 'Tipografía')}<select id="studio-font"><option value="system">${t('System', 'Sistema')}</option><option value="sans">Arial</option><option value="serif">Georgia</option><option value="mono">Mono</option></select></label>
+<label>${t('Spacing', 'Espaciado')} <span id="studio-space-value"></span><input id="studio-space" type="range" min="8" max="24"></label>
+<label>${t('Corner radius', 'Radio')} <span id="studio-radius-value"></span><input id="studio-radius" type="range" min="0" max="32"></label>
+${button('defaults', t('Reset style', 'Restablecer estilo'))}
+${button('clear', t('Delete draft', 'Borrar borrador'))}
+</div>
 </div>
 <div class="studio-pane">
  <div class="studio-source">
@@ -42,7 +54,7 @@ const $ = (s) => dialog.querySelector(s);
 const editor = $('textarea'),
   screenBox = $('.studio-screen'),
   frame = $('iframe'),
-  theme = $('select'),
+  theme = $('#studio-theme'),
   status = $('[role=status]');
 const drafts = new WeakMap();
 let current,
@@ -82,12 +94,13 @@ function renderable(raw) {
   }
   return { html: tpl.innerHTML, filtered };
 }
-function example() {
+function example(project = false) {
   const { html, filtered } = renderable(editor.value);
-  const policy =
-    "default-src 'none'; script-src 'sha256-" +
-    assets.hash +
-    "'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'";
+  const policy = project
+    ? "default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; form-action 'none'; base-uri 'none'"
+    : "default-src 'none'; script-src 'sha256-" +
+      assets.hash +
+      "'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'";
   return {
     filtered,
     html: `<!doctype html>
@@ -97,8 +110,7 @@ function example() {
 <meta http-equiv="Content-Security-Policy" content="${policy}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CatCSS Studio</title>
-<style>${assets.css}</style>
-<script>${assets.js}</script>
+${project ? '<link rel="stylesheet" href="css/catcss.min.css">\n<link rel="stylesheet" href="css/theme.css">\n<script src="js/catcss.min.js"></script>' : `<style>${assets.css}\n${themeCSS()}</style>\n<script>${assets.js}</script>`}
 </head>
 <body class="cat-p-md">
 ${html}
@@ -167,13 +179,15 @@ function choose(width) {
 for (const b of dialog.querySelectorAll('[data-size]'))
   b.onclick = () => choose(Number(b.dataset.size));
 editor.oninput = () => {
+  saveProject();
   paint();
   clearTimeout(timer);
   timer = setTimeout(draw, 140);
 };
-theme.onchange = draw;
+
 $('#studio-reset').onclick = () => {
   editor.value = original;
+  saveProject();
   draw();
   editor.focus();
 };
@@ -187,14 +201,17 @@ $('#studio-copy').onclick = async () => {
     status.textContent = t('Selected. Use Copy.', 'Seleccionado. Usa Copiar.');
   }
 };
-$('#studio-download').onclick = () => {
-  const doc = example();
-  const url = URL.createObjectURL(new Blob([doc.html], { type: 'text/html;charset=utf-8' }));
+function downloadFile(blob, name) {
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'catcss-demo.html';
+  a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+$('#studio-download').onclick = () => {
+  const doc = example();
+  downloadFile(new Blob([doc.html], { type: 'text/html;charset=utf-8' }), 'catcss-demo.html');
   status.textContent = doc.filtered
     ? t('Downloaded with omissions', 'Descargado con omisiones')
     : t('HTML exported', 'HTML exportado');
@@ -202,7 +219,7 @@ $('#studio-download').onclick = () => {
 $('#studio-close').onclick = () => dialog.close();
 dialog.onclose = () => {
   clearTimeout(timer);
-  drafts.set(current, { original, value: editor.value });
+
   frame.removeAttribute('srcdoc');
 };
 window.catOpenEditor = (code) => {
@@ -210,11 +227,7 @@ window.catOpenEditor = (code) => {
   current = code;
   const raw = code.textContent;
   original = (raw.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? raw).trim();
-  const draft = drafts.get(current);
-  editor.value = draft?.original === original ? draft.value : original;
-  theme.value =
-    document.documentElement.dataset.catTheme ||
-    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  restoreProject();
   dialog.showModal();
   choose(0);
   draw();
@@ -228,7 +241,7 @@ const insertLabel = t('Insert component', 'Insertar componente');
 const picker = document.createElement('dialog');
 picker.id = 'studio-picker';
 picker.setAttribute('aria-labelledby', 'picker-title');
-picker.innerHTML = `<header><h2 id="picker-title">${insertLabel}</h2><button type="button">${t('Cancel', 'Cancelar')}</button></header><p>${t('Choose a preview to insert editable HTML at the cursor. Selected text will be replaced.', 'Elige una vista previa para insertar HTML editable en el cursor. Si hay texto seleccionado, se sustituirá.')}</p><div class="picker-grid"></div>`;
+picker.innerHTML = `<header><h2 id="picker-title">${insertLabel}</h2><button type="button">${t('Cancel', 'Cancelar')}</button></header><p>${t('Choose a preview to insert editable HTML at the cursor. Selected text will be replaced.', 'Elige una vista previa para insertar HTML editable en el cursor. Si hay texto seleccionado, se sustituirá.')}</p><input type="search" aria-label="${t('Search components', 'Buscar componentes')}" placeholder="${t('Search by name or class…', 'Buscar por nombre o clase…')}"><div class="picker-filters"></div><output aria-live="polite"></output><div class="picker-grid"></div>`;
 dialog.append(picker);
 picker.querySelector('button').onclick = () => picker.close();
 const action =
@@ -279,21 +292,137 @@ const blocks = [
     t('Badge', 'Insignia'),
     '<span class="badge badge-info">' + t('In review', 'En revisión') + '</span>',
   ],
+  [
+    t('Sign in', 'Inicio de sesión'),
+    `<form method="post">
+  <h2>${t('Welcome back', 'Te damos la bienvenida')}</h2>
+  <label>${t('Email', 'Correo electrónico')}
+    <input type="email" name="email" autocomplete="username" required>
+  </label>
+  <label>${t('Password', 'Contraseña')}
+    <input type="password" name="password" autocomplete="current-password" required>
+  </label>
+  <button type="submit" class="btn btn-primary">${t('Sign in', 'Entrar')}</button>
+</form>`,
+    'sections',
+    'login acceso formulario form',
+  ],
+  [
+    t('Pricing', 'Planes y precios'),
+    `<section class="cat-flex cat-flex-wrap cat-gap-md">
+${[
+  ['Solo', '0', t('One project', 'Un proyecto')],
+  ['Pro', '12', t('Unlimited projects', 'Proyectos ilimitados')],
+]
+  .map(
+    ([name, price, feature]) => `  <article class="card" style="flex: 1 1 13rem">
+    <h3 class="card-header">${name}</h3>
+    <p><strong>${price} €</strong> / ${t('month', 'mes')}</p>
+    <p class="card-body">${feature}</p>
+    <button class="btn ${price === '0' ? 'btn-secondary' : 'btn-primary'}" type="button">${t('Choose', 'Elegir')} ${name}</button>
+  </article>`,
+  )
+  .join('\n')}
+</section>`,
+    'sections',
+    'pricing planes tarifas',
+  ],
+  [
+    t('Page header', 'Cabecera de página'),
+    `<header class="cat-panel cat-p-lg">
+  <span class="badge badge-info">Nido</span>
+  <h1>${t('Your projects in one place', 'Tus proyectos en un solo lugar')}</h1>
+  <p class="cat-mb-md">${t('Organize tasks and share progress with your team.', 'Organiza tareas y comparte los avances con tu equipo.')}</p>
+  <button type="button" class="btn btn-primary">${t('Create project', 'Crear proyecto')}</button>
+  <button type="button" class="btn btn-secondary">${t('View demo', 'Ver demo')}</button>
+</header>`,
+    'sections',
+    'hero header portada',
+  ],
+  [
+    t('Warning alert', 'Alerta de aviso'),
+    `<div class="alert alert-warning" role="alert">${t('Unsaved changes', 'Cambios sin guardar')}</div>`,
+    'variants',
+  ],
+  [
+    t('Success badge', 'Insignia de éxito'),
+    `<span class="badge badge-success">${t('Published', 'Publicado')}</span>`,
+    'variants',
+  ],
+  [
+    t('Action card', 'Tarjeta con acción'),
+    `<article class="card">
+  <h3 class="card-header">${t('Team invitation', 'Invitación al equipo')}</h3>
+  <p>${t('Alex invited you to Nido.', 'Alex te ha invitado a Nido.')}</p>
+  <footer class="card-footer">
+    <button type="button" class="btn btn-primary">${t('Accept', 'Aceptar')}</button>
+  </footer>
+</article>`,
+    'variants',
+  ],
 ];
+const search = picker.querySelector('input');
+const categories = [
+  ['all', t('All', 'Todo')],
+  ['basic', t('Components', 'Componentes')],
+  ['sections', t('Blocks', 'Bloques')],
+  ['variants', t('Variants', 'Variantes')],
+];
+let category = 'all';
+const normalizeTerm = (value) =>
+  value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+function filterPicker() {
+  const terms = normalizeTerm(search.value.trim()).split(/\s+/);
+  let count = 0;
+  for (const tile of picker.querySelectorAll('.picker-grid button')) {
+    tile.hidden =
+      (category !== 'all' && category !== tile.dataset.group) ||
+      !terms.every((term) => tile.dataset.keywords.includes(term));
+    if (!tile.hidden) count++;
+  }
+  picker.querySelector('output').textContent = count
+    ? count + ' ' + t(count === 1 ? 'result' : 'results', count === 1 ? 'resultado' : 'resultados')
+    : t(
+        'No results. Try another word or choose All.',
+        'Sin resultados. Prueba otra palabra o elige Todo.',
+      );
+  for (const b of picker.querySelectorAll('[data-category]'))
+    b.setAttribute('aria-pressed', String(category === b.dataset.category));
+}
+for (const [id, label] of categories) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = label;
+  b.dataset.category = id;
+  b.onclick = () => {
+    category = id;
+    filterPicker();
+  };
+  picker.querySelector('.picker-filters').append(b);
+}
+search.oninput = filterPicker;
 $('#studio-insert').onclick = () => {
   const start = editor.selectionStart,
     end = editor.selectionEnd;
   const grid = picker.querySelector('.picker-grid');
   grid.replaceChildren();
-  for (const [name, html] of blocks) {
+  for (const [name, html, group = 'basic', tags = ''] of blocks) {
     const tile = document.createElement('button');
     tile.type = 'button';
+    tile.dataset.group = group;
+    tile.dataset.keywords = normalizeTerm(
+      [name, tags, ...Array.from(html.matchAll(/class="([^"]+)"/g), (m) => m[1])].join(' '),
+    );
+
     const preview = document.createElement('iframe');
     preview.setAttribute('sandbox', '');
     preview.setAttribute('aria-hidden', 'true');
     preview.tabIndex = -1;
     preview.title = name;
-    preview.srcdoc = `<!doctype html><html lang="${es ? 'es' : 'en'}" data-cat-theme="${theme.value}"><style>${assets.css}body{display:grid;align-content:center;min-height:100vh;padding:1rem;overflow:hidden}</style><body><div>${html}</div></body></html>`;
+    preview.srcdoc = `<!doctype html><html lang="${es ? 'es' : 'en'}" data-cat-theme="${theme.value}"><style>${assets.css}${themeCSS()}body{display:grid;align-content:center;min-height:100vh;padding:1rem;overflow:hidden}</style><body><div>${html}</div></body></html>`;
     const box = document.createElement('span');
     box.append(preview);
     tile.append(box, name + ' ＋');
@@ -316,6 +445,11 @@ $('#studio-insert').onclick = () => {
     };
     grid.append(tile);
   }
+  category = 'all';
+  search.value = '';
+  filterPicker();
   picker.showModal();
+  picker.scrollTop = 0;
+  search.focus({ preventScroll: true });
 };
 picker.onclose = () => picker.querySelector('.picker-grid').replaceChildren();

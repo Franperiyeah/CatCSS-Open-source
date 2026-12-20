@@ -306,6 +306,7 @@ export async function buildDocs(directory = 'dist') {
     .replaceAll('\r\n', '\n')
     .trim();
   const assets = {
+    license: read('LICENSE').replaceAll('\r\n', '\n'),
     catalog: suggestions(read(directory + '/catcss.css')),
     css: read(directory + '/catcss.min.css').replaceAll('\r\n', '\n'),
     js,
@@ -317,7 +318,9 @@ export async function buildDocs(directory = 'dist') {
     ';\n' +
     read('scripts/editor.js') +
     '\n' +
-    read('scripts/completion.js');
+    read('scripts/completion.js') +
+    '\n' +
+    read('scripts/project.js');
   const compiled = require('esbuild').transformSync(source, {
     format: 'iife',
     minify: true,
