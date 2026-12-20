@@ -480,3 +480,95 @@ body:has(.cat-studio[open]) {
     outline-offset: -3px;
   }
 }
+
+#studio-insert {
+  color: #8fe8d2;
+  background: #183338;
+}
+.studio-source {
+  container-type: inline-size;
+}
+@container (max-width:450px) {
+  .studio-bar label {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+  }
+  .studio-source .studio-bar {
+    justify-content: space-between;
+    padding-inline: 5px;
+    gap: 0;
+  }
+  .studio-source .studio-bar button {
+    padding-inline: 5px;
+    font-size: 0.78rem;
+  }
+}
+#studio-picker {
+  width: min(840px, 95vw);
+  max-height: 88dvh;
+  border: 1px solid #35445c;
+  background: #101827;
+  color: #fff;
+  border-radius: 18px;
+  padding: clamp(14px, 3vw, 26px);
+  margin: auto;
+}
+#studio-picker::backdrop {
+  background: #030817b8;
+}
+#studio-picker header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#studio-picker h2 {
+  margin: 0;
+  color: white;
+  font: 700 1.18rem system-ui;
+}
+#studio-picker p {
+  font: 400 0.92rem/1.5 system-ui;
+  color: #c5d5eb;
+  margin: 12px 0 20px;
+}
+#studio-picker button {
+  color: #91f5db;
+}
+#studio-picker button:focus-visible {
+  outline: 2px solid #91f5db;
+}
+.picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+#studio-picker .picker-grid button {
+  text-align: left;
+  padding: 9px 9px 12px;
+  background: #1a293e;
+  border: 1px solid #394a61;
+  border-radius: 12px;
+}
+#studio-picker .picker-grid button:hover {
+  border-color: #91f5db;
+}
+.picker-grid span {
+  display: block;
+  height: 132px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: white;
+}
+.picker-grid iframe {
+  width: 160%;
+  max-width: none;
+  height: 160%;
+  transform: scale(0.625);
+  transform-origin: top left;
+  pointer-events: none;
+  border: none;
+}

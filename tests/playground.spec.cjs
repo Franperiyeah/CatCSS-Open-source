@@ -1327,3 +1327,25 @@ test('Studio class completion preserves surrounding HTML and supports keyboard n
     await expect(list).toBeHidden();
   }
 });
+
+test('Studio inserts components without losing the draft', async ({ page }) => {
+  for (const es of [false, true]) {
+    await page.goto(local(es ? 'docs/es.html' : 'docs/index.html'));
+    await page.click('.studio-launch');
+    const ed = page.locator('#studio-code');
+    await ed.fill('<p>A</p>\n\n<p>B</p>');
+    await ed.evaluate((e) => e.setSelectionRange(9, 9));
+    await page.click('#studio-insert');
+    const picker = page.locator('#studio-picker');
+    await expect(picker.locator('.picker-grid button')).toHaveCount(6);
+    await page.keyboard.press('Escape');
+    await expect(ed).toBeVisible();
+    await page.click('#studio-insert');
+    await picker.getByRole('button', { name: es ? 'Tarjeta' : 'Card' }).click();
+    await expect(ed).toBeFocused();
+    await expect(ed).toHaveValue(/^<p>A<\/p>\n<article[\s\S]*<\/article>\n<p>B<\/p>$/);
+    await expect(page.frameLocator('.studio-screen iframe').locator('.card')).toContainText(
+      es ? 'Revisión' : 'Design',
+    );
+  }
+});

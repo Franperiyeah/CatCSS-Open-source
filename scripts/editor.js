@@ -15,6 +15,7 @@ dialog.innerHTML = `
 <div class="studio-pane">
  <div class="studio-source">
   <div class="studio-bar"><label for="studio-code">index.html</label>
+   <button id="studio-insert" type="button" aria-haspopup="dialog">+ ${t('Insert component', 'Insertar componente')}</button>
    ${button('reset', t('Reset', 'Restaurar'))}
    ${button('copy', t('Copy', 'Copiar'))}
   </div>
@@ -222,3 +223,99 @@ window.catOpenEditor = (code) => {
   editor.scrollTop = 0;
   syncScroll();
 };
+
+const insertLabel = t('Insert component', 'Insertar componente');
+const picker = document.createElement('dialog');
+picker.id = 'studio-picker';
+picker.setAttribute('aria-labelledby', 'picker-title');
+picker.innerHTML = `<header><h2 id="picker-title">${insertLabel}</h2><button type="button">${t('Cancel', 'Cancelar')}</button></header><p>${t('Choose a preview to insert editable HTML at the cursor. Selected text will be replaced.', 'Elige una vista previa para insertar HTML editable en el cursor. Si hay texto seleccionado, se sustituirá.')}</p><div class="picker-grid"></div>`;
+dialog.append(picker);
+picker.querySelector('button').onclick = () => picker.close();
+const action =
+  '<button type="button" class="btn btn-primary">' +
+  t('Save changes', 'Guardar cambios') +
+  '</button>';
+const blocks = [
+  [
+    t('Card', 'Tarjeta'),
+    `<article class="card">
+  <div class="card-body">
+    <h3>${t('Design review', 'Revisión de diseño')}</h3>
+    <p>${t('Friday at 10:00', 'Viernes a las 10:00')}</p>
+  </div>
+</article>`,
+  ],
+  [
+    t('Form', 'Formulario'),
+    `<form>
+  <label>${t('Email', 'Correo electrónico')}
+    <input type="email" name="email" autocomplete="email" placeholder="ana@example.com" required>
+  </label>
+  <button type="submit" class="btn btn-primary">${t('Subscribe', 'Suscribirme')}</button>
+</form>`,
+  ],
+  [
+    t('Navigation', 'Navegación'),
+    `<nav class="navbar" aria-label="${t('Main', 'Principal')}">
+  <strong class="navbar-logo">Nido</strong>
+  <a class="navbar-item" href="#projects">${t('Projects', 'Proyectos')}</a>
+  <a class="navbar-item" href="#team">${t('Team', 'Equipo')}</a>
+</nav>`,
+  ],
+  [
+    t('Buttons', 'Botones'),
+    action +
+      '\n<button type="button" class="btn btn-secondary">' +
+      t('Cancel', 'Cancelar') +
+      '</button>',
+  ],
+  [
+    t('Alert', 'Alerta'),
+    '<div class="alert alert-success" role="status">' +
+      t('Project saved.', 'Proyecto guardado.') +
+      '</div>',
+  ],
+  [
+    t('Badge', 'Insignia'),
+    '<span class="badge badge-info">' + t('In review', 'En revisión') + '</span>',
+  ],
+];
+$('#studio-insert').onclick = () => {
+  const start = editor.selectionStart,
+    end = editor.selectionEnd;
+  const grid = picker.querySelector('.picker-grid');
+  grid.replaceChildren();
+  for (const [name, html] of blocks) {
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    const preview = document.createElement('iframe');
+    preview.setAttribute('sandbox', '');
+    preview.setAttribute('aria-hidden', 'true');
+    preview.tabIndex = -1;
+    preview.title = name;
+    preview.srcdoc = `<!doctype html><html lang="${es ? 'es' : 'en'}" data-cat-theme="${theme.value}"><style>${assets.css}body{display:grid;align-content:center;min-height:100vh;padding:1rem;overflow:hidden}</style><body><div>${html}</div></body></html>`;
+    const box = document.createElement('span');
+    box.append(preview);
+    tile.append(box, name + ' ＋');
+    tile.onclick = () => {
+      picker.close();
+      const before = editor.value.slice(0, start),
+        after = editor.value.slice(end);
+      const indent = before.match(/(?:^|\n)([ \t]*)$/)?.[1] || '';
+      const snippet = html.replaceAll('\n', '\n' + indent);
+      editor.focus();
+      editor.setRangeText(
+        (before.trimEnd() === before && before ? '\n' : '') +
+          snippet +
+          (after && !after.startsWith('\n') ? '\n' : ''),
+        start,
+        end,
+        'end',
+      );
+      editor.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    grid.append(tile);
+  }
+  picker.showModal();
+};
+picker.onclose = () => picker.querySelector('.picker-grid').replaceChildren();
