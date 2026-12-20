@@ -1,21 +1,21 @@
 <!doctype html>
+<!-- Generated from docs-src by npm run docs:build -->
 <html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Fundamentos · CatCSS</title>
+    <title>Vista general · CatCSS</title>
+
     <script src="preferences.js"></script>
     <link rel="icon" href="../branding/favicon/favicon.svg" />
     <link rel="stylesheet" href="../dist/catcss.css" />
     <link rel="stylesheet" href="styles/guide.css" />
     <link rel="alternate" hreflang="en" href="foundations.html" />
     <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
-
-    <script defer src="palette.js"></script>
+    <script src="redirect.js"></script>
     <script defer src="guide.js"></script>
     <script defer src="search-index.js"></script>
     <script defer src="explore.js"></script>
-    <script defer src="utilities.js"></script>
   </head>
   <body>
     <a class="skip-guide" href="#content">Saltar al contenido</a>
@@ -25,8 +25,9 @@
           ><source
             media="(prefers-color-scheme: dark)"
             srcset="../branding/logos/catcss-dark.svg" />
-          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128" /></picture
-        ><a lang="en" href="foundations.html">English</a> <b>Español</b>
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128"
+        /></picture>
+        <a lang="en" href="foundations.html">English</a> <b>Español</b>
       </nav>
     </header>
     <div class="guide-layout">
@@ -35,443 +36,136 @@
           Índice de la guía
         </button>
         <div id="guide-links">
-          <strong>Documentación</strong> <a href="es.html">Inicio</a>
-          <a href="choose-es.html">Por qué CatCSS</a>
-          <a href="start-es.html">Primeros pasos</a>
-          <a aria-current="page" href="foundations-es.html">Fundamentos</a>
-          <a href="examples-es.html">Ejemplos</a> <a href="brand-es.html">Marca</a
-          ><strong>Componentes</strong><a href="buttons-es.html">Botones</a>
-          <a href="cards-es.html">Tarjetas</a> <a href="forms-es.html">Formularios</a>
-          <a href="alerts-es.html">Alertas</a> <a href="badges-es.html">Insignias</a>
-          <a href="lists-es.html">Listas</a> <a href="navbar-es.html">Barra de navegación</a>
-          <a href="breadcrumbs-es.html">Migas de pan</a> <a href="accordion-es.html">Acordeón</a>
-          <a href="tabs-es.html">Pestañas</a> <a href="modal-es.html">Modales</a>
-          <a href="tooltip-es.html">Ayudas emergentes</a>
-          <a href="spinner-es.html">Indicadores de carga</a> <strong>En esta página</strong
-          ><a href="#palette">Paleta de colores</a><a href="#semantic">Colores semánticos</a
-          ><a href="#typography">Tipografía</a><a href="#spacing">Espaciado y dimensiones</a
-          ><a href="#borders">Bordes y radios</a><a href="#shadows">Sombras y elevación</a
-          ><a href="#motion">Transiciones y animación</a><a href="#opacity">Opacidad</a
-          ><a href="#position">Posicionamiento</a
-          ><a href="#overflow">Desbordamiento y desplazamiento</a
-          ><a href="#interaction">Cursor e interacción</a>
+          <details data-group="intro">
+            <summary>Introducción</summary>
+            <a href="es.html">Inicio</a><a href="choose-es.html">Por qué CatCSS</a
+            ><a href="start-es.html">Primeros pasos</a>
+          </details>
+          <details data-group="design" open>
+            <summary>Sistema de diseño</summary>
+            <a aria-current="page" href="foundations-es.html">Vista general</a
+            ><a href="palette-es.html">Paleta de colores</a
+            ><a href="semantic-es.html">Colores semánticos</a
+            ><a href="typography-es.html">Tipografía</a
+            ><a href="spacing-es.html">Escala de espaciado</a
+            ><a href="borders-es.html">Bordes y radios</a><a href="shadows-es.html">Elevación</a
+            ><a href="themes-es.html">Temas</a>
+          </details>
+          <details data-group="layout">
+            <summary>Distribución</summary>
+            <a href="grid-es.html">Grid</a><a href="display-es.html">Display</a
+            ><a href="flex-es.html">Flexbox</a><a href="position-es.html">Posicionamiento</a
+            ><a href="overflow-es.html">Desbordamiento</a
+            ><a href="visibility-es.html">Visibilidad</a>
+          </details>
+          <details data-group="utilities">
+            <summary>Utilidades</summary>
+            <a href="margin-es.html">Margen</a><a href="padding-es.html">Relleno</a
+            ><a href="gap-es.html">Separación</a><a href="width-es.html">Ancho</a
+            ><a href="height-es.html">Alto</a><a href="font-size-es.html">Tamaño de letra</a
+            ><a href="font-weight-es.html">Peso de letra</a
+            ><a href="text-align-es.html">Alineación de texto</a
+            ><a href="text-style-es.html">Fuente e interlineado</a><a href="border-es.html">Borde</a
+            ><a href="radius-es.html">Radio de borde</a><a href="box-shadow-es.html">Sombras</a
+            ><a href="opacity-es.html">Opacidad</a><a href="interaction-es.html">Cursor</a
+            ><a href="select-es.html">Selección de texto</a
+            ><a href="pointer-es.html">Eventos del puntero</a
+            ><a href="scroll-es.html">Desplazamiento</a>
+          </details>
+          <details data-group="movement">
+            <summary>Movimiento</summary>
+            <a href="motion-es.html">Transiciones</a><a href="animation-es.html">Animaciones</a
+            ><a href="reduced-motion-es.html">Movimiento reducido</a>
+          </details>
+          <details data-group="components">
+            <summary>Componentes</summary>
+            <a href="buttons-es.html">Botones</a><a href="cards-es.html">Tarjetas</a
+            ><a href="forms-es.html">Formularios</a><a href="alerts-es.html">Alertas</a
+            ><a href="badges-es.html">Insignias</a><a href="lists-es.html">Listas</a
+            ><a href="navbar-es.html">Barra de navegación</a
+            ><a href="breadcrumbs-es.html">Migas de pan</a><a href="accordion-es.html">Acordeón</a
+            ><a href="tabs-es.html">Pestañas</a><a href="modal-es.html">Modales</a
+            ><a href="tooltip-es.html">Ayudas emergentes</a
+            ><a href="spinner-es.html">Indicadores de carga</a>
+          </details>
+          <details data-group="access">
+            <summary>Accesibilidad</summary>
+            <a href="keyboard-es.html">Teclado y foco</a><a href="contrast-es.html">Contraste</a
+            ><a href="screen-readers-es.html">Lectores de pantalla</a>
+          </details>
+          <details data-group="resources">
+            <summary>Recursos</summary>
+            <a href="examples-es.html">Ejemplos</a><a href="brand-es.html">Marca</a>
+          </details>
         </div>
       </nav>
       <main tabindex="-1" id="content">
-        <small>CATCSS 2.0 / DOCUMENTACIÓN</small>
-        <h1>Fundamentos</h1>
-
-        <section id="palette">
-          <h2>Paleta de colores</h2>
-          <p>
-            Selecciona un tono para copiar su variable CSS. El valor de contraste compara el fondo
-            con el texto negro o blanco de la muestra.
-          </p>
-          <div id="palette-output" role="status"></div>
-          <div id="scales"></div>
-        </section>
-        <section id="semantic">
-          <h2>Colores semánticos</h2>
-          <p>
-            Combina cada fondo con su variable de texto. Las muestras siguen el tema del sistema.
-          </p>
-          <div class="role-grid">
-            <div style="background: var(--cat-color-primary); color: var(--cat-color-on-primary)">
-              --cat-color-primary<br />--cat-color-on-primary
-            </div>
-            <div
-              style="background: var(--cat-color-secondary); color: var(--cat-color-on-secondary)"
-            >
-              --cat-color-secondary<br />--cat-color-on-secondary
-            </div>
-            <div style="background: var(--cat-color-success); color: var(--cat-color-on-success)">
-              --cat-color-success<br />--cat-color-on-success
-            </div>
-            <div style="background: var(--cat-color-info); color: var(--cat-color-on-info)">
-              --cat-color-info<br />--cat-color-on-info
-            </div>
-            <div style="background: var(--cat-color-warning); color: var(--cat-color-on-warning)">
-              --cat-color-warning<br />--cat-color-on-warning
-            </div>
-            <div style="background: var(--cat-color-danger); color: var(--cat-color-on-danger)">
-              --cat-color-danger<br />--cat-color-on-danger
-            </div>
+        <div class="guide-trail">
+          <a href="es.html">Inicio</a> / Sistema de diseño / Vista general
+        </div>
+        <h1>Vista general</h1>
+        <p>
+          Empieza por una decisión de diseño o ve directamente a la propiedad que necesitas. Cada
+          guía incluye ejemplos que puedes abrir en local.
+        </p>
+        <section id="design">
+          <h2>Sistema de diseño</h2>
+          <div class="guide-nav-list">
+            <a href="palette-es.html">Paleta de colores</a
+            ><a href="semantic-es.html">Colores semánticos</a
+            ><a href="typography-es.html">Tipografía</a
+            ><a href="spacing-es.html">Escala de espaciado</a
+            ><a href="borders-es.html">Bordes y radios</a><a href="shadows-es.html">Elevación</a
+            ><a href="themes-es.html">Temas</a>
           </div>
-          <a href="../examples/playground/es.html#colores">Comparar temas en el playground</a>
         </section>
-        <section id="typography">
-          <h2>Tipografía</h2>
-          <p>
-            CatCSS usa las fuentes del sistema. Los cinco primeros tamaños emplean rem. Los tres
-            mayores se adaptan al ancho de pantalla dentro de los límites indicados. Los encabezados
-            h1 a h6 van de 4xl a base.
-          </p>
-          <div class="type-scale">
-            <div>
-              <span class="cat-text-4xl">Lee a tu ritmo</span
-              ><code>.cat-text-4xl<br />2rem – 2.75rem</code>
-            </div>
-            <div>
-              <span class="cat-text-3xl">Lee a tu ritmo</span
-              ><code>.cat-text-3xl<br />1.625rem – 2rem</code>
-            </div>
-            <div>
-              <span class="cat-text-2xl">Lee a tu ritmo</span
-              ><code>.cat-text-2xl<br />1.375rem – 1.625rem</code>
-            </div>
-            <div>
-              <span class="cat-text-xl">Lee a tu ritmo</span><code>.cat-text-xl<br />1.25rem</code>
-            </div>
-            <div>
-              <span class="cat-text-lg">Lee a tu ritmo</span><code>.cat-text-lg<br />1.125rem</code>
-            </div>
-            <div>
-              <span class="cat-text-base">Lee a tu ritmo</span><code>.cat-text-base<br />1rem</code>
-            </div>
-            <div>
-              <span class="cat-text-sm">Lee a tu ritmo</span><code>.cat-text-sm<br />0.875rem</code>
-            </div>
-            <div>
-              <span class="cat-text-xs">Lee a tu ritmo</span
-              ><code>.cat-text-xs<br />0.8125rem</code>
-            </div>
+        <section id="layout">
+          <h2>Distribución</h2>
+          <div class="guide-nav-list">
+            <a href="grid-es.html">Grid</a><a href="display-es.html">Display</a
+            ><a href="flex-es.html">Flexbox</a><a href="position-es.html">Posicionamiento</a
+            ><a href="overflow-es.html">Desbordamiento</a
+            ><a href="visibility-es.html">Visibilidad</a>
           </div>
-          <p>
-            Usa la distribución completa para dar tamaño a los encabezados o Utilities para aplicar
-            las clases por separado.
-          </p>
-          <pre tabindex="0"><code>&lt;h2&gt;Lee a tu ritmo&lt;/h2&gt;
-&lt;p class="cat-text-lg cat-leading-relaxed"&gt;Un párrafo más grande con espacio entre líneas.&lt;/p&gt;
-&lt;p class="cat-text-sm cat-text-semibold"&gt;Tiempo de lectura · 3 min&lt;/p&gt;
-&lt;code class="cat-text-mono"&gt;--cat-font-size-lg&lt;/code&gt;</code></pre>
-          <a href="../examples/playground/es.html#tipografia">Copiar el ejemplo</a>
         </section>
-        <section id="spacing">
-          <h2>Espaciado y dimensiones</h2>
-          <p>
-            Usa m para el margen, p para el relleno y gap para separar elementos. Cada barra muestra
-            el tamaño real. Las equivalencias en píxeles suponen una raíz de 16 px.
-          </p>
-          <div class="space-scale">
-            <div>
-              <code>--cat-spacing-xs</code
-              ><i style="width: var(--cat-spacing-xs)" aria-hidden="true"></i
-              ><span>0.25rem · 4px</span><code>.cat-p-xs</code>
-            </div>
-            <div>
-              <code>--cat-spacing-sm</code
-              ><i style="width: var(--cat-spacing-sm)" aria-hidden="true"></i
-              ><span>0.5rem · 8px</span><code>.cat-p-sm</code>
-            </div>
-            <div>
-              <code>--cat-spacing-md</code
-              ><i style="width: var(--cat-spacing-md)" aria-hidden="true"></i
-              ><span>1rem · 16px</span><code>.cat-p-md</code>
-            </div>
-            <div>
-              <code>--cat-spacing-lg</code
-              ><i style="width: var(--cat-spacing-lg)" aria-hidden="true"></i
-              ><span>1.5rem · 24px</span><code>.cat-p-lg</code>
-            </div>
-            <div>
-              <code>--cat-spacing-xl</code
-              ><i style="width: var(--cat-spacing-xl)" aria-hidden="true"></i
-              ><span>2rem · 32px</span><code>.cat-p-xl</code>
-            </div>
+        <section id="utilities">
+          <h2>Utilidades</h2>
+          <div class="guide-nav-list">
+            <a href="margin-es.html">Margen</a><a href="padding-es.html">Relleno</a
+            ><a href="gap-es.html">Separación</a><a href="width-es.html">Ancho</a
+            ><a href="height-es.html">Alto</a><a href="font-size-es.html">Tamaño de letra</a
+            ><a href="font-weight-es.html">Peso de letra</a
+            ><a href="text-align-es.html">Alineación de texto</a
+            ><a href="text-style-es.html">Fuente e interlineado</a><a href="border-es.html">Borde</a
+            ><a href="radius-es.html">Radio de borde</a><a href="box-shadow-es.html">Sombras</a
+            ><a href="opacity-es.html">Opacidad</a><a href="interaction-es.html">Cursor</a
+            ><a href="select-es.html">Selección de texto</a
+            ><a href="pointer-es.html">Eventos del puntero</a
+            ><a href="scroll-es.html">Desplazamiento</a>
           </div>
-          <p>
-            Cambia una variable en un contenedor para ajustar sus hijos. El grid usa la separación
-            elegida al calcular el ancho de las columnas.
-          </p>
-          <pre tabindex="0"><code>.compact { --cat-spacing-md: 0.75rem; }
-
-&lt;div class="compact cat-flex cat-flex-wrap cat-gap-sm cat-p-md"&gt;
-  &lt;button class="btn btn-primary"&gt;Guardar&lt;/button&gt;
-  &lt;button class="btn btn-secondary"&gt;Cancelar&lt;/button&gt;
-&lt;/div&gt;</code></pre>
-          <p>
-            Usa <code>cat-max-w-full</code> para limitar el ancho, <code>cat-min-w-0</code> para
-            permitir que un elemento flex se encoja y <code>cat-w-fit</code> para ajustarlo al
-            contenido.
-          </p>
-          <p>
-            Ajusta el ancho máximo de formularios y ventanas modales con
-            <code>--cat-form-max-width</code> y <code>--cat-modal-max-width</code>. Para cambiar el
-            tamaño del indicador de carga y de la flecha del tooltip, usa
-            <code>--cat-spinner-size</code> y <code>--cat-tooltip-arrow-size</code>.
-          </p>
-          <a href="../examples/playground/es.html#espaciado">Probar el espaciado</a>
         </section>
-        <section id="borders">
-          <h2>Bordes y radios</h2>
-          <p>
-            Compara los cinco radios. Usa <code>cat-border</code> para añadir un borde y
-            <code>cat-border-0</code> para quitarlo.
-          </p>
-          <div class="cat-flex cat-flex-wrap cat-gap-md">
-            <span class="cat-border cat-rounded-none cat-p-md">cat-rounded-none</span>
-            <span class="cat-border cat-rounded-sm cat-p-md">cat-rounded-sm</span>
-            <span class="cat-border cat-rounded-md cat-p-md">cat-rounded-md</span>
-            <span class="cat-border cat-rounded-lg cat-p-md">cat-rounded-lg</span>
-            <span class="cat-border cat-rounded-full cat-p-md">cat-rounded-full</span>
+        <section id="movement">
+          <h2>Movimiento</h2>
+          <div class="guide-nav-list">
+            <a href="motion-es.html">Transiciones</a><a href="animation-es.html">Animaciones</a
+            ><a href="reduced-motion-es.html">Movimiento reducido</a>
           </div>
-          <p>
-            Para dar esquinas rectas a los botones y un borde más grueso a las tarjetas, aplica
-            <code>.compact-panel</code> al contenedor.
-          </p>
-          <pre><code>.compact-panel {
-  --cat-border-radius-sm: 0;
-  --cat-border-width: 2px;
-}</code></pre>
-          <p>
-            Los radios sm, md y lg miden 4, 8 y 12 px. Los formularios usan
-            <code>--cat-border-radius-form</code> (5px). Las pestañas usan
-            <code>--cat-border-width-strong</code> (2px) y el indicador de carga usa
-            <code>--cat-spinner-stroke</code> (4px).
-          </p>
-          <a href="../examples/playground/es.html#bordes">Probar los bordes</a>
         </section>
-        <section id="shadows">
-          <h2>Sombras y elevación</h2>
-          <p>
-            Una sombra pequeña separa un panel del fondo. Reserva las más amplias para elementos
-            flotantes. Compara los cinco niveles en ambos temas. Redefine --cat-box-shadow-md en un
-            contenedor para personalizar sus tarjetas.
-          </p>
-          <div class="utility-lab" data-base="cat-p-md cat-rounded-md">
-            <div class="lab-controls" hidden>
-              <label
-                >Prueba una clase
-                <select>
-                  <option>cat-shadow-md</option>
-                  <option>cat-shadow-xs</option>
-                  <option>cat-shadow-sm</option>
-                  <option>cat-shadow-lg</option>
-                  <option>cat-shadow-xl</option>
-                  <option>cat-shadow-none</option>
-                </select></label
-              >
-            </div>
-            <div class="lab-stage">
-              <div class="cat-p-md cat-rounded-md cat-shadow-md">Resumen del curso</div>
-            </div>
-            <pre tabindex="0"><code></code></pre>
+        <section id="access">
+          <h2>Accesibilidad</h2>
+          <div class="guide-nav-list">
+            <a href="keyboard-es.html">Teclado y foco</a><a href="contrast-es.html">Contraste</a
+            ><a href="screen-readers-es.html">Lectores de pantalla</a>
           </div>
-          <details>
-            <summary>Todas las clases (6)</summary>
-            <div class="lab-classes">
-              <code>.cat-shadow-xs</code> <code>.cat-shadow-sm</code> <code>.cat-shadow-md</code>
-              <code>.cat-shadow-lg</code> <code>.cat-shadow-xl</code> <code>.cat-shadow-none</code>
-            </div>
-          </details>
-        </section>
-        <section id="motion">
-          <h2>Transiciones y animación</h2>
-          <p>
-            Una transición conecta dos estados. Pulsa el botón para alternar la sombra o repetir una
-            animación de entrada. Combina cat-transition con una clase de velocidad. Las utilidades
-            de movimiento respetan la preferencia de movimiento reducido.
-          </p>
-          <div class="utility-lab" data-base="cat-p-md cat-rounded-md cat-shadow-sm">
-            <div class="lab-controls" hidden>
-              <label
-                >Prueba una clase
-                <select>
-                  <option>cat-transition cat-transition-fast</option>
-                  <option>cat-transition</option>
-                  <option>cat-transition cat-transition-slow</option>
-                  <option>cat-animate-fade</option>
-                  <option>cat-animate-rise</option>
-                  <option>cat-transition-none</option>
-                  <option>cat-animate-none</option>
-                </select></label
-              ><button type="button" class="btn btn-secondary">Probar efecto</button>
-            </div>
-            <div class="lab-stage">
-              <div class="cat-p-md cat-rounded-md cat-shadow-sm cat-transition cat-transition-fast">
-                Resumen del curso
-              </div>
-            </div>
-            <pre tabindex="0"><code></code></pre>
-          </div>
-          <details>
-            <summary>Todas las clases (7)</summary>
-            <div class="lab-classes">
-              <code>.cat-transition</code> <code>.cat-transition-fast</code>
-              <code>.cat-transition-slow</code> <code>.cat-animate-fade</code>
-              <code>.cat-animate-rise</code> <code>.cat-transition-none</code>
-              <code>.cat-animate-none</code>
-            </div>
-          </details>
-        </section>
-        <section id="opacity">
-          <h2>Opacidad</h2>
-          <p>
-            La opacidad afecta a todo el elemento, incluido el texto. Aplícala a elementos
-            decorativos y deja la etiqueta fuera. Un control transparente puede seguir recibiendo el
-            foco.
-          </p>
-          <div class="utility-lab" data-base="">
-            <div class="lab-controls" hidden>
-              <label
-                >Prueba una clase
-                <select>
-                  <option>cat-opacity-50</option>
-                  <option>cat-opacity-0</option>
-                  <option>cat-opacity-25</option>
-                  <option>cat-opacity-75</option>
-                  <option>cat-opacity-100</option>
-                </select></label
-              >
-            </div>
-            <div class="lab-stage">
-              <div
-                class="cat-opacity-50"
-                aria-hidden="true"
-                style="
-                  width: 4rem;
-                  height: 4rem;
-                  background: var(--cat-color-primary);
-                  border-radius: 50%;
-                "
-              ></div>
-            </div>
-            <pre tabindex="0"><code></code></pre>
-          </div>
-          <details>
-            <summary>Todas las clases (5)</summary>
-            <div class="lab-classes">
-              <code>.cat-opacity-0</code> <code>.cat-opacity-25</code> <code>.cat-opacity-50</code>
-              <code>.cat-opacity-75</code> <code>.cat-opacity-100</code>
-            </div>
-          </details>
-        </section>
-        <section id="position">
-          <h2>Posicionamiento</h2>
-          <p>
-            Coloca una insignia dentro de un contenedor relativo. Los extremos lógicos siguen el
-            sentido de lectura. Usa fixed para controles anclados a la ventana y sticky con un
-            límite como cat-top-0 en una zona desplazable.
-          </p>
-          <div class="utility-lab" data-base="badge cat-absolute">
-            <div class="lab-controls" hidden>
-              <label
-                >Prueba una clase
-                <select>
-                  <option>cat-top-0 cat-inset-inline-end-0</option>
-                  <option>cat-bottom-0 cat-inset-inline-start-0</option>
-                  <option>cat-top-0 cat-inset-inline-start-0</option>
-                  <option>cat-bottom-0 cat-inset-inline-end-0</option>
-                </select></label
-              >
-            </div>
-            <div class="lab-stage">
-              <div class="cat-relative" style="min-height: 6rem">
-                <span class="badge cat-absolute cat-top-0 cat-inset-inline-end-0">Nuevo</span>
-              </div>
-            </div>
-            <pre tabindex="0"><code></code></pre>
-          </div>
-          <details>
-            <summary>Todas las clases (12)</summary>
-            <div class="lab-classes">
-              <code>.cat-static</code> <code>.cat-relative</code> <code>.cat-absolute</code>
-              <code>.cat-fixed</code> <code>.cat-sticky</code> <code>.cat-inset-0</code>
-              <code>.cat-top-0</code> <code>.cat-bottom-0</code> <code>.cat-left-0</code>
-              <code>.cat-right-0</code> <code>.cat-inset-inline-start-0</code>
-              <code>.cat-inset-inline-end-0</code>
-            </div>
-          </details>
-        </section>
-        <section id="overflow">
-          <h2>Desbordamiento y desplazamiento</h2>
-          <p>
-            Limita la altura de una lista y desplázate con el teclado. Hidden puede ocultar
-            elementos. Mantén accesibles los controles imprescindibles. Aplica cat-scroll-smooth al
-            contenedor para suavizar los saltos a enlaces internos cuando se permita el movimiento.
-          </p>
-          <div class="utility-lab" data-base="">
-            <div class="lab-controls" hidden>
-              <label
-                >Prueba una clase
-                <select>
-                  <option>cat-overflow-y-auto</option>
-                  <option>cat-overflow-y-scroll</option>
-                  <option>cat-overflow-y-hidden</option>
-                </select></label
-              >
-            </div>
-            <div class="lab-stage">
-              <div
-                class="cat-overflow-y-auto"
-                style="height: 5rem"
-                role="region"
-                aria-label="Lista de ejemplo"
-                tabindex="0"
-              >
-                HTML<br />CSS<br />JavaScript<br />SVG<br />Canvas<br />WebGL
-              </div>
-            </div>
-            <pre tabindex="0"><code></code></pre>
-          </div>
-          <details>
-            <summary>Todas las clases (13)</summary>
-            <div class="lab-classes">
-              <code>.cat-overflow-auto</code> <code>.cat-overflow-hidden</code>
-              <code>.cat-overflow-visible</code> <code>.cat-overflow-scroll</code>
-              <code>.cat-overflow-clip</code> <code>.cat-overflow-x-auto</code>
-              <code>.cat-overflow-x-hidden</code> <code>.cat-overflow-x-scroll</code>
-              <code>.cat-overflow-y-auto</code> <code>.cat-overflow-y-hidden</code>
-              <code>.cat-overflow-y-scroll</code> <code>.cat-scroll-auto</code>
-              <code>.cat-scroll-smooth</code>
-            </div>
-          </details>
-        </section>
-        <section id="interaction">
-          <h2>Cursor e interacción</h2>
-          <p>
-            Pasa el puntero por la muestra o selecciona el texto. El cursor solo cambia la
-            apariencia. Usa un botón nativo con disabled para impedir su activación. Los eventos de
-            puntero por sí solos no bloquean el teclado.
-          </p>
-          <div class="utility-lab" data-base="">
-            <div class="lab-controls" hidden>
-              <label
-                >Prueba una clase
-                <select>
-                  <option>cat-select-all</option>
-                  <option>cat-select-text</option>
-                  <option>cat-select-none</option>
-                  <option>cat-cursor-auto</option>
-                  <option>cat-cursor-default</option>
-                  <option>cat-cursor-pointer</option>
-                  <option>cat-cursor-wait</option>
-                  <option>cat-cursor-text</option>
-                  <option>cat-cursor-not-allowed</option>
-                  <option>cat-cursor-grab</option>
-                  <option>cat-cursor-grabbing</option>
-                  <option>cat-cursor-help</option>
-                </select></label
-              >
-            </div>
-            <div class="lab-stage"><code class="cat-select-all">npm install catcss</code></div>
-            <pre tabindex="0"><code></code></pre>
-          </div>
-          <details>
-            <summary>Todas las clases (15)</summary>
-            <div class="lab-classes">
-              <code>.cat-cursor-auto</code> <code>.cat-cursor-default</code>
-              <code>.cat-cursor-pointer</code> <code>.cat-cursor-wait</code>
-              <code>.cat-cursor-text</code> <code>.cat-cursor-not-allowed</code>
-              <code>.cat-cursor-grab</code> <code>.cat-cursor-grabbing</code>
-              <code>.cat-cursor-help</code> <code>.cat-pointer-events-auto</code>
-              <code>.cat-pointer-events-none</code> <code>.cat-select-auto</code>
-              <code>.cat-select-none</code> <code>.cat-select-text</code>
-              <code>.cat-select-all</code>
-            </div>
-          </details>
         </section>
       </main>
+      <aside class="guide-toc">
+        <nav aria-label="En esta página">
+          <strong>En esta página</strong><a href="#design">Sistema de diseño</a
+          ><a href="#layout">Distribución</a><a href="#utilities">Utilidades</a
+          ><a href="#movement">Movimiento</a><a href="#access">Accesibilidad</a>
+        </nav>
+      </aside>
     </div>
   </body>
 </html>

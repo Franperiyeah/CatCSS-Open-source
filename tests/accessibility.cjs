@@ -41,27 +41,11 @@ async function run() {
           ['en', 'index'],
           ['es', 'es'],
         ]) {
-          const guides = [
-            'home',
-            'choose',
-            'start',
-            'brand',
-            'foundations',
-            'buttons',
-            'cards',
-            'forms',
-            'alerts',
-            'badges',
-            'lists',
-            'navbar',
-            'breadcrumbs',
-            'accordion',
-            'tabs',
-            'modal',
-            'tooltip',
-            'spinner',
-            'examples',
-          ];
+          const guides = require('../docs-src/navigation.json')
+            .flatMap((g) => g.pages.map((p) => p.key))
+            .filter((key) => key !== 'examples')
+            .map((key) => (key === 'index' ? 'home' : key));
+          guides.push('examples');
           for (const guide of guides) {
             const name = guide === 'home' ? file : guide + (lang === 'es' ? '-es' : '');
             await page.goto(pathToFileURL(resolve('docs', name + '.html')).href);

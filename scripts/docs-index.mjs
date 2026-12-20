@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 const read = (file) => readFileSync(file, 'utf8');
 const text = (html) =>
   html
@@ -57,30 +57,29 @@ const sections = {
   spacing: ['tokens/spacing', 'tokens/sizing', 'utilities/sizing', 'utilities/spacing'],
   borders: ['tokens/borders', 'utilities/borders'],
 };
-export function buildGuideIndex() {
+export function buildGuideIndex(files) {
   const index = { en: [], es: [] };
-  for (const file of readdirSync('docs')
-    .filter((f) => f.endsWith('.html'))
-    .sort()) {
+  for (const file of files.sort()) {
     const html = read('docs/' + file);
     const lang = html.match(/<html lang="(en|es)"/)?.[1];
     if (!lang) continue;
     const id = file.replace(/(-es)?\.html$/, '').replace(/^es$/, 'index');
     const title = text(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]);
     const classes = componentFiles[id] ? classNames('components/' + componentFiles[id]) : [];
-    index[lang].push([file, title, [id, concepts[id], ...classes].filter(Boolean).join(' ')]);
+
+    const tags = [id, concepts[id], ...classes];
+    if (id === 'grid') tags.push(...classNames('layout/grid'));
+    for (const path of (sections[id] || []).filter((p) => !p.startsWith('utilities/'))) {
+      tags.push(...new Set(read('src/css/' + path + '.css').match(/--cat-[\w-]+/g) || []));
+    }
+    index[lang].push([file, title, tags.filter(Boolean).join(' ')]);
+    for (const [, name] of html.matchAll(/<tr id="(cat-[\w-]+)"/g)) {
+      index[lang].push([file + '#' + name, title + ' · .' + name, name]);
+    }
     for (const [, hash, body] of html.matchAll(/<section id="([^"]+)">([\s\S]*?)<\/section>/g)) {
       const heading = body.match(/<h2>([\s\S]*?)<\/h2>/)?.[1];
       if (!heading) continue;
       const tags = [hash, ...[...body.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => text(m[1]))];
-      if (id === 'foundations') {
-        for (const path of sections[hash] || []) {
-          tags.push(
-            ...classNames(path),
-            ...new Set(read('src/css/' + path + '.css').match(/--cat-[\w-]+/g) || []),
-          );
-        }
-      }
       index[lang].push([file + '#' + hash, title + ' · ' + text(heading), tags.join(' ')]);
     }
 
@@ -88,12 +87,7 @@ export function buildGuideIndex() {
       for (const [, href, label, caption] of html.matchAll(
         /href="(\.\.\/examples\/playground\/[^"]+#([^"]+))">([^<]+)<\/a>/g,
       )) {
-        const tags =
-          label === 'grid'
-            ? classNames('layout/grid')
-            : label === 'utilidades'
-              ? ['display', 'flex', 'visibility'].flatMap((x) => classNames('utilities/' + x))
-              : [];
+        const tags = [];
         index[lang].push([href, 'Playground · ' + text(caption), [label, ...tags].join(' ')]);
       }
     }

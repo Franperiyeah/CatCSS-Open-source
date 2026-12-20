@@ -20,6 +20,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
+    "docs:build": "node scripts/docs-build.mjs",
     "size": "node scripts/size.mjs",
     "build:report": "npm run build && npm run size",
     "format": "prettier --write .",

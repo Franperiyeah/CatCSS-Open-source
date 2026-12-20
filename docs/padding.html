@@ -1,0 +1,325 @@
+<!doctype html>
+<!-- Generated from docs-src by npm run docs:build -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Padding · CatCSS</title>
+
+    <script src="preferences.js"></script>
+    <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="es" href="padding-es.html" />
+    <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+
+    <script defer src="guide.js"></script>
+    <script defer src="search-index.js"></script>
+    <script defer src="explore.js"></script>
+    <script defer src="utilities.js"></script>
+  </head>
+  <body>
+    <a class="skip-guide" href="#content">Skip to content</a>
+    <header>
+      <nav aria-label="Language">
+        <picture
+          ><source
+            media="(prefers-color-scheme: dark)"
+            srcset="../branding/logos/catcss-dark.svg" />
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128"
+        /></picture>
+        <b>English</b> <a lang="es" href="padding-es.html">Español</a>
+      </nav>
+    </header>
+    <div class="guide-layout">
+      <nav class="guide-nav" aria-label="Documentation">
+        <button hidden aria-expanded="false" aria-controls="guide-links" type="button">
+          Browse documentation
+        </button>
+        <div id="guide-links">
+          <details data-group="intro">
+            <summary>Introduction</summary>
+            <a href="index.html">Home</a><a href="choose.html">Why CatCSS</a
+            ><a href="start.html">Get started</a>
+          </details>
+          <details data-group="design">
+            <summary>Design system</summary>
+            <a href="foundations.html">Overview</a><a href="palette.html">Color palette</a
+            ><a href="semantic.html">Semantic colors</a><a href="typography.html">Typography</a
+            ><a href="spacing.html">Spacing scale</a><a href="borders.html">Borders and radii</a
+            ><a href="shadows.html">Elevation</a><a href="themes.html">Themes</a>
+          </details>
+          <details data-group="layout">
+            <summary>Layout</summary>
+            <a href="grid.html">Grid</a><a href="display.html">Display</a
+            ><a href="flex.html">Flexbox</a><a href="position.html">Positioning</a
+            ><a href="overflow.html">Overflow</a><a href="visibility.html">Visibility</a>
+          </details>
+          <details data-group="utilities" open>
+            <summary>Utilities</summary>
+            <a href="margin.html">Margin</a><a aria-current="page" href="padding.html">Padding</a
+            ><a href="gap.html">Gap</a><a href="width.html">Width</a><a href="height.html">Height</a
+            ><a href="font-size.html">Font size</a><a href="font-weight.html">Font weight</a
+            ><a href="text-align.html">Text alignment</a
+            ><a href="text-style.html">Font and line height</a><a href="border.html">Border</a
+            ><a href="radius.html">Border radius</a><a href="box-shadow.html">Box shadow</a
+            ><a href="opacity.html">Opacity</a><a href="interaction.html">Cursor</a
+            ><a href="select.html">User select</a><a href="pointer.html">Pointer events</a
+            ><a href="scroll.html">Scroll behavior</a>
+          </details>
+          <details data-group="movement">
+            <summary>Motion</summary>
+            <a href="motion.html">Transitions</a><a href="animation.html">Animations</a
+            ><a href="reduced-motion.html">Reduced motion</a>
+          </details>
+          <details data-group="components">
+            <summary>Components</summary>
+            <a href="buttons.html">Buttons</a><a href="cards.html">Cards</a
+            ><a href="forms.html">Forms</a><a href="alerts.html">Alerts</a
+            ><a href="badges.html">Badges</a><a href="lists.html">Lists</a
+            ><a href="navbar.html">Navigation bar</a><a href="breadcrumbs.html">Breadcrumbs</a
+            ><a href="accordion.html">Accordion</a><a href="tabs.html">Tabs</a
+            ><a href="modal.html">Modal dialogs</a><a href="tooltip.html">Tooltips</a
+            ><a href="spinner.html">Loading indicators</a>
+          </details>
+          <details data-group="access">
+            <summary>Accessibility</summary>
+            <a href="keyboard.html">Keyboard and focus</a><a href="contrast.html">Contrast</a
+            ><a href="screen-readers.html">Screen readers</a>
+          </details>
+          <details data-group="resources">
+            <summary>Resources</summary>
+            <a href="examples.html">Examples</a><a href="brand.html">Brand</a>
+          </details>
+        </div>
+      </nav>
+      <main tabindex="-1" id="content">
+        <div class="guide-trail"><a href="index.html">Home</a> / Utilities / Padding</div>
+        <h1>Padding</h1>
+        <p>
+          Padding adds space between content and its border. Compare equal padding with separate
+          horizontal and vertical values.
+        </p>
+        <section id="demo">
+          <h2>Live example</h2>
+          <div class="utility-lab" data-base="cat-border">
+            <div class="lab-controls" hidden>
+              <label
+                >Try a class<select>
+                  <option>cat-p-xs</option>
+                  <option selected>cat-p-md</option>
+                  <option>cat-px-xl cat-py-sm</option>
+                </select></label
+              >
+            </div>
+            <div class="lab-stage"><div class="cat-p-md cat-border">Design notes</div></div>
+            <pre tabindex="0"><code></code></pre>
+          </div>
+        </section>
+        <section id="classes">
+          <h2>Class reference</h2>
+          <table class="class-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">CSS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="cat-p-0">
+                <th scope="row">
+                  <a href="#cat-p-0"><code>.cat-p-0</code></a>
+                </th>
+                <td><code>padding: 0;</code></td>
+              </tr>
+              <tr id="cat-p-xs">
+                <th scope="row">
+                  <a href="#cat-p-xs"><code>.cat-p-xs</code></a>
+                </th>
+                <td><code>padding: var(--cat-spacing-xs);</code></td>
+              </tr>
+              <tr id="cat-p-sm">
+                <th scope="row">
+                  <a href="#cat-p-sm"><code>.cat-p-sm</code></a>
+                </th>
+                <td><code>padding: var(--cat-spacing-sm);</code></td>
+              </tr>
+              <tr id="cat-p-md">
+                <th scope="row">
+                  <a href="#cat-p-md"><code>.cat-p-md</code></a>
+                </th>
+                <td><code>padding: var(--cat-spacing-md);</code></td>
+              </tr>
+              <tr id="cat-p-lg">
+                <th scope="row">
+                  <a href="#cat-p-lg"><code>.cat-p-lg</code></a>
+                </th>
+                <td><code>padding: var(--cat-spacing-lg);</code></td>
+              </tr>
+              <tr id="cat-p-xl">
+                <th scope="row">
+                  <a href="#cat-p-xl"><code>.cat-p-xl</code></a>
+                </th>
+                <td><code>padding: var(--cat-spacing-xl);</code></td>
+              </tr>
+              <tr id="cat-px-0">
+                <th scope="row">
+                  <a href="#cat-px-0"><code>.cat-px-0</code></a>
+                </th>
+                <td><code>padding-inline: 0;</code></td>
+              </tr>
+              <tr id="cat-px-xs">
+                <th scope="row">
+                  <a href="#cat-px-xs"><code>.cat-px-xs</code></a>
+                </th>
+                <td><code>padding-inline: var(--cat-spacing-xs);</code></td>
+              </tr>
+              <tr id="cat-px-sm">
+                <th scope="row">
+                  <a href="#cat-px-sm"><code>.cat-px-sm</code></a>
+                </th>
+                <td><code>padding-inline: var(--cat-spacing-sm);</code></td>
+              </tr>
+              <tr id="cat-px-md">
+                <th scope="row">
+                  <a href="#cat-px-md"><code>.cat-px-md</code></a>
+                </th>
+                <td><code>padding-inline: var(--cat-spacing-md);</code></td>
+              </tr>
+              <tr id="cat-px-lg">
+                <th scope="row">
+                  <a href="#cat-px-lg"><code>.cat-px-lg</code></a>
+                </th>
+                <td><code>padding-inline: var(--cat-spacing-lg);</code></td>
+              </tr>
+              <tr id="cat-px-xl">
+                <th scope="row">
+                  <a href="#cat-px-xl"><code>.cat-px-xl</code></a>
+                </th>
+                <td><code>padding-inline: var(--cat-spacing-xl);</code></td>
+              </tr>
+              <tr id="cat-py-0">
+                <th scope="row">
+                  <a href="#cat-py-0"><code>.cat-py-0</code></a>
+                </th>
+                <td><code>padding-block: 0;</code></td>
+              </tr>
+              <tr id="cat-py-xs">
+                <th scope="row">
+                  <a href="#cat-py-xs"><code>.cat-py-xs</code></a>
+                </th>
+                <td><code>padding-block: var(--cat-spacing-xs);</code></td>
+              </tr>
+              <tr id="cat-py-sm">
+                <th scope="row">
+                  <a href="#cat-py-sm"><code>.cat-py-sm</code></a>
+                </th>
+                <td><code>padding-block: var(--cat-spacing-sm);</code></td>
+              </tr>
+              <tr id="cat-py-md">
+                <th scope="row">
+                  <a href="#cat-py-md"><code>.cat-py-md</code></a>
+                </th>
+                <td><code>padding-block: var(--cat-spacing-md);</code></td>
+              </tr>
+              <tr id="cat-py-lg">
+                <th scope="row">
+                  <a href="#cat-py-lg"><code>.cat-py-lg</code></a>
+                </th>
+                <td><code>padding-block: var(--cat-spacing-lg);</code></td>
+              </tr>
+              <tr id="cat-py-xl">
+                <th scope="row">
+                  <a href="#cat-py-xl"><code>.cat-py-xl</code></a>
+                </th>
+                <td><code>padding-block: var(--cat-spacing-xl);</code></td>
+              </tr>
+              <tr id="cat-pt-0">
+                <th scope="row">
+                  <a href="#cat-pt-0"><code>.cat-pt-0</code></a>
+                </th>
+                <td><code>padding-top: 0;</code></td>
+              </tr>
+              <tr id="cat-pt-xs">
+                <th scope="row">
+                  <a href="#cat-pt-xs"><code>.cat-pt-xs</code></a>
+                </th>
+                <td><code>padding-top: var(--cat-spacing-xs);</code></td>
+              </tr>
+              <tr id="cat-pt-sm">
+                <th scope="row">
+                  <a href="#cat-pt-sm"><code>.cat-pt-sm</code></a>
+                </th>
+                <td><code>padding-top: var(--cat-spacing-sm);</code></td>
+              </tr>
+              <tr id="cat-pt-md">
+                <th scope="row">
+                  <a href="#cat-pt-md"><code>.cat-pt-md</code></a>
+                </th>
+                <td><code>padding-top: var(--cat-spacing-md);</code></td>
+              </tr>
+              <tr id="cat-pt-lg">
+                <th scope="row">
+                  <a href="#cat-pt-lg"><code>.cat-pt-lg</code></a>
+                </th>
+                <td><code>padding-top: var(--cat-spacing-lg);</code></td>
+              </tr>
+              <tr id="cat-pt-xl">
+                <th scope="row">
+                  <a href="#cat-pt-xl"><code>.cat-pt-xl</code></a>
+                </th>
+                <td><code>padding-top: var(--cat-spacing-xl);</code></td>
+              </tr>
+              <tr id="cat-pb-0">
+                <th scope="row">
+                  <a href="#cat-pb-0"><code>.cat-pb-0</code></a>
+                </th>
+                <td><code>padding-bottom: 0;</code></td>
+              </tr>
+              <tr id="cat-pb-xs">
+                <th scope="row">
+                  <a href="#cat-pb-xs"><code>.cat-pb-xs</code></a>
+                </th>
+                <td><code>padding-bottom: var(--cat-spacing-xs);</code></td>
+              </tr>
+              <tr id="cat-pb-sm">
+                <th scope="row">
+                  <a href="#cat-pb-sm"><code>.cat-pb-sm</code></a>
+                </th>
+                <td><code>padding-bottom: var(--cat-spacing-sm);</code></td>
+              </tr>
+              <tr id="cat-pb-md">
+                <th scope="row">
+                  <a href="#cat-pb-md"><code>.cat-pb-md</code></a>
+                </th>
+                <td><code>padding-bottom: var(--cat-spacing-md);</code></td>
+              </tr>
+              <tr id="cat-pb-lg">
+                <th scope="row">
+                  <a href="#cat-pb-lg"><code>.cat-pb-lg</code></a>
+                </th>
+                <td><code>padding-bottom: var(--cat-spacing-lg);</code></td>
+              </tr>
+              <tr id="cat-pb-xl">
+                <th scope="row">
+                  <a href="#cat-pb-xl"><code>.cat-pb-xl</code></a>
+                </th>
+                <td><code>padding-bottom: var(--cat-spacing-xl);</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="related">
+          <h2>Related guides</h2>
+          <div class="guide-nav-list"><a href="spacing.html">Spacing scale</a></div>
+        </section>
+      </main>
+      <aside class="guide-toc">
+        <nav aria-label="On this page">
+          <strong>On this page</strong><a href="#demo">Live example</a
+          ><a href="#classes">Class reference</a><a href="#related">Related guides</a>
+        </nav>
+      </aside>
+    </div>
+  </body>
+</html>

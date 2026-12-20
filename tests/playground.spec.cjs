@@ -54,11 +54,16 @@ for (const [file, lang] of [
       const path = key + (lang === 'es' ? '-es' : '') + '.html';
       const toggle = page.locator('.guide-nav button');
       if (await toggle.isVisible()) await toggle.click();
+      const group = page
+        .locator('details')
+        .filter({ has: page.locator('a[href="' + path + '"]') })
+        .first();
+      if (!(await group.evaluate((el) => el.open))) await group.locator('summary').click();
       await page
         .locator('.guide-nav a[href="' + path + '"]')
         .first()
         .click();
-      await expect(page.locator('nav [aria-current]')).toHaveAttribute('href', path);
+      await expect(page.locator('#guide-links [aria-current]')).toHaveAttribute('href', path);
       await expect(page.locator('nav a[lang]')).toHaveAttribute(
         'href',
         key + (lang === 'en' ? '-es' : '') + '.html',
@@ -123,7 +128,7 @@ test('Native example dialog closes with Escape', async ({ page }) => {
 for (const file of ['index', 'es']) {
   test(file + ' palette has 88 readable shades in descending luminance order', async ({ page }) => {
     await page.goto(local('docs/' + file + '.html') + '#palette', { waitUntil: 'commit' });
-    await page.waitForURL(/foundations(-es)?\.html#palette$/);
+    await page.waitForURL(/palette(-es)?\.html#palette$/);
     const rows = page.locator('#scales div');
     await expect(rows).toHaveCount(8);
     const keys = new Set();
@@ -214,9 +219,10 @@ for (const bundle of ['catcss', 'catcss-utilities']) {
 }
 test('Both guides show live typography and semantic colors', async ({ page }) => {
   for (const file of ['index', 'es']) {
-    await page.goto(local('docs/foundations' + (file === 'es' ? '-es' : '') + '.html'));
+    await page.goto(local('docs/semantic' + (file === 'es' ? '-es' : '') + '.html'));
+    await expect(page.locator('.role-grid')).toBeVisible();
+    await page.goto(local('docs/typography' + (file === 'es' ? '-es' : '') + '.html'));
     await expect(page.locator('.type-scale span')).toHaveCount(8);
-    await expect(page.locator('.role-grid div')).toHaveCount(6);
     await expect(page.locator('.type-scale .cat-text-lg')).toHaveCSS('font-size', '18px');
     await page.addStyleTag({ content: 'html{font-size:200%}' });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
@@ -291,13 +297,13 @@ test('Guide navigation supports keyboard and keeps the translated section', asyn
     await expect(button).toHaveAttribute('aria-expanded', 'false');
     await button.press('Space');
   }
-  await page.locator('#guide-links a[href="#spacing"]').click();
-  await expect(page.locator('#spacing h2')).toBeInViewport();
+  await page.locator('#guide-links a[href="spacing-es.html"]').click();
+  await expect(page.locator('h1#spacing')).toBeInViewport();
   if (mobile) await expect(page.locator('#guide-links')).toBeHidden();
   else await expect(page.locator('.guide-nav')).toBeInViewport();
   await page.locator('header a[lang]').click();
-  await expect(page).toHaveURL(/foundations[.]html#spacing$/);
-  await expect(page.locator('#spacing h2')).toBeInViewport();
+  await expect(page).toHaveURL(/spacing[.]html$/);
+  await expect(page.locator('h1#spacing')).toBeInViewport();
 });
 
 test('The button editor keeps the example and HTML in sync', async ({ page }) => {
@@ -495,7 +501,7 @@ for (const suffix of ['', '-es']) {
         'href',
         key + suffix + '.html',
       );
-      await expect(page.locator('#guide-links a:not([href^="#"])')).toHaveCount(19);
+      await expect(page.locator('#guide-links a:not([href^="#"])')).toHaveCount(55);
       await expect(page.locator('header a[lang]')).toHaveAttribute(
         'href',
         key + (suffix ? '' : '-es') + '.html',
@@ -629,7 +635,7 @@ test('Guide search works offline with keyboard, classes, accents and no matches'
   await page.click('#find-doc');
   await search.fill('--cat-spacing-md');
   await search.press('Enter');
-  await expect(page).toHaveURL(/foundations-es.html#spacing$/);
+  await expect(page).toHaveURL(/spacing-es.html$/);
 });
 test('Language and theme persist while explicit links stay usable', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
@@ -711,8 +717,6 @@ for (const bundle of ['catcss', 'catcss-utilities']) {
 }
 test('Six utility demos update their code in English and Spanish', async ({ page }) => {
   for (const suffix of ['', '-es']) {
-    await page.goto(local('docs/foundations' + suffix + '.html'));
-    await expect(page.locator('.lab-classes code')).toHaveCount(58);
     for (const [id, value] of Object.entries({
       shadows: 'cat-shadow-xl',
       motion: 'cat-animate-rise',
@@ -721,16 +725,20 @@ test('Six utility demos update their code in English and Spanish', async ({ page
       overflow: 'cat-overflow-y-scroll',
       interaction: 'cat-cursor-help',
     })) {
-      const lab = page.locator('#' + id + ' .utility-lab');
+      await page.goto(local('docs/' + id + suffix + '.html'));
+      const lab = page.locator('.utility-lab');
       await lab.locator('select').selectOption(value);
-      if (id === 'motion') await lab.locator('button').click();
+      if (id === 'motion') await lab.locator('button.btn').click();
       await expect(lab.locator('pre code')).toContainText(value);
       await expect(lab.locator('.lab-stage .' + value.split(' ')[0])).toHaveCount(1);
       await page.click('#find-doc');
       await page.fill('#lookup', value.split(' ')[0]);
       await expect(page.locator('#lookup-results a').first()).toHaveAttribute(
         'href',
-        'foundations' + suffix + '.html#' + id,
+        ({ shadows: 'box-shadow', motion: 'animation' }[id] || id) +
+          suffix +
+          '.html#' +
+          value.split(' ')[0],
       );
       await page.keyboard.press('Escape');
     }
@@ -738,4 +746,31 @@ test('Six utility demos update their code in English and Spanish', async ({ page
       true,
     );
   }
+});
+
+test('Every guide has a current link, fits the screen and loads without script errors', async ({
+  page,
+}) => {
+  test.setTimeout(120000);
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(page.url() + ' ' + err.message));
+  for (const { pages } of require('../docs-src/navigation.json')) {
+    for (const { key } of pages)
+      for (const lang of ['en', 'es']) {
+        const name = lang === 'en' ? key : key === 'index' ? 'es' : key + '-es';
+        await page.goto(local('docs/' + name + '.html'));
+        const state = await page.evaluate(() => [
+          document.documentElement.lang,
+          document.querySelector('#guide-links [aria-current="page"]')?.getAttribute('href'),
+          document.documentElement.scrollWidth <= innerWidth,
+        ]);
+        expect(state, name).toEqual([lang, name + '.html', true]);
+      }
+  }
+  expect(errors).toEqual([]);
+});
+test('Old foundations bookmarks open the corresponding translated topic', async ({ page }) => {
+  await page.goto(local('docs/foundations-es.html') + '#spacing');
+  await expect(page).toHaveURL(/spacing-es[.]html#spacing$/);
+  await expect(page.locator('#spacing')).toBeVisible();
 });

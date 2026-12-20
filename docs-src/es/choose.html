@@ -1,0 +1,33 @@
+<h1>Cuándo elegir CatCSS</h1>
+<section id="why">
+  <p>
+    Imagina que quieres añadir una ficha de producto a una tienda. Con un framework centrado en
+    componentes, empezarías por una tarjeta y sus variantes. Con uno centrado en utilidades,
+    elegirías cada detalle de la ficha. CatCSS permite combinar ambos enfoques en el mismo elemento.
+  </p>
+  <p>
+    En <code>class="card cat-p-lg"</code>, <code>card</code> aporta el fondo, el borde y la sombra.
+    <code>cat-p-lg</code> amplía el espacio interior. Si mañana quieres cambiar ese espacio en todo
+    el catálogo, redefine <code>--cat-spacing-lg</code> en el contenedor del catálogo.
+  </p>
+  <h2>Elige por dónde empezar</h2>
+  <dl>
+    <dt>Voy a crear una página desde cero</dt>
+    <dd>
+      Usa la hoja completa. Incluye estilos base, temas, grid, componentes y utilidades. Para la
+      tarjeta del ejemplo basta con CSS.
+    </dd>
+    <dt>Ya tengo una web con estilos propios</dt>
+    <dd>
+      Prueba solo las utilidades. Así puedes alinear botones o ajustar márgenes sin aplicar el
+      reinicio global de estilos. La clase <code>card</code> requiere la hoja completa.
+    </dd>
+    <dt>Quiero diseñar mis propios componentes</dt>
+    <dd>
+      Empieza con Core si quieres compartir colores, tipografía y temas. Añade tus propias reglas
+      para definir el aspecto de cada componente.
+    </dd>
+  </dl>
+  <p><a href="examples-es.html#api">Consulta qué componentes necesitan JavaScript</a></p>
+</section>
+<a class="cta" href="start-es.html">Primeros pasos →</a>

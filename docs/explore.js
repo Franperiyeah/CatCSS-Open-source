@@ -104,6 +104,7 @@
       ? items.filter((item) => terms.every((term) => (item.title + ' ' + item.tags).includes(term)))
       : items.filter((item) => !item.href.includes('#'));
     function score(item) {
+      if (item.href.endsWith('#' + query)) return -1;
       if (item.title === query) return 0;
       if (item.tags.split(/\s+/).includes(query)) return 1;
       if (item.title.startsWith(query)) return 2;

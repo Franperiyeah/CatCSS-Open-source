@@ -7,6 +7,19 @@ function setMenu(open) {
   toggle.setAttribute('aria-expanded', String(open));
   links.hidden = narrow.matches && !open;
 }
+for (const group of links.querySelectorAll('details')) {
+  const key = 'catcss.docs.group.' + group.dataset.group;
+  if (!group.open) {
+    try {
+      group.open = localStorage.getItem(key) === 'open';
+    } catch {}
+  }
+  group.addEventListener('toggle', () => {
+    try {
+      localStorage.setItem(key, group.open ? 'open' : 'closed');
+    } catch {}
+  });
+}
 setMenu(false);
 const currentPage = links.querySelector('[aria-current="page"]');
 if (!narrow.matches && currentPage && currentPage.offsetTop > menu.clientHeight - 80)
@@ -26,7 +39,7 @@ const alternate = document.querySelector('header a[lang]');
 const translation = alternate.getAttribute('href');
 function syncSection() {
   alternate.setAttribute('href', translation + location.hash);
-  for (const anchor of links.querySelectorAll('a[href^="#"]')) {
+  for (const anchor of document.querySelectorAll('.guide-toc a')) {
     if (anchor.hash === location.hash) anchor.setAttribute('aria-current', 'location');
     else anchor.removeAttribute('aria-current');
   }
@@ -34,6 +47,22 @@ function syncSection() {
 addEventListener('hashchange', syncSection);
 syncSection();
 
+const tocLinks = [...document.querySelectorAll('.guide-toc a')];
+function updateLocation() {
+  const active = tocLinks
+    .filter(
+      (link) => document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top <= 110,
+    )
+    .at(-1);
+  for (const link of tocLinks) {
+    if (link === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+if (tocLinks.length) {
+  addEventListener('scroll', updateLocation, { passive: true });
+  addEventListener('load', updateLocation);
+}
 const snippet = document.getElementById('snippet');
 const copyButton = document.getElementById('copy');
 const feedback = document.getElementById('feedback');
@@ -52,5 +81,31 @@ if (copyButton) {
         ? 'Código seleccionado. Usa el comando Copiar.'
         : 'Code selected. Use the Copy command.';
     }
+  });
+}
+
+for (const pre of document.querySelectorAll('main pre')) {
+  const code = pre.querySelector('code');
+  if (!code || code === snippet) continue;
+  const copy = document.createElement('button');
+  const es = document.documentElement.lang === 'es';
+  copy.type = 'button';
+  copy.className = 'copy-code';
+  copy.textContent = es ? 'Copiar código' : 'Copy code';
+  copy.setAttribute('aria-live', 'polite');
+  pre.after(copy);
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      copy.textContent = es ? 'Copiado' : 'Copied';
+    } catch {
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.selectAllChildren(code);
+      copy.textContent = es ? 'Seleccionado · Ctrl+C' : 'Selected · Ctrl+C';
+    }
+    setTimeout(() => {
+      copy.textContent = es ? 'Copiar código' : 'Copy code';
+    }, 2200);
   });
 }

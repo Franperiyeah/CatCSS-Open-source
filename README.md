@@ -59,7 +59,7 @@ For tabs, accordions and dismissible alerts, add `<script defer src="./dist/catc
 
 The [guide](./docs/index.html) and [19 examples](./examples/playground/index.html) are HTML files. Open them locally to interact with them.
 
-[Semantic colors](./docs/foundations.html#semantic) · [Typography](./docs/foundations.html#typography) · [Spacing and sizing](./docs/foundations.html#spacing) · [Borders and radii](./docs/foundations.html#borders) · [Shadows and interaction](./docs/foundations.html#shadows)
+[Semantic colors](./docs/semantic.html) · [Typography](./docs/typography.html) · [Spacing and sizing](./docs/spacing.html) · [Borders and radii](./docs/borders.html) · [Shadows and interaction](./docs/shadows.html)
 
 ## Contribute
 
@@ -71,6 +71,7 @@ Use Node.js and npm. Edit `src/`, then regenerate `dist/`.
 
 ```sh
 npm ci
+npm run docs:build
 npm run check
 npm run build:report
 ```

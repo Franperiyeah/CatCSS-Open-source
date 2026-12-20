@@ -26,8 +26,8 @@ Open [the English guide](docs/index.html) or [the playground](examples/playgroun
 ### Make a focused change
 
 - Edit CSS in `src/css/` and interaction logic in `src/js/`. Keep class names compatible or explain the migration.
-- Update the matching pages in `docs/` and examples in `examples/playground/` in both languages when possible. Flag missing translations in your pull request.
-- Run `npm run build` after changing source or documentation. It regenerates `dist/` and `docs/search-index.js`. Include changed outputs in the commit. Edit the sources to change generated content.
+- Edit the matching sources in `docs-src/` and examples in `examples/playground/` in both languages when possible. Flag missing translations in your pull request.
+- Run `npm run docs:build` for guides alone or `npm run build` after changing source or documentation. It regenerates `dist/` and `docs/search-index.js`. Include changed outputs in the commit. Edit the sources to change generated content.
 - Add a regression test in `tests/playground.spec.cjs` for behavior changes. For a first contribution, try improving a confusing example and check both languages.
 
 ### Check your work
@@ -71,8 +71,8 @@ Abre [la guía en español](docs/es.html) o [el playground](examples/playground/
 ### Preparar un cambio
 
 - Edita los estilos en `src/css/` y las interacciones en `src/js/`. Mantén las clases existentes o explica cómo migrar.
-- Actualiza las páginas de `docs/` y los ejemplos de `examples/playground/` en ambos idiomas cuando sea posible. Indica en la propuesta si queda alguna traducción pendiente.
-- Ejecuta `npm run build` tras modificar el código o la documentación. Regenera `dist/` y `docs/search-index.js`. Incluye los resultados modificados en el commit. Para cambiar el contenido generado, edita los archivos de origen.
+- Actualiza los originales en `docs-src/` y los ejemplos de `examples/playground/` en ambos idiomas cuando sea posible. Indica en la propuesta si queda alguna traducción pendiente.
+- Ejecuta `npm run docs:build` para regenerar solo las guías o `npm run build` tras modificar el código o la documentación. Regenera `dist/` y `docs/search-index.js`. Incluye los resultados modificados en el commit. Para cambiar el contenido generado, edita los archivos de origen.
 - Añade una prueba en `tests/playground.spec.cjs` si cambia el comportamiento. Como primera contribución, puedes aclarar un ejemplo y comprobar los dos idiomas.
 
 ### Comprobar el resultado

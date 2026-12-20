@@ -1,0 +1,221 @@
+<!doctype html>
+<!-- Generated from docs-src by npm run docs:build -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Positioning · CatCSS</title>
+
+    <script src="preferences.js"></script>
+    <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="es" href="position-es.html" />
+    <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+
+    <script defer src="guide.js"></script>
+    <script defer src="search-index.js"></script>
+    <script defer src="explore.js"></script>
+    <script defer src="utilities.js"></script>
+  </head>
+  <body>
+    <a class="skip-guide" href="#content">Skip to content</a>
+    <header>
+      <nav aria-label="Language">
+        <picture
+          ><source
+            media="(prefers-color-scheme: dark)"
+            srcset="../branding/logos/catcss-dark.svg" />
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128"
+        /></picture>
+        <b>English</b> <a lang="es" href="position-es.html">Español</a>
+      </nav>
+    </header>
+    <div class="guide-layout">
+      <nav class="guide-nav" aria-label="Documentation">
+        <button hidden aria-expanded="false" aria-controls="guide-links" type="button">
+          Browse documentation
+        </button>
+        <div id="guide-links">
+          <details data-group="intro">
+            <summary>Introduction</summary>
+            <a href="index.html">Home</a><a href="choose.html">Why CatCSS</a
+            ><a href="start.html">Get started</a>
+          </details>
+          <details data-group="design">
+            <summary>Design system</summary>
+            <a href="foundations.html">Overview</a><a href="palette.html">Color palette</a
+            ><a href="semantic.html">Semantic colors</a><a href="typography.html">Typography</a
+            ><a href="spacing.html">Spacing scale</a><a href="borders.html">Borders and radii</a
+            ><a href="shadows.html">Elevation</a><a href="themes.html">Themes</a>
+          </details>
+          <details data-group="layout" open>
+            <summary>Layout</summary>
+            <a href="grid.html">Grid</a><a href="display.html">Display</a
+            ><a href="flex.html">Flexbox</a
+            ><a aria-current="page" href="position.html">Positioning</a
+            ><a href="overflow.html">Overflow</a><a href="visibility.html">Visibility</a>
+          </details>
+          <details data-group="utilities">
+            <summary>Utilities</summary>
+            <a href="margin.html">Margin</a><a href="padding.html">Padding</a
+            ><a href="gap.html">Gap</a><a href="width.html">Width</a><a href="height.html">Height</a
+            ><a href="font-size.html">Font size</a><a href="font-weight.html">Font weight</a
+            ><a href="text-align.html">Text alignment</a
+            ><a href="text-style.html">Font and line height</a><a href="border.html">Border</a
+            ><a href="radius.html">Border radius</a><a href="box-shadow.html">Box shadow</a
+            ><a href="opacity.html">Opacity</a><a href="interaction.html">Cursor</a
+            ><a href="select.html">User select</a><a href="pointer.html">Pointer events</a
+            ><a href="scroll.html">Scroll behavior</a>
+          </details>
+          <details data-group="movement">
+            <summary>Motion</summary>
+            <a href="motion.html">Transitions</a><a href="animation.html">Animations</a
+            ><a href="reduced-motion.html">Reduced motion</a>
+          </details>
+          <details data-group="components">
+            <summary>Components</summary>
+            <a href="buttons.html">Buttons</a><a href="cards.html">Cards</a
+            ><a href="forms.html">Forms</a><a href="alerts.html">Alerts</a
+            ><a href="badges.html">Badges</a><a href="lists.html">Lists</a
+            ><a href="navbar.html">Navigation bar</a><a href="breadcrumbs.html">Breadcrumbs</a
+            ><a href="accordion.html">Accordion</a><a href="tabs.html">Tabs</a
+            ><a href="modal.html">Modal dialogs</a><a href="tooltip.html">Tooltips</a
+            ><a href="spinner.html">Loading indicators</a>
+          </details>
+          <details data-group="access">
+            <summary>Accessibility</summary>
+            <a href="keyboard.html">Keyboard and focus</a><a href="contrast.html">Contrast</a
+            ><a href="screen-readers.html">Screen readers</a>
+          </details>
+          <details data-group="resources">
+            <summary>Resources</summary>
+            <a href="examples.html">Examples</a><a href="brand.html">Brand</a>
+          </details>
+        </div>
+      </nav>
+      <main tabindex="-1" id="content">
+        <div class="guide-trail"><a href="index.html">Home</a> / Layout / Positioning</div>
+        <h1 id="position">Positioning</h1>
+        <p>
+          Place a badge inside a relative container. The logical start and end edges follow the
+          reading direction. Use fixed for viewport controls and sticky with an offset such as
+          cat-top-0 inside a scrollable region.
+        </p>
+        <section id="demo">
+          <h2>Try the classes</h2>
+          <div class="utility-lab" data-base="badge cat-absolute">
+            <div class="lab-controls" hidden>
+              <label
+                >Try a class
+                <select>
+                  <option>cat-top-0 cat-inset-inline-end-0</option>
+                  <option>cat-bottom-0 cat-inset-inline-start-0</option>
+                  <option>cat-top-0 cat-inset-inline-start-0</option>
+                  <option>cat-bottom-0 cat-inset-inline-end-0</option>
+                </select></label
+              >
+            </div>
+            <div class="lab-stage">
+              <div class="cat-relative" style="min-height: 6rem">
+                <span class="badge cat-absolute cat-top-0 cat-inset-inline-end-0">New</span>
+              </div>
+            </div>
+            <pre tabindex="0"><code></code></pre>
+          </div>
+        </section>
+        <section id="classes">
+          <h2>Class reference</h2>
+          <table class="class-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">CSS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="cat-static">
+                <th scope="row">
+                  <a href="#cat-static"><code>.cat-static</code></a>
+                </th>
+                <td><code>position: static;</code></td>
+              </tr>
+              <tr id="cat-relative">
+                <th scope="row">
+                  <a href="#cat-relative"><code>.cat-relative</code></a>
+                </th>
+                <td><code>position: relative;</code></td>
+              </tr>
+              <tr id="cat-absolute">
+                <th scope="row">
+                  <a href="#cat-absolute"><code>.cat-absolute</code></a>
+                </th>
+                <td><code>position: absolute;</code></td>
+              </tr>
+              <tr id="cat-fixed">
+                <th scope="row">
+                  <a href="#cat-fixed"><code>.cat-fixed</code></a>
+                </th>
+                <td><code>position: fixed;</code></td>
+              </tr>
+              <tr id="cat-sticky">
+                <th scope="row">
+                  <a href="#cat-sticky"><code>.cat-sticky</code></a>
+                </th>
+                <td><code>position: sticky;</code></td>
+              </tr>
+              <tr id="cat-inset-0">
+                <th scope="row">
+                  <a href="#cat-inset-0"><code>.cat-inset-0</code></a>
+                </th>
+                <td><code>inset: 0;</code></td>
+              </tr>
+              <tr id="cat-top-0">
+                <th scope="row">
+                  <a href="#cat-top-0"><code>.cat-top-0</code></a>
+                </th>
+                <td><code>top: 0;</code></td>
+              </tr>
+              <tr id="cat-bottom-0">
+                <th scope="row">
+                  <a href="#cat-bottom-0"><code>.cat-bottom-0</code></a>
+                </th>
+                <td><code>bottom: 0;</code></td>
+              </tr>
+              <tr id="cat-left-0">
+                <th scope="row">
+                  <a href="#cat-left-0"><code>.cat-left-0</code></a>
+                </th>
+                <td><code>left: 0;</code></td>
+              </tr>
+              <tr id="cat-right-0">
+                <th scope="row">
+                  <a href="#cat-right-0"><code>.cat-right-0</code></a>
+                </th>
+                <td><code>right: 0;</code></td>
+              </tr>
+              <tr id="cat-inset-inline-start-0">
+                <th scope="row">
+                  <a href="#cat-inset-inline-start-0"><code>.cat-inset-inline-start-0</code></a>
+                </th>
+                <td><code>inset-inline-start: 0;</code></td>
+              </tr>
+              <tr id="cat-inset-inline-end-0">
+                <th scope="row">
+                  <a href="#cat-inset-inline-end-0"><code>.cat-inset-inline-end-0</code></a>
+                </th>
+                <td><code>inset-inline-end: 0;</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+      <aside class="guide-toc">
+        <nav aria-label="On this page">
+          <strong>On this page</strong><a href="#demo">Try the classes</a
+          ><a href="#classes">Class reference</a>
+        </nav>
+      </aside>
+    </div>
+  </body>
+</html>

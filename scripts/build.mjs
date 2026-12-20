@@ -1,4 +1,4 @@
-import { buildGuideIndex } from './docs-index.mjs';
+import { buildDocs } from './docs-build.mjs';
 import { build } from 'esbuild';
 import { mkdir } from 'node:fs/promises';
 
@@ -55,7 +55,7 @@ async function buildFramework() {
 
   await mkdir(outputDirectory, { recursive: true });
 
-  buildGuideIndex();
+  await buildDocs();
   for (const entry of entries) {
     await buildFile(entry);
     await buildFile(entry, true);
