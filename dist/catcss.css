@@ -364,17 +364,15 @@
 
 /* src/css/base/index.css */
 
-/* src/css/themes/index.css */
+/* src/css/themes/variables.css */
 @layer cat-themes {
   :root {
-    color-scheme: light;
     --cat-color-surface: #f8f9fa;
     --cat-dark-background: var(--cat-slate-950);
     --cat-dark-surface: #172033;
     --cat-dark-text: var(--cat-slate-100);
   }
   :root[data-cat-theme=dark] {
-    color-scheme: dark;
     --cat-color-background: var(--cat-dark-background);
     --cat-color-surface: var(--cat-dark-surface);
     --cat-color-text: var(--cat-dark-text);
@@ -399,7 +397,6 @@
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-cat-theme]) {
-      color-scheme: dark;
       --cat-color-background: var(--cat-dark-background);
       --cat-color-surface: var(--cat-dark-surface);
       --cat-color-text: var(--cat-dark-text);
@@ -421,6 +418,21 @@
       --cat-color-on-warning: var(--cat-amber-200);
       --cat-color-info: var(--cat-blue-950);
       --cat-color-on-info: var(--cat-blue-200);
+    }
+  }
+}
+
+/* src/css/themes/index.css */
+@layer cat-themes {
+  :root {
+    color-scheme: light;
+  }
+  :root[data-cat-theme=dark] {
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-cat-theme]) {
+      color-scheme: dark;
     }
   }
   :where(a[href]) {
@@ -1820,6 +1832,91 @@
   }
 }
 
+/* src/css/utilities/colors.css */
+@layer cat-utilities {
+  .cat-bg-primary {
+    background-color: var(--cat-color-primary);
+  }
+  .cat-bg-secondary {
+    background-color: var(--cat-color-secondary);
+  }
+  .cat-bg-success {
+    background-color: var(--cat-color-success);
+  }
+  .cat-bg-danger {
+    background-color: var(--cat-color-danger);
+  }
+  .cat-bg-warning {
+    background-color: var(--cat-color-warning);
+  }
+  .cat-bg-info {
+    background-color: var(--cat-color-info);
+  }
+  .cat-bg-primary-hover {
+    background-color: var(--cat-color-primary-hover);
+  }
+  .cat-bg-secondary-hover {
+    background-color: var(--cat-color-secondary-hover);
+  }
+  .cat-bg-surface {
+    background-color: var(--cat-color-surface);
+  }
+  .cat-bg-surface-hover {
+    background-color: var(--cat-color-surface-hover);
+  }
+  .cat-bg-background {
+    background-color: var(--cat-color-background);
+  }
+  .cat-text-on-primary {
+    color: var(--cat-color-on-primary);
+  }
+  .cat-text-on-secondary {
+    color: var(--cat-color-on-secondary);
+  }
+  .cat-text-on-success {
+    color: var(--cat-color-on-success);
+  }
+  .cat-text-on-danger {
+    color: var(--cat-color-on-danger);
+  }
+  .cat-text-on-warning {
+    color: var(--cat-color-on-warning);
+  }
+  .cat-text-on-info {
+    color: var(--cat-color-on-info);
+  }
+  .cat-text-default {
+    color: var(--cat-color-text);
+  }
+  .cat-text-link {
+    color: var(--cat-color-link);
+  }
+  .cat-border-primary {
+    border-color: var(--cat-color-primary);
+  }
+  .cat-border-secondary {
+    border-color: var(--cat-color-secondary);
+  }
+  .cat-border-success {
+    border-color: var(--cat-color-on-success);
+  }
+  .cat-border-danger {
+    border-color: var(--cat-color-on-danger);
+  }
+  .cat-border-warning {
+    border-color: var(--cat-color-on-warning);
+  }
+  .cat-border-info {
+    border-color: var(--cat-color-on-info);
+  }
+  .cat-border-default {
+    border-color: var(--cat-color-border);
+  }
+  .cat-border-outline {
+    border-color: var(--cat-color-outline);
+  }
+}
+
 /* src/css/utilities/index.css */
 @layer cat-utilities;
 
@@ -2960,5 +3057,789 @@
     .xl\:cat-w-fit {
       width: fit-content;
     }
+  }
+}
+@layer cat-utilities {
+  @media (hover: hover) {
+    .hover\:cat-shadow-xs:hover:where(:not(:disabled, [aria-disabled=true])) {
+      box-shadow: var(--cat-box-shadow-xs);
+    }
+    .hover\:cat-shadow-sm:hover:where(:not(:disabled, [aria-disabled=true])) {
+      box-shadow: var(--cat-box-shadow-sm);
+    }
+    .hover\:cat-shadow-md:hover:where(:not(:disabled, [aria-disabled=true])) {
+      box-shadow: var(--cat-box-shadow-md);
+    }
+    .hover\:cat-shadow-lg:hover:where(:not(:disabled, [aria-disabled=true])) {
+      box-shadow: var(--cat-box-shadow-lg);
+    }
+    .hover\:cat-shadow-xl:hover:where(:not(:disabled, [aria-disabled=true])) {
+      box-shadow: var(--cat-box-shadow-xl);
+    }
+    .hover\:cat-shadow-none:hover:where(:not(:disabled, [aria-disabled=true])) {
+      box-shadow: none;
+    }
+    .hover\:cat-border:hover:where(:not(:disabled, [aria-disabled=true])) {
+      border: var(--cat-border-width) solid var(--cat-color-border, currentcolor);
+    }
+    .hover\:cat-border-0:hover:where(:not(:disabled, [aria-disabled=true])) {
+      border: 0;
+    }
+    .hover\:cat-rounded-none:hover:where(:not(:disabled, [aria-disabled=true])) {
+      border-radius: 0;
+    }
+    .hover\:cat-rounded-sm:hover:where(:not(:disabled, [aria-disabled=true])) {
+      border-radius: var(--cat-border-radius-sm);
+    }
+    .hover\:cat-rounded-md:hover:where(:not(:disabled, [aria-disabled=true])) {
+      border-radius: var(--cat-border-radius-md);
+    }
+    .hover\:cat-rounded-lg:hover:where(:not(:disabled, [aria-disabled=true])) {
+      border-radius: var(--cat-border-radius-lg);
+    }
+    .hover\:cat-rounded-full:hover:where(:not(:disabled, [aria-disabled=true])) {
+      border-radius: 9999px;
+    }
+    .hover\:cat-cursor-auto:hover:where(:not(:disabled, [aria-disabled=true])) {
+      cursor: auto;
+    }
+    .hover\:cat-cursor-default:hover:where(:not(:disabled, [aria-disabled=true])) {
+      cursor: default;
+    }
+    .hover\:cat-cursor-pointer:hover:where(:not(:disabled, [aria-disabled=true])) {
+      cursor: pointer;
+    }
+    .hover\:cat-cursor-wait:hover:where(:not(:disabled, [aria-disabled=true])) {
+      cursor: wait;
+    }
+    .hover\:cat-cursor-text:hover:where(:not(:disabled, [aria-disabled=true])) {
+      cursor: text;
+    }
+    .hover\:cat-cursor-not-allowed:hover:where(:not(:disabled, [aria-disabled=true])) {
+      cursor: not-allowed;
+    }
+    .hover\:cat-cursor-grab:hover:where(:not(:disabled, [aria-disabled=true])) {
+      cursor: grab;
+    }
+    .hover\:cat-cursor-grabbing:hover:where(:not(:disabled, [aria-disabled=true])) {
+      cursor: grabbing;
+    }
+    .hover\:cat-cursor-help:hover:where(:not(:disabled, [aria-disabled=true])) {
+      cursor: help;
+    }
+    .hover\:cat-opacity-50:hover:where(:not(:disabled, [aria-disabled=true])) {
+      opacity: 0.5;
+    }
+    .hover\:cat-opacity-75:hover:where(:not(:disabled, [aria-disabled=true])) {
+      opacity: 0.75;
+    }
+    .hover\:cat-opacity-100:hover:where(:not(:disabled, [aria-disabled=true])) {
+      opacity: 1;
+    }
+    .hover\:cat-bg-primary:hover:where(:not(:disabled, [aria-disabled=true])) {
+      background-color: var(--cat-color-primary);
+    }
+    .hover\:cat-bg-secondary:hover:where(:not(:disabled, [aria-disabled=true])) {
+      background-color: var(--cat-color-secondary);
+    }
+    .hover\:cat-bg-success:hover:where(:not(:disabled, [aria-disabled=true])) {
+      background-color: var(--cat-color-success);
+    }
+    .hover\:cat-bg-danger:hover:where(:not(:disabled, [aria-disabled=true])) {
+      background-color: var(--cat-color-danger);
+    }
+    .hover\:cat-bg-warning:hover:where(:not(:disabled, [aria-disabled=true])) {
+      background-color: var(--cat-color-warning);
+    }
+    .hover\:cat-bg-info:hover:where(:not(:disabled, [aria-disabled=true])) {
+      background-color: var(--cat-color-info);
+    }
+    .hover\:cat-bg-primary-hover:hover:where(:not(:disabled, [aria-disabled=true])) {
+      background-color: var(--cat-color-primary-hover);
+    }
+    .hover\:cat-bg-secondary-hover:hover:where(:not(:disabled, [aria-disabled=true])) {
+      background-color: var(--cat-color-secondary-hover);
+    }
+    .hover\:cat-bg-surface:hover:where(:not(:disabled, [aria-disabled=true])) {
+      background-color: var(--cat-color-surface);
+    }
+    .hover\:cat-bg-surface-hover:hover:where(:not(:disabled, [aria-disabled=true])) {
+      background-color: var(--cat-color-surface-hover);
+    }
+    .hover\:cat-bg-background:hover:where(:not(:disabled, [aria-disabled=true])) {
+      background-color: var(--cat-color-background);
+    }
+    .hover\:cat-text-on-primary:hover:where(:not(:disabled, [aria-disabled=true])) {
+      color: var(--cat-color-on-primary);
+    }
+    .hover\:cat-text-on-secondary:hover:where(:not(:disabled, [aria-disabled=true])) {
+      color: var(--cat-color-on-secondary);
+    }
+    .hover\:cat-text-on-success:hover:where(:not(:disabled, [aria-disabled=true])) {
+      color: var(--cat-color-on-success);
+    }
+    .hover\:cat-text-on-danger:hover:where(:not(:disabled, [aria-disabled=true])) {
+      color: var(--cat-color-on-danger);
+    }
+    .hover\:cat-text-on-warning:hover:where(:not(:disabled, [aria-disabled=true])) {
+      color: var(--cat-color-on-warning);
+    }
+    .hover\:cat-text-on-info:hover:where(:not(:disabled, [aria-disabled=true])) {
+      color: var(--cat-color-on-info);
+    }
+    .hover\:cat-text-default:hover:where(:not(:disabled, [aria-disabled=true])) {
+      color: var(--cat-color-text);
+    }
+    .hover\:cat-text-link:hover:where(:not(:disabled, [aria-disabled=true])) {
+      color: var(--cat-color-link);
+    }
+    .hover\:cat-border-primary:hover:where(:not(:disabled, [aria-disabled=true])) {
+      border-color: var(--cat-color-primary);
+    }
+    .hover\:cat-border-secondary:hover:where(:not(:disabled, [aria-disabled=true])) {
+      border-color: var(--cat-color-secondary);
+    }
+    .hover\:cat-border-success:hover:where(:not(:disabled, [aria-disabled=true])) {
+      border-color: var(--cat-color-on-success);
+    }
+    .hover\:cat-border-danger:hover:where(:not(:disabled, [aria-disabled=true])) {
+      border-color: var(--cat-color-on-danger);
+    }
+    .hover\:cat-border-warning:hover:where(:not(:disabled, [aria-disabled=true])) {
+      border-color: var(--cat-color-on-warning);
+    }
+    .hover\:cat-border-info:hover:where(:not(:disabled, [aria-disabled=true])) {
+      border-color: var(--cat-color-on-info);
+    }
+    .hover\:cat-border-default:hover:where(:not(:disabled, [aria-disabled=true])) {
+      border-color: var(--cat-color-border);
+    }
+    .hover\:cat-border-outline:hover:where(:not(:disabled, [aria-disabled=true])) {
+      border-color: var(--cat-color-outline);
+    }
+  }
+  .focus\:cat-shadow-xs:focus:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: var(--cat-box-shadow-xs);
+  }
+  .focus\:cat-shadow-sm:focus:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: var(--cat-box-shadow-sm);
+  }
+  .focus\:cat-shadow-md:focus:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: var(--cat-box-shadow-md);
+  }
+  .focus\:cat-shadow-lg:focus:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: var(--cat-box-shadow-lg);
+  }
+  .focus\:cat-shadow-xl:focus:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: var(--cat-box-shadow-xl);
+  }
+  .focus\:cat-shadow-none:focus:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: none;
+  }
+  .focus\:cat-border:focus:where(:not(:disabled, [aria-disabled=true])) {
+    border: var(--cat-border-width) solid var(--cat-color-border, currentcolor);
+  }
+  .focus\:cat-border-0:focus:where(:not(:disabled, [aria-disabled=true])) {
+    border: 0;
+  }
+  .focus\:cat-rounded-none:focus:where(:not(:disabled, [aria-disabled=true])) {
+    border-radius: 0;
+  }
+  .focus\:cat-rounded-sm:focus:where(:not(:disabled, [aria-disabled=true])) {
+    border-radius: var(--cat-border-radius-sm);
+  }
+  .focus\:cat-rounded-md:focus:where(:not(:disabled, [aria-disabled=true])) {
+    border-radius: var(--cat-border-radius-md);
+  }
+  .focus\:cat-rounded-lg:focus:where(:not(:disabled, [aria-disabled=true])) {
+    border-radius: var(--cat-border-radius-lg);
+  }
+  .focus\:cat-rounded-full:focus:where(:not(:disabled, [aria-disabled=true])) {
+    border-radius: 9999px;
+  }
+  .focus\:cat-cursor-auto:focus:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: auto;
+  }
+  .focus\:cat-cursor-default:focus:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: default;
+  }
+  .focus\:cat-cursor-pointer:focus:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: pointer;
+  }
+  .focus\:cat-cursor-wait:focus:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: wait;
+  }
+  .focus\:cat-cursor-text:focus:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: text;
+  }
+  .focus\:cat-cursor-not-allowed:focus:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: not-allowed;
+  }
+  .focus\:cat-cursor-grab:focus:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: grab;
+  }
+  .focus\:cat-cursor-grabbing:focus:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: grabbing;
+  }
+  .focus\:cat-cursor-help:focus:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: help;
+  }
+  .focus\:cat-opacity-50:focus:where(:not(:disabled, [aria-disabled=true])) {
+    opacity: 0.5;
+  }
+  .focus\:cat-opacity-75:focus:where(:not(:disabled, [aria-disabled=true])) {
+    opacity: 0.75;
+  }
+  .focus\:cat-opacity-100:focus:where(:not(:disabled, [aria-disabled=true])) {
+    opacity: 1;
+  }
+  .focus\:cat-bg-primary:focus:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-primary);
+  }
+  .focus\:cat-bg-secondary:focus:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-secondary);
+  }
+  .focus\:cat-bg-success:focus:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-success);
+  }
+  .focus\:cat-bg-danger:focus:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-danger);
+  }
+  .focus\:cat-bg-warning:focus:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-warning);
+  }
+  .focus\:cat-bg-info:focus:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-info);
+  }
+  .focus\:cat-bg-primary-hover:focus:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-primary-hover);
+  }
+  .focus\:cat-bg-secondary-hover:focus:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-secondary-hover);
+  }
+  .focus\:cat-bg-surface:focus:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-surface);
+  }
+  .focus\:cat-bg-surface-hover:focus:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-surface-hover);
+  }
+  .focus\:cat-bg-background:focus:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-background);
+  }
+  .focus\:cat-text-on-primary:focus:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-primary);
+  }
+  .focus\:cat-text-on-secondary:focus:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-secondary);
+  }
+  .focus\:cat-text-on-success:focus:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-success);
+  }
+  .focus\:cat-text-on-danger:focus:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-danger);
+  }
+  .focus\:cat-text-on-warning:focus:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-warning);
+  }
+  .focus\:cat-text-on-info:focus:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-info);
+  }
+  .focus\:cat-text-default:focus:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-text);
+  }
+  .focus\:cat-text-link:focus:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-link);
+  }
+  .focus\:cat-border-primary:focus:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-primary);
+  }
+  .focus\:cat-border-secondary:focus:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-secondary);
+  }
+  .focus\:cat-border-success:focus:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-on-success);
+  }
+  .focus\:cat-border-danger:focus:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-on-danger);
+  }
+  .focus\:cat-border-warning:focus:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-on-warning);
+  }
+  .focus\:cat-border-info:focus:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-on-info);
+  }
+  .focus\:cat-border-default:focus:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-border);
+  }
+  .focus\:cat-border-outline:focus:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-outline);
+  }
+  .focus-visible\:cat-shadow-xs:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: var(--cat-box-shadow-xs);
+  }
+  .focus-visible\:cat-shadow-sm:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: var(--cat-box-shadow-sm);
+  }
+  .focus-visible\:cat-shadow-md:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: var(--cat-box-shadow-md);
+  }
+  .focus-visible\:cat-shadow-lg:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: var(--cat-box-shadow-lg);
+  }
+  .focus-visible\:cat-shadow-xl:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: var(--cat-box-shadow-xl);
+  }
+  .focus-visible\:cat-shadow-none:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: none;
+  }
+  .focus-visible\:cat-border:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    border: var(--cat-border-width) solid var(--cat-color-border, currentcolor);
+  }
+  .focus-visible\:cat-border-0:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    border: 0;
+  }
+  .focus-visible\:cat-rounded-none:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    border-radius: 0;
+  }
+  .focus-visible\:cat-rounded-sm:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    border-radius: var(--cat-border-radius-sm);
+  }
+  .focus-visible\:cat-rounded-md:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    border-radius: var(--cat-border-radius-md);
+  }
+  .focus-visible\:cat-rounded-lg:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    border-radius: var(--cat-border-radius-lg);
+  }
+  .focus-visible\:cat-rounded-full:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    border-radius: 9999px;
+  }
+  .focus-visible\:cat-cursor-auto:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: auto;
+  }
+  .focus-visible\:cat-cursor-default:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: default;
+  }
+  .focus-visible\:cat-cursor-pointer:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: pointer;
+  }
+  .focus-visible\:cat-cursor-wait:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: wait;
+  }
+  .focus-visible\:cat-cursor-text:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: text;
+  }
+  .focus-visible\:cat-cursor-not-allowed:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: not-allowed;
+  }
+  .focus-visible\:cat-cursor-grab:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: grab;
+  }
+  .focus-visible\:cat-cursor-grabbing:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: grabbing;
+  }
+  .focus-visible\:cat-cursor-help:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: help;
+  }
+  .focus-visible\:cat-opacity-50:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    opacity: 0.5;
+  }
+  .focus-visible\:cat-opacity-75:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    opacity: 0.75;
+  }
+  .focus-visible\:cat-opacity-100:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    opacity: 1;
+  }
+  .focus-visible\:cat-bg-primary:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-primary);
+  }
+  .focus-visible\:cat-bg-secondary:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-secondary);
+  }
+  .focus-visible\:cat-bg-success:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-success);
+  }
+  .focus-visible\:cat-bg-danger:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-danger);
+  }
+  .focus-visible\:cat-bg-warning:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-warning);
+  }
+  .focus-visible\:cat-bg-info:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-info);
+  }
+  .focus-visible\:cat-bg-primary-hover:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-primary-hover);
+  }
+  .focus-visible\:cat-bg-secondary-hover:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-secondary-hover);
+  }
+  .focus-visible\:cat-bg-surface:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-surface);
+  }
+  .focus-visible\:cat-bg-surface-hover:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-surface-hover);
+  }
+  .focus-visible\:cat-bg-background:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-background);
+  }
+  .focus-visible\:cat-text-on-primary:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-primary);
+  }
+  .focus-visible\:cat-text-on-secondary:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-secondary);
+  }
+  .focus-visible\:cat-text-on-success:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-success);
+  }
+  .focus-visible\:cat-text-on-danger:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-danger);
+  }
+  .focus-visible\:cat-text-on-warning:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-warning);
+  }
+  .focus-visible\:cat-text-on-info:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-info);
+  }
+  .focus-visible\:cat-text-default:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-text);
+  }
+  .focus-visible\:cat-text-link:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-link);
+  }
+  .focus-visible\:cat-border-primary:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-primary);
+  }
+  .focus-visible\:cat-border-secondary:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-secondary);
+  }
+  .focus-visible\:cat-border-success:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-on-success);
+  }
+  .focus-visible\:cat-border-danger:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-on-danger);
+  }
+  .focus-visible\:cat-border-warning:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-on-warning);
+  }
+  .focus-visible\:cat-border-info:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-on-info);
+  }
+  .focus-visible\:cat-border-default:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-border);
+  }
+  .focus-visible\:cat-border-outline:focus-visible:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-outline);
+  }
+  .active\:cat-shadow-xs:active:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: var(--cat-box-shadow-xs);
+  }
+  .active\:cat-shadow-sm:active:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: var(--cat-box-shadow-sm);
+  }
+  .active\:cat-shadow-md:active:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: var(--cat-box-shadow-md);
+  }
+  .active\:cat-shadow-lg:active:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: var(--cat-box-shadow-lg);
+  }
+  .active\:cat-shadow-xl:active:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: var(--cat-box-shadow-xl);
+  }
+  .active\:cat-shadow-none:active:where(:not(:disabled, [aria-disabled=true])) {
+    box-shadow: none;
+  }
+  .active\:cat-border:active:where(:not(:disabled, [aria-disabled=true])) {
+    border: var(--cat-border-width) solid var(--cat-color-border, currentcolor);
+  }
+  .active\:cat-border-0:active:where(:not(:disabled, [aria-disabled=true])) {
+    border: 0;
+  }
+  .active\:cat-rounded-none:active:where(:not(:disabled, [aria-disabled=true])) {
+    border-radius: 0;
+  }
+  .active\:cat-rounded-sm:active:where(:not(:disabled, [aria-disabled=true])) {
+    border-radius: var(--cat-border-radius-sm);
+  }
+  .active\:cat-rounded-md:active:where(:not(:disabled, [aria-disabled=true])) {
+    border-radius: var(--cat-border-radius-md);
+  }
+  .active\:cat-rounded-lg:active:where(:not(:disabled, [aria-disabled=true])) {
+    border-radius: var(--cat-border-radius-lg);
+  }
+  .active\:cat-rounded-full:active:where(:not(:disabled, [aria-disabled=true])) {
+    border-radius: 9999px;
+  }
+  .active\:cat-cursor-auto:active:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: auto;
+  }
+  .active\:cat-cursor-default:active:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: default;
+  }
+  .active\:cat-cursor-pointer:active:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: pointer;
+  }
+  .active\:cat-cursor-wait:active:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: wait;
+  }
+  .active\:cat-cursor-text:active:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: text;
+  }
+  .active\:cat-cursor-not-allowed:active:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: not-allowed;
+  }
+  .active\:cat-cursor-grab:active:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: grab;
+  }
+  .active\:cat-cursor-grabbing:active:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: grabbing;
+  }
+  .active\:cat-cursor-help:active:where(:not(:disabled, [aria-disabled=true])) {
+    cursor: help;
+  }
+  .active\:cat-opacity-50:active:where(:not(:disabled, [aria-disabled=true])) {
+    opacity: 0.5;
+  }
+  .active\:cat-opacity-75:active:where(:not(:disabled, [aria-disabled=true])) {
+    opacity: 0.75;
+  }
+  .active\:cat-opacity-100:active:where(:not(:disabled, [aria-disabled=true])) {
+    opacity: 1;
+  }
+  .active\:cat-bg-primary:active:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-primary);
+  }
+  .active\:cat-bg-secondary:active:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-secondary);
+  }
+  .active\:cat-bg-success:active:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-success);
+  }
+  .active\:cat-bg-danger:active:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-danger);
+  }
+  .active\:cat-bg-warning:active:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-warning);
+  }
+  .active\:cat-bg-info:active:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-info);
+  }
+  .active\:cat-bg-primary-hover:active:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-primary-hover);
+  }
+  .active\:cat-bg-secondary-hover:active:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-secondary-hover);
+  }
+  .active\:cat-bg-surface:active:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-surface);
+  }
+  .active\:cat-bg-surface-hover:active:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-surface-hover);
+  }
+  .active\:cat-bg-background:active:where(:not(:disabled, [aria-disabled=true])) {
+    background-color: var(--cat-color-background);
+  }
+  .active\:cat-text-on-primary:active:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-primary);
+  }
+  .active\:cat-text-on-secondary:active:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-secondary);
+  }
+  .active\:cat-text-on-success:active:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-success);
+  }
+  .active\:cat-text-on-danger:active:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-danger);
+  }
+  .active\:cat-text-on-warning:active:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-warning);
+  }
+  .active\:cat-text-on-info:active:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-on-info);
+  }
+  .active\:cat-text-default:active:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-text);
+  }
+  .active\:cat-text-link:active:where(:not(:disabled, [aria-disabled=true])) {
+    color: var(--cat-color-link);
+  }
+  .active\:cat-border-primary:active:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-primary);
+  }
+  .active\:cat-border-secondary:active:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-secondary);
+  }
+  .active\:cat-border-success:active:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-on-success);
+  }
+  .active\:cat-border-danger:active:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-on-danger);
+  }
+  .active\:cat-border-warning:active:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-on-warning);
+  }
+  .active\:cat-border-info:active:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-on-info);
+  }
+  .active\:cat-border-default:active:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-border);
+  }
+  .active\:cat-border-outline:active:where(:not(:disabled, [aria-disabled=true])) {
+    border-color: var(--cat-color-outline);
+  }
+  .disabled\:cat-shadow-xs:disabled {
+    box-shadow: var(--cat-box-shadow-xs);
+  }
+  .disabled\:cat-shadow-sm:disabled {
+    box-shadow: var(--cat-box-shadow-sm);
+  }
+  .disabled\:cat-shadow-md:disabled {
+    box-shadow: var(--cat-box-shadow-md);
+  }
+  .disabled\:cat-shadow-lg:disabled {
+    box-shadow: var(--cat-box-shadow-lg);
+  }
+  .disabled\:cat-shadow-xl:disabled {
+    box-shadow: var(--cat-box-shadow-xl);
+  }
+  .disabled\:cat-shadow-none:disabled {
+    box-shadow: none;
+  }
+  .disabled\:cat-border:disabled {
+    border: var(--cat-border-width) solid var(--cat-color-border, currentcolor);
+  }
+  .disabled\:cat-border-0:disabled {
+    border: 0;
+  }
+  .disabled\:cat-rounded-none:disabled {
+    border-radius: 0;
+  }
+  .disabled\:cat-rounded-sm:disabled {
+    border-radius: var(--cat-border-radius-sm);
+  }
+  .disabled\:cat-rounded-md:disabled {
+    border-radius: var(--cat-border-radius-md);
+  }
+  .disabled\:cat-rounded-lg:disabled {
+    border-radius: var(--cat-border-radius-lg);
+  }
+  .disabled\:cat-rounded-full:disabled {
+    border-radius: 9999px;
+  }
+  .disabled\:cat-cursor-auto:disabled {
+    cursor: auto;
+  }
+  .disabled\:cat-cursor-default:disabled {
+    cursor: default;
+  }
+  .disabled\:cat-cursor-pointer:disabled {
+    cursor: pointer;
+  }
+  .disabled\:cat-cursor-wait:disabled {
+    cursor: wait;
+  }
+  .disabled\:cat-cursor-text:disabled {
+    cursor: text;
+  }
+  .disabled\:cat-cursor-not-allowed:disabled {
+    cursor: not-allowed;
+  }
+  .disabled\:cat-cursor-grab:disabled {
+    cursor: grab;
+  }
+  .disabled\:cat-cursor-grabbing:disabled {
+    cursor: grabbing;
+  }
+  .disabled\:cat-cursor-help:disabled {
+    cursor: help;
+  }
+  .disabled\:cat-opacity-50:disabled {
+    opacity: 0.5;
+  }
+  .disabled\:cat-opacity-75:disabled {
+    opacity: 0.75;
+  }
+  .disabled\:cat-opacity-100:disabled {
+    opacity: 1;
+  }
+  .disabled\:cat-bg-primary:disabled {
+    background-color: var(--cat-color-primary);
+  }
+  .disabled\:cat-bg-secondary:disabled {
+    background-color: var(--cat-color-secondary);
+  }
+  .disabled\:cat-bg-success:disabled {
+    background-color: var(--cat-color-success);
+  }
+  .disabled\:cat-bg-danger:disabled {
+    background-color: var(--cat-color-danger);
+  }
+  .disabled\:cat-bg-warning:disabled {
+    background-color: var(--cat-color-warning);
+  }
+  .disabled\:cat-bg-info:disabled {
+    background-color: var(--cat-color-info);
+  }
+  .disabled\:cat-bg-primary-hover:disabled {
+    background-color: var(--cat-color-primary-hover);
+  }
+  .disabled\:cat-bg-secondary-hover:disabled {
+    background-color: var(--cat-color-secondary-hover);
+  }
+  .disabled\:cat-bg-surface:disabled {
+    background-color: var(--cat-color-surface);
+  }
+  .disabled\:cat-bg-surface-hover:disabled {
+    background-color: var(--cat-color-surface-hover);
+  }
+  .disabled\:cat-bg-background:disabled {
+    background-color: var(--cat-color-background);
+  }
+  .disabled\:cat-text-on-primary:disabled {
+    color: var(--cat-color-on-primary);
+  }
+  .disabled\:cat-text-on-secondary:disabled {
+    color: var(--cat-color-on-secondary);
+  }
+  .disabled\:cat-text-on-success:disabled {
+    color: var(--cat-color-on-success);
+  }
+  .disabled\:cat-text-on-danger:disabled {
+    color: var(--cat-color-on-danger);
+  }
+  .disabled\:cat-text-on-warning:disabled {
+    color: var(--cat-color-on-warning);
+  }
+  .disabled\:cat-text-on-info:disabled {
+    color: var(--cat-color-on-info);
+  }
+  .disabled\:cat-text-default:disabled {
+    color: var(--cat-color-text);
+  }
+  .disabled\:cat-text-link:disabled {
+    color: var(--cat-color-link);
+  }
+  .disabled\:cat-border-primary:disabled {
+    border-color: var(--cat-color-primary);
+  }
+  .disabled\:cat-border-secondary:disabled {
+    border-color: var(--cat-color-secondary);
+  }
+  .disabled\:cat-border-success:disabled {
+    border-color: var(--cat-color-on-success);
+  }
+  .disabled\:cat-border-danger:disabled {
+    border-color: var(--cat-color-on-danger);
+  }
+  .disabled\:cat-border-warning:disabled {
+    border-color: var(--cat-color-on-warning);
+  }
+  .disabled\:cat-border-info:disabled {
+    border-color: var(--cat-color-on-info);
+  }
+  .disabled\:cat-border-default:disabled {
+    border-color: var(--cat-color-border);
+  }
+  .disabled\:cat-border-outline:disabled {
+    border-color: var(--cat-color-outline);
   }
 }

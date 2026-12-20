@@ -1,0 +1,246 @@
+<!doctype html>
+<!-- Generated from docs-src by npm run docs:build -->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Estados interactivos · CatCSS</title>
+
+    <script src="preferences.js"></script>
+    <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="en" href="states.html" />
+    <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+
+    <script defer src="guide.js"></script>
+    <script defer src="search-index.js"></script>
+    <script defer src="explore.js"></script>
+    <script defer src="states.js"></script>
+  </head>
+  <body>
+    <a class="skip-guide" href="#content">Saltar al contenido</a>
+    <header>
+      <nav aria-label="Idioma">
+        <picture
+          ><source
+            media="(prefers-color-scheme: dark)"
+            srcset="../branding/logos/catcss-dark.svg" />
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128"
+        /></picture>
+        <a lang="en" href="states.html">English</a> <b>Español</b>
+      </nav>
+    </header>
+    <div class="guide-layout">
+      <nav class="guide-nav" aria-label="Documentación">
+        <button hidden aria-expanded="false" aria-controls="guide-links" type="button">
+          Índice de la guía
+        </button>
+        <div id="guide-links">
+          <details data-group="intro">
+            <summary>Introducción</summary>
+            <a href="es.html">Inicio</a><a href="choose-es.html">Por qué CatCSS</a
+            ><a href="start-es.html">Primeros pasos</a>
+          </details>
+          <details data-group="design">
+            <summary>Sistema de diseño</summary>
+            <a href="foundations-es.html">Vista general</a
+            ><a href="palette-es.html">Paleta de colores</a
+            ><a href="semantic-es.html">Colores semánticos</a
+            ><a href="typography-es.html">Tipografía</a
+            ><a href="spacing-es.html">Escala de espaciado</a
+            ><a href="borders-es.html">Bordes y radios</a><a href="shadows-es.html">Elevación</a
+            ><a href="themes-es.html">Temas</a>
+          </details>
+          <details data-group="layout">
+            <summary>Distribución</summary>
+            <a href="responsive-es.html">Utilidades responsive</a><a href="grid-es.html">Grid</a
+            ><a href="display-es.html">Display</a><a href="flex-es.html">Flexbox</a
+            ><a href="position-es.html">Posicionamiento</a
+            ><a href="overflow-es.html">Desbordamiento</a
+            ><a href="visibility-es.html">Visibilidad</a>
+          </details>
+          <details data-group="utilities" open>
+            <summary>Utilidades</summary>
+            <a href="colors-es.html">Utilidades de color</a><a href="margin-es.html">Margen</a
+            ><a href="padding-es.html">Relleno</a><a href="gap-es.html">Separación</a
+            ><a href="width-es.html">Ancho</a><a href="height-es.html">Alto</a
+            ><a href="font-size-es.html">Tamaño de letra</a
+            ><a href="font-weight-es.html">Peso de letra</a
+            ><a href="text-align-es.html">Alineación de texto</a
+            ><a href="text-style-es.html">Fuente e interlineado</a><a href="border-es.html">Borde</a
+            ><a href="radius-es.html">Radio de borde</a><a href="box-shadow-es.html">Sombras</a
+            ><a href="opacity-es.html">Opacidad</a
+            ><a aria-current="page" href="states-es.html">Estados interactivos</a
+            ><a href="interaction-es.html">Cursor</a><a href="select-es.html">Selección de texto</a
+            ><a href="pointer-es.html">Eventos del puntero</a
+            ><a href="scroll-es.html">Desplazamiento</a>
+          </details>
+          <details data-group="movement">
+            <summary>Movimiento</summary>
+            <a href="motion-es.html">Transiciones</a><a href="animation-es.html">Animaciones</a
+            ><a href="reduced-motion-es.html">Movimiento reducido</a>
+          </details>
+          <details data-group="components">
+            <summary>Componentes</summary>
+            <a href="buttons-es.html">Botones</a><a href="cards-es.html">Tarjetas</a
+            ><a href="forms-es.html">Formularios</a><a href="alerts-es.html">Alertas</a
+            ><a href="badges-es.html">Insignias</a><a href="lists-es.html">Listas</a
+            ><a href="navbar-es.html">Barra de navegación</a
+            ><a href="breadcrumbs-es.html">Migas de pan</a><a href="accordion-es.html">Acordeón</a
+            ><a href="tabs-es.html">Pestañas</a><a href="modal-es.html">Modales</a
+            ><a href="tooltip-es.html">Ayudas emergentes</a
+            ><a href="spinner-es.html">Indicadores de carga</a>
+          </details>
+          <details data-group="access">
+            <summary>Accesibilidad</summary>
+            <a href="keyboard-es.html">Teclado y foco</a><a href="contrast-es.html">Contraste</a
+            ><a href="screen-readers-es.html">Lectores de pantalla</a>
+          </details>
+          <details data-group="resources">
+            <summary>Recursos</summary>
+            <a href="examples-es.html">Ejemplos</a><a href="brand-es.html">Marca</a>
+          </details>
+        </div>
+      </nav>
+      <main tabindex="-1" id="content">
+        <div class="guide-trail">
+          <a href="es.html">Inicio</a> / Utilidades / Estados interactivos
+        </div>
+        <h1>Estados interactivos</h1>
+        <p>
+          Define el aspecto habitual con una clase base. Añade un prefijo para cambiar una propiedad
+          mientras el control tenga el foco, se pulse, esté deshabilitado o tenga el puntero encima.
+        </p>
+        <section id="demo">
+          <h2>Prueba el botón</h2>
+          <p>
+            Pasa el puntero por el botón y mantenlo pulsado. Prueba también con Tab y Espacio. La
+            sombra crece al pasar el puntero, las esquinas se redondean al recibir el foco con
+            teclado y la sombra desaparece durante la pulsación.
+          </p>
+          <label><input id="toggle-disabled" type="checkbox" /> Deshabilitar el botón</label>
+          <p class="cat-p-md">
+            <button
+              id="state-preview"
+              type="button"
+              class="btn cat-border cat-shadow-xs hover:cat-shadow-lg focus-visible:cat-rounded-full active:cat-shadow-none disabled:cat-cursor-not-allowed disabled:cat-shadow-none"
+            >
+              Mantén pulsado
+            </button>
+          </p>
+          <pre
+            tabindex="0"
+          ><code id="state-markup">&lt;button class="hover:cat-shadow-lg"&gt;…&lt;/button&gt;</code></pre>
+        </section>
+        <section id="lookup-state">
+          <h2>Construye una clase</h2>
+          <p>
+            Combina un estado y una utilidad para copiar la clase a tu HTML. Esta consulta mantiene
+            intacto el botón anterior.
+          </p>
+          <p>
+            <label for="variant-state">Estado</label>
+            <select id="variant-state">
+              <option>hover</option>
+              <option>focus</option>
+              <option>focus-visible</option>
+              <option>active</option>
+              <option>disabled</option>
+            </select>
+          </p>
+          <p>
+            <label for="variant-utility">Utilidad</label>
+            <select id="variant-utility">
+              <option>cat-shadow-xs</option>
+              <option>cat-shadow-sm</option>
+              <option>cat-shadow-md</option>
+              <option>cat-shadow-lg</option>
+              <option>cat-shadow-xl</option>
+              <option>cat-shadow-none</option>
+              <option>cat-border</option>
+              <option>cat-border-0</option>
+              <option>cat-rounded-none</option>
+              <option>cat-rounded-sm</option>
+              <option>cat-rounded-md</option>
+              <option>cat-rounded-lg</option>
+              <option>cat-rounded-full</option>
+              <option>cat-cursor-auto</option>
+              <option>cat-cursor-default</option>
+              <option>cat-cursor-pointer</option>
+              <option>cat-cursor-wait</option>
+              <option>cat-cursor-text</option>
+              <option>cat-cursor-not-allowed</option>
+              <option>cat-cursor-grab</option>
+              <option>cat-cursor-grabbing</option>
+              <option>cat-cursor-help</option>
+              <option>cat-opacity-50</option>
+              <option>cat-opacity-75</option>
+              <option>cat-opacity-100</option>
+              <option>cat-bg-primary</option>
+              <option>cat-bg-secondary</option>
+              <option>cat-bg-success</option>
+              <option>cat-bg-danger</option>
+              <option>cat-bg-warning</option>
+              <option>cat-bg-info</option>
+              <option>cat-bg-primary-hover</option>
+              <option>cat-bg-secondary-hover</option>
+              <option>cat-bg-surface</option>
+              <option>cat-bg-surface-hover</option>
+              <option>cat-bg-background</option>
+              <option>cat-text-on-primary</option>
+              <option>cat-text-on-secondary</option>
+              <option>cat-text-on-success</option>
+              <option>cat-text-on-danger</option>
+              <option>cat-text-on-warning</option>
+              <option>cat-text-on-info</option>
+              <option>cat-text-default</option>
+              <option>cat-text-link</option>
+              <option>cat-border-primary</option>
+              <option>cat-border-secondary</option>
+              <option>cat-border-success</option>
+              <option>cat-border-danger</option>
+              <option>cat-border-warning</option>
+              <option>cat-border-info</option>
+              <option>cat-border-default</option>
+              <option>cat-border-outline</option>
+            </select>
+          </p>
+          <pre
+            tabindex="0"
+          ><code aria-live="polite" id="state-result">hover:cat-shadow-lg</code></pre>
+        </section>
+        <section id="keyboard">
+          <h2>Teclado y pantalla táctil</h2>
+          <p>
+            Usa <code>focus:</code> para cualquier foco y <code>focus-visible:</code> cuando el
+            navegador determine que hace falta una señal de foco. Conserva el contorno visible.
+          </p>
+          <p>
+            Solo los dispositivos cuyo método de entrada principal admite pasar el puntero aplican
+            <code>hover:</code>. Mantén las acciones esenciales disponibles en pantallas táctiles.
+          </p>
+          <p>
+            <code>active:</code> solo dura mientras se pulsa. Para deshabilitar un control de
+            formulario usa el atributo HTML <code>disabled</code>. <code>disabled:</code> solo da
+            estilo a controles deshabilitados de forma nativa. Ni el cursor ni aria-disabled por sí
+            solos bloquean los clics.
+          </p>
+          <p>
+            Para una misma propiedad prevalece el último estado aplicable (<code
+              >hover → focus → focus-visible → active → disabled</code
+            >). Usa un prefijo por clase. Estas variantes se incluyen en las compilaciones completa
+            y de utilidades.
+          </p>
+        </section>
+      </main>
+      <aside class="guide-toc">
+        <nav aria-label="En esta página">
+          <strong>En esta página</strong><a href="#demo">Prueba el botón</a
+          ><a href="#lookup-state">Construye una clase</a
+          ><a href="#keyboard">Teclado y pantalla táctil</a>
+        </nav>
+      </aside>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+.cat-bg-primary {
+  background-color: var(--cat-color-primary);
+}
+
+.cat-bg-secondary {
+  background-color: var(--cat-color-secondary);
+}
+
+.cat-bg-success {
+  background-color: var(--cat-color-success);
+}
+
+.cat-bg-danger {
+  background-color: var(--cat-color-danger);
+}
+
+.cat-bg-warning {
+  background-color: var(--cat-color-warning);
+}
+
+.cat-bg-info {
+  background-color: var(--cat-color-info);
+}
+
+.cat-bg-primary-hover {
+  background-color: var(--cat-color-primary-hover);
+}
+
+.cat-bg-secondary-hover {
+  background-color: var(--cat-color-secondary-hover);
+}
+
+.cat-bg-surface {
+  background-color: var(--cat-color-surface);
+}
+
+.cat-bg-surface-hover {
+  background-color: var(--cat-color-surface-hover);
+}
+
+.cat-bg-background {
+  background-color: var(--cat-color-background);
+}
+
+.cat-text-on-primary {
+  color: var(--cat-color-on-primary);
+}
+
+.cat-text-on-secondary {
+  color: var(--cat-color-on-secondary);
+}
+
+.cat-text-on-success {
+  color: var(--cat-color-on-success);
+}
+
+.cat-text-on-danger {
+  color: var(--cat-color-on-danger);
+}
+
+.cat-text-on-warning {
+  color: var(--cat-color-on-warning);
+}
+
+.cat-text-on-info {
+  color: var(--cat-color-on-info);
+}
+
+.cat-text-default {
+  color: var(--cat-color-text);
+}
+
+.cat-text-link {
+  color: var(--cat-color-link);
+}
+
+.cat-border-primary {
+  border-color: var(--cat-color-primary);
+}
+
+.cat-border-secondary {
+  border-color: var(--cat-color-secondary);
+}
+
+.cat-border-success {
+  border-color: var(--cat-color-on-success);
+}
+
+.cat-border-danger {
+  border-color: var(--cat-color-on-danger);
+}
+
+.cat-border-warning {
+  border-color: var(--cat-color-on-warning);
+}
+
+.cat-border-info {
+  border-color: var(--cat-color-on-info);
+}
+
+.cat-border-default {
+  border-color: var(--cat-color-border);
+}
+
+.cat-border-outline {
+  border-color: var(--cat-color-outline);
+}

@@ -1,3 +1,4 @@
+import { stateCSS } from './states.mjs';
 import { responsiveCSS } from './responsive.mjs';
 import { buildDocs } from './docs-build.mjs';
 import { build } from 'esbuild';
@@ -49,7 +50,10 @@ async function buildFile(entry, minify = false) {
   });
 
   if (['catcss', 'catcss-utilities'].includes(entry.output) && entry.type === 'css')
-    await appendFile(outputDirectory + '/' + filename, await responsiveCSS(minify));
+    await appendFile(
+      outputDirectory + '/' + filename,
+      (await responsiveCSS(minify)) + (await stateCSS(minify)),
+    );
   console.log(`  ✓ ${filename}`);
 }
 

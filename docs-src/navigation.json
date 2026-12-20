@@ -122,6 +122,12 @@
     "es": "Utilidades",
     "pages": [
       {
+        "key": "colors",
+        "en": "Color utilities",
+        "es": "Utilidades de color",
+        "scripts": ["colors.js"]
+      },
+      {
         "key": "margin",
         "en": "Margin",
         "es": "Margen"
@@ -186,6 +192,12 @@
         "en": "Opacity",
         "es": "Opacidad",
         "scripts": ["utilities.js"]
+      },
+      {
+        "key": "states",
+        "en": "Interactive states",
+        "es": "Estados interactivos",
+        "scripts": ["states.js"]
       },
       {
         "key": "interaction",

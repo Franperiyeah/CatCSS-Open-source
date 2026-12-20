@@ -1,3 +1,4 @@
+import { states, stateNames } from './states.mjs';
 import { points, names } from './responsive.mjs';
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -26,7 +27,8 @@ const references = {
   display: /^(inline|inline-block|block|flex|inline-flex|hidden)$/,
   flex: /^(flex-|items-|justify-)/,
   visibility: /^(visible|invisible|sr-only)$/,
-  border: /^border/,
+  border: /^border(-0)?$/,
+  colors: /^(bg-|border-[a-z]|text-(on-|default$|link$))/,
   radius: /^rounded-/,
   'font-size': /^text-(xs|sm|base|lg|[2-4]?xl)$/,
   'font-weight': /^text-(medium|semibold|bold)$/,
@@ -83,6 +85,13 @@ function pageHtml(page, lang, classes) {
     other = es ? 'en' : 'es',
     key = page.key;
   let body = read('docs-src/' + lang + '/' + key + '.html');
+  if (key === 'states')
+    body = body
+      .replace('<!-- state-options -->', states.map((v) => '<option>' + v + '</option>').join(''))
+      .replace(
+        '<!-- utility-options -->',
+        stateNames.map((v) => '<option>' + v + '</option>').join(''),
+      );
   if (key === 'responsive')
     body = body
       .replace(

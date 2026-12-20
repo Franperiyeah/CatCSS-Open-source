@@ -6,6 +6,8 @@
 
 @layer cat-tokens, cat-base, cat-themes, cat-layout, cat-components, cat-utilities;
 
+@import url('./tokens/colors.css') layer(cat-tokens);
+@import url('./themes/variables.css') layer(cat-themes);
 @import url('./tokens/borders.css') layer(cat-tokens);
 @import url('./tokens/spacing.css') layer(cat-tokens);
 @import url('./tokens/typography.css') layer(cat-tokens);

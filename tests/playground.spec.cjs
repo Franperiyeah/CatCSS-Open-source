@@ -501,7 +501,7 @@ for (const suffix of ['', '-es']) {
         'href',
         key + suffix + '.html',
       );
-      await expect(page.locator('#guide-links a:not([href^="#"])')).toHaveCount(56);
+      await expect(page.locator('#guide-links a:not([href^="#"])')).toHaveCount(58);
       await expect(page.locator('header a[lang]')).toHaveAttribute(
         'href',
         key + (suffix ? '' : '-es') + '.html',
@@ -843,6 +843,142 @@ test('Responsive guide links, demo and class lookup', async ({ page }) => {
     await expect(page.locator('#lookup-results a').first()).toHaveAttribute(
       'href',
       'responsive' + suffix + '.html',
+    );
+  }
+});
+
+test('Interactive states work across compiled stylesheets', async ({ page }) => {
+  for (const file of ['catcss', 'catcss.min', 'catcss-utilities', 'catcss-utilities.min']) {
+    await page.goto('about:blank');
+    await page.setContent(
+      '<button class="cat-opacity-100 hover:cat-opacity-75 focus:cat-cursor-help focus-visible:cat-rounded-full active:cat-opacity-50 disabled:cat-cursor-not-allowed">Test</button>',
+    );
+    await page.addStyleTag({ path: resolve('dist/' + file + '.css') });
+    const b = page.locator('button');
+    await page.mouse.move(300, 300);
+    await page.keyboard.press('Tab');
+    await expect(b).toBeFocused();
+    await expect(b).toHaveCSS('cursor', 'help');
+    await expect(b).toHaveCSS('border-radius', '9999px');
+    await expect(b).not.toHaveCSS('outline-style', 'none');
+    await b.hover();
+    await expect(b).toHaveCSS('opacity', '0.75');
+    await page.mouse.down();
+    await expect(b).toHaveCSS('opacity', '0.5');
+    await page.mouse.up();
+    await expect(b).toHaveCSS('opacity', '0.75');
+    await b.evaluate((el) => (el.disabled = true));
+    await expect(b).toHaveCSS('cursor', 'not-allowed');
+    await expect(b).toHaveCSS('opacity', '1');
+    await b.evaluate((el) => {
+      el.disabled = false;
+      el.setAttribute('aria-disabled', 'true');
+    });
+    await expect(b).toHaveCSS('opacity', '1');
+  }
+});
+test('Touch does not retain hover styles', async ({ browser }) => {
+  const page = await browser.newPage({
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 375, height: 720 },
+  });
+  try {
+    await page.setContent('<button class="cat-opacity-100 hover:cat-opacity-50">Tap</button>');
+    await page.addStyleTag({ path: resolve('dist/catcss.min.css') });
+    await page.tap('button');
+    await expect(page.locator('button')).toHaveCSS('opacity', '1');
+  } finally {
+    await page.close();
+  }
+});
+test('State guide, class lookup and translated search', async ({ page }) => {
+  for (const suffix of ['', '-es']) {
+    await page.goto(local('docs/states' + suffix + '.html'));
+    await page.check('#toggle-disabled');
+    await expect(page.locator('#state-preview')).toBeDisabled();
+    await expect(page.locator('#state-markup')).toContainText(' disabled');
+    await page.selectOption('#variant-state', 'focus-visible');
+    await page.selectOption('#variant-utility', 'cat-shadow-md');
+    await expect(page.locator('#state-result')).toHaveText('focus-visible:cat-shadow-md');
+    await page.click('#find-doc');
+    await page.fill('#lookup', 'focus-visible:cat-shadow-md');
+    await expect(page.locator('#lookup-results a').first()).toHaveAttribute(
+      'href',
+      'states' + suffix + '.html',
+    );
+  }
+});
+
+test('Color pairs follow both themes in the full and standalone bundles', async ({ page }) => {
+  const pairs = [
+    'primary',
+    'secondary',
+    'success',
+    'danger',
+    'warning',
+    'info',
+    'primary-hover',
+    'secondary-hover',
+    'surface',
+    'surface-hover',
+    'background',
+  ];
+  for (const file of ['catcss', 'catcss.min', 'catcss-utilities', 'catcss-utilities.min']) {
+    await page.goto('about:blank');
+    await page.setContent(
+      pairs
+        .map(
+          (r) =>
+            '<div class="cat-bg-' +
+            r +
+            ' cat-text-' +
+            (/surface|background/.test(r) ? 'default' : 'on-' + r.replace('-hover', '')) +
+            '">Test</div>',
+        )
+        .join('') +
+        '<button class="cat-border cat-border-danger cat-bg-primary cat-text-on-primary hover:cat-bg-primary-hover">OK</button>',
+    );
+    await page.addStyleTag({ path: resolve('dist/' + file + '.css') });
+    for (const theme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme: theme === 'light' ? 'dark' : 'light' });
+      await page.evaluate((t) => (document.documentElement.dataset.catTheme = t), theme);
+      const colors = await page.locator('div').evaluateAll((nodes) =>
+        nodes.map((el) => {
+          const s = getComputedStyle(el);
+          return [s.color, s.backgroundColor];
+        }),
+      );
+      for (const [i, pair] of colors.entries()) {
+        expect(pair[1]).not.toBe('rgba(0, 0, 0, 0)');
+        expect(contrast(pair), file + theme + pairs[i]).toBeGreaterThanOrEqual(4.5);
+      }
+      expect(colors[0][1]).toBe(theme === 'light' ? 'rgb(0, 99, 84)' : 'rgb(56, 217, 188)');
+      const b = page.locator('button');
+      await b.hover();
+      await expect(b).toHaveCSS('background-color', colors[6][1]);
+      await expect(b).toHaveCSS('border-top-color', colors[3][0]);
+      await page.evaluate(() => delete document.documentElement.dataset.catTheme);
+      await expect(page.locator('div').first()).not.toHaveCSS('background-color', colors[0][1]);
+    }
+  }
+});
+test('Color guide updates example, markup and search', async ({ page }) => {
+  for (const suffix of ['', '-es']) {
+    await page.goto(local('docs/colors' + suffix + '.html'));
+    for (const role of ['primary', 'secondary', 'danger', 'warning', 'success', 'info']) {
+      await page.selectOption('#color-role', role);
+      await expect(page.locator('#color-code')).toContainText('cat-text-on-' + role);
+      const pair = await page
+        .locator('#color-example')
+        .evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor]);
+      expect(contrast(pair)).toBeGreaterThanOrEqual(4.5);
+    }
+    await page.click('#find-doc');
+    await page.fill('#lookup', 'cat-bg-primary');
+    await expect(page.locator('#lookup-results a').first()).toHaveAttribute(
+      'href',
+      'colors' + suffix + '.html#cat-bg-primary',
     );
   }
 });

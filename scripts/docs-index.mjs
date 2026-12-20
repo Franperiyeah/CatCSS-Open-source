@@ -1,3 +1,4 @@
+import { states, stateNames } from './states.mjs';
 import { points, names } from './responsive.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 const read = (file) => readFileSync(file, 'utf8');
@@ -53,7 +54,7 @@ const sections = {
   overflow: ['utilities/overflow'],
   interaction: ['utilities/interaction'],
   palette: ['tokens/colors'],
-  semantic: ['themes/index'],
+  semantic: ['themes/variables'],
   typography: ['tokens/typography', 'utilities/text'],
   spacing: ['tokens/spacing', 'tokens/sizing', 'utilities/sizing', 'utilities/spacing'],
   borders: ['tokens/borders', 'utilities/borders'],
@@ -73,6 +74,11 @@ export function buildGuideIndex(files) {
     for (const path of (sections[id] || []).filter((p) => !p.startsWith('utilities/'))) {
       tags.push(...new Set(read('src/css/' + path + '.css').match(/--cat-[\w-]+/g) || []));
     }
+    if (id === 'states')
+      tags.push(
+        'interaction estados interactivos',
+        ...states.flatMap((p) => stateNames.map((n) => p + ':' + n)),
+      );
     if (id === 'responsive')
       tags.push(
         'breakpoints mobile-first adaptativo',
