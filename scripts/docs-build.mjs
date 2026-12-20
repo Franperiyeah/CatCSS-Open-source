@@ -1,3 +1,4 @@
+import { points, names } from './responsive.mjs';
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
@@ -82,6 +83,28 @@ function pageHtml(page, lang, classes) {
     other = es ? 'en' : 'es',
     key = page.key;
   let body = read('docs-src/' + lang + '/' + key + '.html');
+  if (key === 'responsive')
+    body = body
+      .replace(
+        '<!-- widths -->',
+        points
+          .map(
+            ([prefix, width]) =>
+              '<option value="' +
+              prefix +
+              '" data-width="' +
+              width +
+              '" ' +
+              (prefix === 'md' ? 'selected' : '') +
+              '>' +
+              prefix +
+              ' · ' +
+              width +
+              ' px</option>',
+          )
+          .join(''),
+      )
+      .replace('<!-- classes -->', names.map((n) => '<option>' + n + '</option>').join(''));
   const title = body
     .match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]
     .replace(/<[^>]*>/g, '')

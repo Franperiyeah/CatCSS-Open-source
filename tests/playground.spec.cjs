@@ -501,7 +501,7 @@ for (const suffix of ['', '-es']) {
         'href',
         key + suffix + '.html',
       );
-      await expect(page.locator('#guide-links a:not([href^="#"])')).toHaveCount(55);
+      await expect(page.locator('#guide-links a:not([href^="#"])')).toHaveCount(56);
       await expect(page.locator('header a[lang]')).toHaveAttribute(
         'href',
         key + (suffix ? '' : '-es') + '.html',
@@ -773,4 +773,76 @@ test('Old foundations bookmarks open the corresponding translated topic', async 
   await page.goto(local('docs/foundations-es.html') + '#spacing');
   await expect(page).toHaveURL(/spacing-es[.]html#spacing$/);
   await expect(page.locator('#spacing')).toBeVisible();
+});
+
+test('Responsive boundaries in both distributions', async ({ page }) => {
+  for (const file of ['catcss', 'catcss-utilities', 'catcss.min', 'catcss-utilities.min']) {
+    await page.goto('about:blank');
+    await page.setContent(
+      '<div id="probe"></div><div class="grid cat-gap-sm md:cat-gap-lg"></div>',
+    );
+    await page.addStyleTag({ path: resolve('dist/' + file + '.css') });
+    for (const [prefix, width] of Object.entries({ sm: 576, md: 768, lg: 992, xl: 1200 })) {
+      await page
+        .locator('#probe')
+        .evaluate(
+          (el, p) =>
+            (el.className =
+              'cat-hidden cat-flex-column cat-p-0 cat-w-full ' +
+              ['cat-flex', 'cat-flex-row', 'cat-p-md', 'cat-w-fit']
+                .map((c) => p + ':' + c)
+                .join(' ')),
+          prefix,
+        );
+      for (const w of [width - 1, width]) {
+        await page.setViewportSize({ width: w, height: 700 });
+        const result = await page.locator('#probe').evaluate((el) => {
+          const s = getComputedStyle(el);
+          return [
+            s.display,
+            s.flexDirection,
+            s.paddingTop !== '0px',
+            s.width === 'fit-content' || el.offsetWidth === 2 * parseFloat(s.paddingTop),
+          ];
+        });
+        expect(result.slice(0, 3)).toEqual(
+          w === width ? ['flex', 'row', true] : ['none', 'column', false],
+        );
+        if (w === width) expect(result[3]).toBeTruthy();
+      }
+    }
+    await page.setViewportSize({ width: 1200, height: 700 });
+    await page
+      .locator('#probe')
+      .evaluate((el) => (el.className = 'xl:cat-block lg:cat-hidden md:cat-flex cat-hidden'));
+    await expect(page.locator('#probe')).toHaveCSS('display', 'block');
+    expect(
+      await page.locator('.grid').evaluate((el) => {
+        const s = getComputedStyle(el);
+        return (
+          s.getPropertyValue('--cat-grid-gap').trim() ===
+          s.getPropertyValue('--cat-spacing-lg').trim()
+        );
+      }),
+    ).toBe(true);
+  }
+});
+test('Responsive guide links, demo and class lookup', async ({ page }) => {
+  for (const suffix of ['', '-es']) {
+    await page.goto(local('docs/responsive' + suffix + '.html'));
+    await page.selectOption('#rp-point', 'lg');
+    await page.selectOption('#rp-class', 'cat-p-lg');
+    await expect(page.locator('#rp-name')).toHaveText('lg:cat-p-lg');
+    await expect(page.locator('#rp-code')).toContainText('lg:cat-flex-row');
+    await page.setViewportSize({ width: 991, height: 720 });
+    await expect(page.locator('#rp-sample')).toHaveCSS('flex-direction', 'column');
+    await page.setViewportSize({ width: 992, height: 720 });
+    await expect(page.locator('#rp-sample')).toHaveCSS('flex-direction', 'row');
+    await page.click('#find-doc');
+    await page.fill('#lookup', 'lg:cat-p-lg');
+    await expect(page.locator('#lookup-results a').first()).toHaveAttribute(
+      'href',
+      'responsive' + suffix + '.html',
+    );
+  }
 });

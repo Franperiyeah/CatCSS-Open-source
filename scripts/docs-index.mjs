@@ -1,3 +1,4 @@
+import { points, names } from './responsive.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 const read = (file) => readFileSync(file, 'utf8');
 const text = (html) =>
@@ -72,6 +73,11 @@ export function buildGuideIndex(files) {
     for (const path of (sections[id] || []).filter((p) => !p.startsWith('utilities/'))) {
       tags.push(...new Set(read('src/css/' + path + '.css').match(/--cat-[\w-]+/g) || []));
     }
+    if (id === 'responsive')
+      tags.push(
+        'breakpoints mobile-first adaptativo',
+        ...points.flatMap(([p]) => names.map((n) => p + ':' + n)),
+      );
     index[lang].push([file, title, tags.filter(Boolean).join(' ')]);
     for (const [, name] of html.matchAll(/<tr id="(cat-[\w-]+)"/g)) {
       index[lang].push([file + '#' + name, title + ' · .' + name, name]);

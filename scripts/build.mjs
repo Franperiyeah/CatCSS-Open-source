@@ -1,6 +1,7 @@
+import { responsiveCSS } from './responsive.mjs';
 import { buildDocs } from './docs-build.mjs';
 import { build } from 'esbuild';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, appendFile } from 'node:fs/promises';
 
 const outputDirectory = 'dist';
 
@@ -47,6 +48,8 @@ async function buildFile(entry, minify = false) {
     },
   });
 
+  if (['catcss', 'catcss-utilities'].includes(entry.output) && entry.type === 'css')
+    await appendFile(outputDirectory + '/' + filename, await responsiveCSS(minify));
   console.log(`  ✓ ${filename}`);
 }
 

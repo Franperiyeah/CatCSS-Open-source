@@ -77,6 +77,12 @@
     "es": "Distribución",
     "pages": [
       {
+        "key": "responsive",
+        "en": "Responsive utilities",
+        "es": "Utilidades responsive",
+        "scripts": ["responsive.js"]
+      },
+      {
         "key": "grid",
         "en": "Grid",
         "es": "Grid"

@@ -1,0 +1,251 @@
+<!doctype html>
+<!-- Generated from docs-src by npm run docs:build -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive utilities · CatCSS</title>
+
+    <script src="preferences.js"></script>
+    <link rel="icon" href="../branding/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="alternate" hreflang="es" href="responsive-es.html" />
+    <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
+
+    <script defer src="guide.js"></script>
+    <script defer src="search-index.js"></script>
+    <script defer src="explore.js"></script>
+    <script defer src="responsive.js"></script>
+  </head>
+  <body>
+    <a class="skip-guide" href="#content">Skip to content</a>
+    <header>
+      <nav aria-label="Language">
+        <picture
+          ><source
+            media="(prefers-color-scheme: dark)"
+            srcset="../branding/logos/catcss-dark.svg" />
+          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128"
+        /></picture>
+        <b>English</b> <a lang="es" href="responsive-es.html">Español</a>
+      </nav>
+    </header>
+    <div class="guide-layout">
+      <nav class="guide-nav" aria-label="Documentation">
+        <button hidden aria-expanded="false" aria-controls="guide-links" type="button">
+          Browse documentation
+        </button>
+        <div id="guide-links">
+          <details data-group="intro">
+            <summary>Introduction</summary>
+            <a href="index.html">Home</a><a href="choose.html">Why CatCSS</a
+            ><a href="start.html">Get started</a>
+          </details>
+          <details data-group="design">
+            <summary>Design system</summary>
+            <a href="foundations.html">Overview</a><a href="palette.html">Color palette</a
+            ><a href="semantic.html">Semantic colors</a><a href="typography.html">Typography</a
+            ><a href="spacing.html">Spacing scale</a><a href="borders.html">Borders and radii</a
+            ><a href="shadows.html">Elevation</a><a href="themes.html">Themes</a>
+          </details>
+          <details data-group="layout" open>
+            <summary>Layout</summary>
+            <a aria-current="page" href="responsive.html">Responsive utilities</a
+            ><a href="grid.html">Grid</a><a href="display.html">Display</a
+            ><a href="flex.html">Flexbox</a><a href="position.html">Positioning</a
+            ><a href="overflow.html">Overflow</a><a href="visibility.html">Visibility</a>
+          </details>
+          <details data-group="utilities">
+            <summary>Utilities</summary>
+            <a href="margin.html">Margin</a><a href="padding.html">Padding</a
+            ><a href="gap.html">Gap</a><a href="width.html">Width</a><a href="height.html">Height</a
+            ><a href="font-size.html">Font size</a><a href="font-weight.html">Font weight</a
+            ><a href="text-align.html">Text alignment</a
+            ><a href="text-style.html">Font and line height</a><a href="border.html">Border</a
+            ><a href="radius.html">Border radius</a><a href="box-shadow.html">Box shadow</a
+            ><a href="opacity.html">Opacity</a><a href="interaction.html">Cursor</a
+            ><a href="select.html">User select</a><a href="pointer.html">Pointer events</a
+            ><a href="scroll.html">Scroll behavior</a>
+          </details>
+          <details data-group="movement">
+            <summary>Motion</summary>
+            <a href="motion.html">Transitions</a><a href="animation.html">Animations</a
+            ><a href="reduced-motion.html">Reduced motion</a>
+          </details>
+          <details data-group="components">
+            <summary>Components</summary>
+            <a href="buttons.html">Buttons</a><a href="cards.html">Cards</a
+            ><a href="forms.html">Forms</a><a href="alerts.html">Alerts</a
+            ><a href="badges.html">Badges</a><a href="lists.html">Lists</a
+            ><a href="navbar.html">Navigation bar</a><a href="breadcrumbs.html">Breadcrumbs</a
+            ><a href="accordion.html">Accordion</a><a href="tabs.html">Tabs</a
+            ><a href="modal.html">Modal dialogs</a><a href="tooltip.html">Tooltips</a
+            ><a href="spinner.html">Loading indicators</a>
+          </details>
+          <details data-group="access">
+            <summary>Accessibility</summary>
+            <a href="keyboard.html">Keyboard and focus</a><a href="contrast.html">Contrast</a
+            ><a href="screen-readers.html">Screen readers</a>
+          </details>
+          <details data-group="resources">
+            <summary>Resources</summary>
+            <a href="examples.html">Examples</a><a href="brand.html">Brand</a>
+          </details>
+        </div>
+      </nav>
+      <main tabindex="-1" id="content">
+        <div class="guide-trail"><a href="index.html">Home</a> / Layout / Responsive utilities</div>
+        <h1>Responsive utilities</h1>
+        <p>
+          Start with the layout that fits the smallest screen. Add a prefix only where the layout
+          needs to change. The number refers to the viewport width in CSS pixels, including the
+          threshold itself.
+        </p>
+        <section id="demo">
+          <h2>From column to row</h2>
+          <p>
+            Choose a breakpoint and resize the window. The two panels stack below the selected width
+            and sit side by side from that width up. At 768 px, md applies even on a desktop browser
+            in a narrow window.
+          </p>
+          <label for="rp-point">Breakpoint</label>
+          <select id="rp-point">
+            <option value="sm" data-width="576">sm · 576 px</option>
+            <option value="md" data-width="768" selected>md · 768 px</option>
+            <option value="lg" data-width="992">lg · 992 px</option>
+            <option value="xl" data-width="1200">xl · 1200 px</option>
+          </select>
+          <p id="rp-status"></p>
+          <div id="rp-sample" class="cat-flex cat-gap-sm cat-flex-column md:cat-flex-row">
+            <div class="cat-border cat-p-sm">Order</div>
+            <div class="cat-border cat-p-sm">Delivery</div>
+          </div>
+          <pre
+            tabindex="0"
+          ><code id="rp-code">&lt;div class="cat-flex cat-flex-column md:cat-flex-row"&gt;…&lt;/div&gt;</code></pre>
+        </section>
+        <section id="reference">
+          <h2>Find a class</h2>
+          <p>
+            Use the breakpoint above to generate a name for display, flexbox, spacing or sizing.
+            Copy the result into your HTML. This lookup leaves the example unchanged.
+          </p>
+          <label for="rp-class">Base class</label>
+          <select id="rp-class">
+            <option>cat-block</option>
+            <option>cat-inline</option>
+            <option>cat-inline-block</option>
+            <option>cat-flex</option>
+            <option>cat-inline-flex</option>
+            <option>cat-hidden</option>
+            <option>cat-flex-row</option>
+            <option>cat-flex-column</option>
+            <option>cat-flex-wrap</option>
+            <option>cat-items-center</option>
+            <option>cat-items-start</option>
+            <option>cat-items-end</option>
+            <option>cat-justify-center</option>
+            <option>cat-justify-between</option>
+            <option>cat-m-0</option>
+            <option>cat-m-xs</option>
+            <option>cat-m-sm</option>
+            <option>cat-m-md</option>
+            <option>cat-m-lg</option>
+            <option>cat-m-xl</option>
+            <option>cat-p-0</option>
+            <option>cat-p-xs</option>
+            <option>cat-p-sm</option>
+            <option>cat-p-md</option>
+            <option>cat-p-lg</option>
+            <option>cat-p-xl</option>
+            <option>cat-gap-0</option>
+            <option>cat-gap-xs</option>
+            <option>cat-gap-sm</option>
+            <option>cat-gap-md</option>
+            <option>cat-gap-lg</option>
+            <option>cat-gap-xl</option>
+            <option>cat-mx-0</option>
+            <option>cat-mx-xs</option>
+            <option>cat-mx-sm</option>
+            <option>cat-mx-md</option>
+            <option>cat-mx-lg</option>
+            <option>cat-mx-xl</option>
+            <option>cat-my-0</option>
+            <option>cat-my-xs</option>
+            <option>cat-my-sm</option>
+            <option>cat-my-md</option>
+            <option>cat-my-lg</option>
+            <option>cat-my-xl</option>
+            <option>cat-px-0</option>
+            <option>cat-px-xs</option>
+            <option>cat-px-sm</option>
+            <option>cat-px-md</option>
+            <option>cat-px-lg</option>
+            <option>cat-px-xl</option>
+            <option>cat-py-0</option>
+            <option>cat-py-xs</option>
+            <option>cat-py-sm</option>
+            <option>cat-py-md</option>
+            <option>cat-py-lg</option>
+            <option>cat-py-xl</option>
+            <option>cat-mt-0</option>
+            <option>cat-mt-xs</option>
+            <option>cat-mt-sm</option>
+            <option>cat-mt-md</option>
+            <option>cat-mt-lg</option>
+            <option>cat-mt-xl</option>
+            <option>cat-mb-0</option>
+            <option>cat-mb-xs</option>
+            <option>cat-mb-sm</option>
+            <option>cat-mb-md</option>
+            <option>cat-mb-lg</option>
+            <option>cat-mb-xl</option>
+            <option>cat-pt-0</option>
+            <option>cat-pt-xs</option>
+            <option>cat-pt-sm</option>
+            <option>cat-pt-md</option>
+            <option>cat-pt-lg</option>
+            <option>cat-pt-xl</option>
+            <option>cat-pb-0</option>
+            <option>cat-pb-xs</option>
+            <option>cat-pb-sm</option>
+            <option>cat-pb-md</option>
+            <option>cat-pb-lg</option>
+            <option>cat-pb-xl</option>
+            <option>cat-mx-auto</option>
+            <option>cat-w-full</option>
+            <option>cat-w-auto</option>
+            <option>cat-h-full</option>
+            <option>cat-h-auto</option>
+            <option>cat-max-w-full</option>
+            <option>cat-min-w-0</option>
+            <option>cat-w-fit</option>
+          </select>
+          <pre tabindex="0"><code id="rp-name" aria-live="polite">md:cat-flex-row</code></pre>
+        </section>
+        <section id="cascade">
+          <h2>Combining breakpoints</h2>
+          <pre
+            tabindex="0"
+          ><code>&lt;div class="cat-p-sm md:cat-p-md xl:cat-p-xl"&gt;…&lt;/div&gt;</code></pre>
+          <p>
+            Padding starts small, becomes medium at 768 px and extra large at 1200 px. At 992 px the
+            medium value still applies. The order of class names in HTML does not change this.
+          </p>
+          <p>
+            Included in the compiled full and utilities stylesheets. Core omits these rules.
+            Changing breakpoint tokens requires rebuilding. Avoid hiding essential controls with
+            <code>cat-hidden</code>.
+          </p>
+        </section>
+      </main>
+      <aside class="guide-toc">
+        <nav aria-label="On this page">
+          <strong>On this page</strong><a href="#demo">From column to row</a
+          ><a href="#reference">Find a class</a><a href="#cascade">Combining breakpoints</a>
+        </nav>
+      </aside>
+    </div>
+  </body>
+</html>
