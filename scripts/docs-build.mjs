@@ -1,3 +1,5 @@
+import { lesson } from './lesson.mjs';
+import { generate } from './optimize.mjs';
 import { states, stateNames } from './states.mjs';
 import { points, names } from './responsive.mjs';
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
@@ -19,6 +21,7 @@ const href = (key, lang) =>
 
 // Match class prefixes to dedicated reference pages. Fail on missing or ambiguous coverage.
 const references = {
+  composition: /^(container|cluster|grid|skip-link)$/,
   margin: /^m[xybt]?-/,
   padding: /^p[xybt]?-/,
   gap: /^gap-/,
@@ -186,6 +189,7 @@ function pageHtml(page, lang, classes) {
       '</h2><div class="guide-nav-list">' +
       neighbors.map((k) => link(k, lang)).join('') +
       '</div></section>';
+  if (page.group.id !== 'intro' || key === 'optimize') body = lesson(key, lang, body);
   const nav = groups
     .map(
       (g) =>
@@ -199,7 +203,7 @@ function pageHtml(page, lang, classes) {
         g.pages
           .map(
             (p) =>
-              '<a ' +
+              '<a class="cat-block" ' +
               (p.key === key ? 'aria-current="page" ' : '') +
               'href="' +
               href(p.key, lang) +
@@ -217,6 +221,7 @@ function pageHtml(page, lang, classes) {
   const scripts = [...sharedScripts, ...(page.scripts || []).filter((s) => s !== 'redirect.js')];
   if (body.includes('class="utility-lab"') && !scripts.includes('utilities.js'))
     scripts.push('utilities.js');
+  scripts.push('reader.js');
   const list = Array.from(new Set(scripts))
     .map((s) => '<script defer src="' + s + '"></script>')
     .join('');
@@ -254,7 +259,7 @@ function pageHtml(page, lang, classes) {
     crumb,
     body,
     toc: toc
-      ? '<aside class="guide-toc"><nav aria-label="' +
+      ? '<aside class="guide-toc cat-sticky cat-overflow-auto"><nav aria-label="' +
         t('On this page', 'En esta página') +
         '"><strong>' +
         t('On this page', 'En esta página') +
@@ -268,7 +273,7 @@ function pageHtml(page, lang, classes) {
     return info[name];
   });
 }
-export async function buildDocs() {
+export async function buildDocs(directory = 'dist') {
   const classes = utilityRules();
   const settings = JSON.parse(read('.prettierrc'));
   const outputs = new Map();
@@ -287,6 +292,18 @@ export async function buildDocs() {
     if (!existsSync(path) || read(path) !== html) writeFileSync(path, html);
   }
   buildGuideIndex([...outputs.keys()]);
+  generate(
+    [...outputs.keys()]
+      .map((f) => 'docs/' + f)
+      .concat(
+        readdirSync('docs')
+          .filter((f) => f.endsWith('.js') && f !== 'search-index.js')
+          .map((f) => 'docs/' + f),
+      ),
+    'docs/styles/catcss-guide.min.css',
+    points.map(([p]) => p + ':cat-flex-row'),
+    directory + '/catcss.css',
+  );
   console.log('Generated ' + outputs.size + ' HTML pages and the search index.');
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await buildDocs();

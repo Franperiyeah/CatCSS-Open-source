@@ -19,6 +19,11 @@
         "key": "start",
         "en": "Get started",
         "es": "Primeros pasos"
+      },
+      {
+        "key": "optimize",
+        "en": "Optimize CSS",
+        "es": "Optimizar CSS"
       }
     ]
   },
@@ -76,6 +81,11 @@
     "en": "Layout",
     "es": "Distribución",
     "pages": [
+      {
+        "key": "composition",
+        "en": "Page structure",
+        "es": "Estructura de página"
+      },
       {
         "key": "responsive",
         "en": "Responsive utilities",
@@ -366,6 +376,11 @@
         "key": "brand",
         "en": "Brand",
         "es": "Marca"
+      },
+      {
+        "key": "templates",
+        "en": "Templates",
+        "es": "Plantillas"
       }
     ]
   }

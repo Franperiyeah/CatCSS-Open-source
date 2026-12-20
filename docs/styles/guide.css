@@ -1,8 +1,4 @@
-* {
-  box-sizing: border-box;
-}
 body {
-  margin: 0;
   color: #172131;
   background: #fff;
   font:
@@ -22,20 +18,13 @@ main {
   padding: 20px 24px;
 }
 header nav {
-  max-width: 1160px;
-  margin: auto;
   padding: 20px 24px;
-  flex-wrap: wrap;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  --cat-cluster-gap: 12px;
 }
 nav picture {
   margin-right: auto;
 }
-nav img {
-  display: block;
-}
+
 :where(a:not(.cta, .btn, .navbar-item, .breadcrumb-item a)) {
   color: var(--brand);
   text-underline-offset: 4px;
@@ -88,12 +77,7 @@ code {
     0.92rem/1.6 Consolas,
     monospace;
 }
-pre {
-  padding: 18px;
-  border-radius: 8px;
-  overflow: auto;
-  background: var(--soft);
-}
+
 code {
   color: var(--brand);
   overflow-wrap: anywhere;
@@ -102,13 +86,8 @@ pre code {
   overflow-wrap: normal;
 }
 .cta {
-  display: inline-block;
-  background: var(--brand);
-  color: white;
   padding: 10px 18px;
-  font-weight: 600;
   text-decoration: none;
-  border-radius: 7px;
 }
 ul:not(.list, .navbar-menu) {
   display: flex;
@@ -133,9 +112,6 @@ a:focus-visible {
     --soft: #152035;
     --muted: #bdcbdb;
   }
-  :root:not([data-cat-theme]) .cta {
-    color: #0b1120;
-  }
 }
 
 :root[data-cat-theme='dark'] body {
@@ -146,9 +122,7 @@ a:focus-visible {
   --soft: #152035;
   --muted: #bdcbdb;
 }
-:root[data-cat-theme='dark'] .cta {
-  color: #0b1120;
-}
+
 .brand-pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -340,34 +314,9 @@ a:focus-visible {
   font-size: 1.05rem;
 }
 
-.skip-guide {
-  position: absolute;
-  left: 1rem;
-  top: -10rem;
-  background: var(--soft);
-  padding: 1rem;
-  z-index: 2;
-}
-.skip-guide:focus {
-  top: 0;
-}
-.guide-layout {
-  max-width: 1160px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 16rem minmax(0, 1fr);
-  align-items: start;
-}
-main {
-  min-width: 0;
-  width: 100%;
-  margin: 0 auto;
-}
 .guide-nav {
-  position: sticky;
   top: 1rem;
   max-height: calc(100vh - 2rem);
-  overflow: auto;
   padding: 1.75rem 1.25rem;
   border-right: 1px solid var(--line);
 }
@@ -383,7 +332,6 @@ main {
   margin-top: 0;
 }
 .guide-nav a {
-  display: block;
   padding: 0.52rem 0.75rem;
   text-decoration: none;
   color: var(--muted);
@@ -772,12 +720,7 @@ main {
 .lab-stage > [aria-hidden] {
   margin: auto;
 }
-.utility-lab pre {
-  white-space: pre-wrap;
-}
-.utility-lab pre code {
-  overflow-wrap: anywhere;
-}
+
 .utility-lab + details summary {
   cursor: pointer;
   color: var(--brand);
@@ -796,7 +739,7 @@ main {
 /* Documentation layout */
 header nav,
 .guide-layout {
-  max-width: 1460px;
+  --cat-container-max: 1460px;
 }
 .guide-layout {
   grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr) 14rem;
@@ -840,13 +783,11 @@ header nav,
   font-size: 0.925rem;
 }
 .guide-toc {
-  position: sticky;
   top: 2rem;
   padding: 1rem 1.25rem;
   border-inline-start: 1px solid var(--line);
   margin-top: 2rem;
   max-height: calc(100vh - 4rem);
-  overflow: auto;
   font-size: 0.9rem;
 }
 .guide-toc a {
@@ -900,18 +841,7 @@ header nav,
 main section {
   scroll-margin-top: 1rem;
 }
-.copy-code {
-  display: block;
-  margin: -0.35rem 0 1.5rem auto;
-  cursor: pointer;
-  background: var(--soft);
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  padding: 0.45rem 0.8rem;
-  color: var(--brand);
-  font-weight: 600;
-  min-height: 40px;
-}
+
 .lab-stage {
   overflow-wrap: anywhere;
 }
@@ -984,4 +914,47 @@ main section {
   .class-table td {
     padding: 0.6rem 0.4rem;
   }
+}
+
+.nido-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+}
+.nido-card {
+  display: block;
+  color: var(--brand);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow: hidden;
+  padding: 0.55rem 0.55rem 1rem;
+  margin-block: 0.6rem;
+  background: var(--soft);
+}
+.nido-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+.nido-card span,
+.nido-card strong {
+  display: block;
+  padding-inline: 0.6rem;
+}
+.nido-card span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.nido-card:hover strong {
+  text-decoration: underline;
+}
+#try ol {
+  padding-inline-start: 1.4rem;
+  list-style: decimal;
+}
+#try li {
+  margin-block: 0.65rem;
 }

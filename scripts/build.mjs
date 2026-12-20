@@ -62,12 +62,12 @@ async function buildFramework() {
 
   await mkdir(outputDirectory, { recursive: true });
 
-  await buildDocs();
   for (const entry of entries) {
     await buildFile(entry);
     await buildFile(entry, true);
   }
 
+  await buildDocs(outputDirectory);
   console.log('\nCatCSS build completed successfully!\n');
 }
 

@@ -8,100 +8,166 @@
 
     <script src="preferences.js"></script>
     <link rel="icon" href="../branding/favicon/favicon.svg" />
-    <link rel="stylesheet" href="../dist/catcss.css" />
+    <link rel="stylesheet" href="styles/catcss-guide.min.css" />
     <link rel="stylesheet" href="styles/guide.css" />
+    <link rel="stylesheet" href="styles/reader.css" />
     <link rel="alternate" hreflang="es" href="spacing-es.html" />
     <link rel="apple-touch-icon" href="../branding/favicon/apple-touch-icon.png" />
 
     <script defer src="guide.js"></script>
     <script defer src="search-index.js"></script>
     <script defer src="explore.js"></script>
+    <script defer src="reader.js"></script>
   </head>
   <body>
-    <a class="skip-guide" href="#content">Skip to content</a>
+    <a class="skip-guide cat-skip-link" href="#content">Skip to content</a>
     <header>
-      <nav aria-label="Language">
+      <nav class="cat-container cat-cluster" aria-label="Language">
         <picture
           ><source
             media="(prefers-color-scheme: dark)"
             srcset="../branding/logos/catcss-dark.svg" />
-          <img src="../branding/logos/catcss.svg" alt="CatCSS" width="128"
+          <img class="cat-block" src="../branding/logos/catcss.svg" alt="CatCSS" width="128"
         /></picture>
         <b>English</b> <a lang="es" href="spacing-es.html">Español</a>
       </nav>
     </header>
-    <div class="guide-layout">
-      <nav class="guide-nav" aria-label="Documentation">
+    <div class="guide-layout cat-container cat-grid cat-items-start">
+      <nav class="guide-nav cat-sticky cat-overflow-auto" aria-label="Documentation">
         <button hidden aria-expanded="false" aria-controls="guide-links" type="button">
           Browse documentation
         </button>
         <div id="guide-links">
           <details data-group="intro">
             <summary>Introduction</summary>
-            <a href="index.html">Home</a><a href="choose.html">Why CatCSS</a
-            ><a href="start.html">Get started</a>
+            <a class="cat-block" href="index.html">Home</a
+            ><a class="cat-block" href="choose.html">Why CatCSS</a
+            ><a class="cat-block" href="start.html">Get started</a
+            ><a class="cat-block" href="optimize.html">Optimize CSS</a>
           </details>
           <details data-group="design" open>
             <summary>Design system</summary>
-            <a href="foundations.html">Overview</a><a href="palette.html">Color palette</a
-            ><a href="semantic.html">Semantic colors</a><a href="typography.html">Typography</a
-            ><a aria-current="page" href="spacing.html">Spacing scale</a
-            ><a href="borders.html">Borders and radii</a><a href="shadows.html">Elevation</a
-            ><a href="themes.html">Themes</a>
+            <a class="cat-block" href="foundations.html">Overview</a
+            ><a class="cat-block" href="palette.html">Color palette</a
+            ><a class="cat-block" href="semantic.html">Semantic colors</a
+            ><a class="cat-block" href="typography.html">Typography</a
+            ><a class="cat-block" aria-current="page" href="spacing.html">Spacing scale</a
+            ><a class="cat-block" href="borders.html">Borders and radii</a
+            ><a class="cat-block" href="shadows.html">Elevation</a
+            ><a class="cat-block" href="themes.html">Themes</a>
           </details>
           <details data-group="layout">
             <summary>Layout</summary>
-            <a href="responsive.html">Responsive utilities</a><a href="grid.html">Grid</a
-            ><a href="display.html">Display</a><a href="flex.html">Flexbox</a
-            ><a href="position.html">Positioning</a><a href="overflow.html">Overflow</a
-            ><a href="visibility.html">Visibility</a>
+            <a class="cat-block" href="composition.html">Page structure</a
+            ><a class="cat-block" href="responsive.html">Responsive utilities</a
+            ><a class="cat-block" href="grid.html">Grid</a
+            ><a class="cat-block" href="display.html">Display</a
+            ><a class="cat-block" href="flex.html">Flexbox</a
+            ><a class="cat-block" href="position.html">Positioning</a
+            ><a class="cat-block" href="overflow.html">Overflow</a
+            ><a class="cat-block" href="visibility.html">Visibility</a>
           </details>
           <details data-group="utilities">
             <summary>Utilities</summary>
-            <a href="colors.html">Color utilities</a><a href="margin.html">Margin</a
-            ><a href="padding.html">Padding</a><a href="gap.html">Gap</a
-            ><a href="width.html">Width</a><a href="height.html">Height</a
-            ><a href="font-size.html">Font size</a><a href="font-weight.html">Font weight</a
-            ><a href="text-align.html">Text alignment</a
-            ><a href="text-style.html">Font and line height</a><a href="border.html">Border</a
-            ><a href="radius.html">Border radius</a><a href="box-shadow.html">Box shadow</a
-            ><a href="opacity.html">Opacity</a><a href="states.html">Interactive states</a
-            ><a href="interaction.html">Cursor</a><a href="select.html">User select</a
-            ><a href="pointer.html">Pointer events</a><a href="scroll.html">Scroll behavior</a>
+            <a class="cat-block" href="colors.html">Color utilities</a
+            ><a class="cat-block" href="margin.html">Margin</a
+            ><a class="cat-block" href="padding.html">Padding</a
+            ><a class="cat-block" href="gap.html">Gap</a
+            ><a class="cat-block" href="width.html">Width</a
+            ><a class="cat-block" href="height.html">Height</a
+            ><a class="cat-block" href="font-size.html">Font size</a
+            ><a class="cat-block" href="font-weight.html">Font weight</a
+            ><a class="cat-block" href="text-align.html">Text alignment</a
+            ><a class="cat-block" href="text-style.html">Font and line height</a
+            ><a class="cat-block" href="border.html">Border</a
+            ><a class="cat-block" href="radius.html">Border radius</a
+            ><a class="cat-block" href="box-shadow.html">Box shadow</a
+            ><a class="cat-block" href="opacity.html">Opacity</a
+            ><a class="cat-block" href="states.html">Interactive states</a
+            ><a class="cat-block" href="interaction.html">Cursor</a
+            ><a class="cat-block" href="select.html">User select</a
+            ><a class="cat-block" href="pointer.html">Pointer events</a
+            ><a class="cat-block" href="scroll.html">Scroll behavior</a>
           </details>
           <details data-group="movement">
             <summary>Motion</summary>
-            <a href="motion.html">Transitions</a><a href="animation.html">Animations</a
-            ><a href="reduced-motion.html">Reduced motion</a>
+            <a class="cat-block" href="motion.html">Transitions</a
+            ><a class="cat-block" href="animation.html">Animations</a
+            ><a class="cat-block" href="reduced-motion.html">Reduced motion</a>
           </details>
           <details data-group="components">
             <summary>Components</summary>
-            <a href="buttons.html">Buttons</a><a href="cards.html">Cards</a
-            ><a href="forms.html">Forms</a><a href="alerts.html">Alerts</a
-            ><a href="badges.html">Badges</a><a href="lists.html">Lists</a
-            ><a href="navbar.html">Navigation bar</a><a href="breadcrumbs.html">Breadcrumbs</a
-            ><a href="accordion.html">Accordion</a><a href="tabs.html">Tabs</a
-            ><a href="modal.html">Modal dialogs</a><a href="tooltip.html">Tooltips</a
-            ><a href="spinner.html">Loading indicators</a>
+            <a class="cat-block" href="buttons.html">Buttons</a
+            ><a class="cat-block" href="cards.html">Cards</a
+            ><a class="cat-block" href="forms.html">Forms</a
+            ><a class="cat-block" href="alerts.html">Alerts</a
+            ><a class="cat-block" href="badges.html">Badges</a
+            ><a class="cat-block" href="lists.html">Lists</a
+            ><a class="cat-block" href="navbar.html">Navigation bar</a
+            ><a class="cat-block" href="breadcrumbs.html">Breadcrumbs</a
+            ><a class="cat-block" href="accordion.html">Accordion</a
+            ><a class="cat-block" href="tabs.html">Tabs</a
+            ><a class="cat-block" href="modal.html">Modal dialogs</a
+            ><a class="cat-block" href="tooltip.html">Tooltips</a
+            ><a class="cat-block" href="spinner.html">Loading indicators</a>
           </details>
           <details data-group="access">
             <summary>Accessibility</summary>
-            <a href="keyboard.html">Keyboard and focus</a><a href="contrast.html">Contrast</a
-            ><a href="screen-readers.html">Screen readers</a>
+            <a class="cat-block" href="keyboard.html">Keyboard and focus</a
+            ><a class="cat-block" href="contrast.html">Contrast</a
+            ><a class="cat-block" href="screen-readers.html">Screen readers</a>
           </details>
           <details data-group="resources">
             <summary>Resources</summary>
-            <a href="examples.html">Examples</a><a href="brand.html">Brand</a>
+            <a class="cat-block" href="examples.html">Examples</a
+            ><a class="cat-block" href="brand.html">Brand</a
+            ><a class="cat-block" href="templates.html">Templates</a>
           </details>
         </div>
       </nav>
-      <main tabindex="-1" id="content">
+      <main class="cat-w-full cat-min-w-0" tabindex="-1" id="content">
         <div class="guide-trail"><a href="index.html">Home</a> / Design system / Spacing scale</div>
         <h1 id="spacing">Spacing and sizing</h1>
-        <p>
-          Use m for margin, p for padding and gap for the space between items. Each bar shows the
-          real size. Pixel values assume a 16px root.
-        </p>
+        <div hidden class="reading cat-cluster" role="group" aria-label="Reading mode">
+          <button type="button" data-level="technical" aria-pressed="true">Technical</button
+          ><button type="button" data-level="guided" aria-pressed="false">Step by step</button>
+        </div>
+        <div class="guided cat-p-md cat-rounded-md" hidden>
+          <h2>Try it yourself</h2>
+          <ol>
+            <li>
+              Open the CatCSS folder in VS Code. Create <code>demo.html</code> next to the
+              <code>dist</code> folder, outside it.
+            </li>
+            <li>
+              Copy the entire example below, paste it into that file, save and open it in your
+              browser.
+            </li>
+            <li>The m adds room outside and the p adds room inside. Change one value at a time.</li>
+          </ol>
+          <pre tabindex="0" data-file="demo.html"><code>&lt;!doctype html&gt;
+&lt;html lang="en" data-cat-theme="light"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;CatCSS&lt;/title&gt;
+  &lt;link rel="stylesheet" href="./dist/catcss.min.css"&gt;
+  &lt;script defer src="./dist/catcss.min.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body class="cat-p-lg"&gt;
+  &lt;div class="cat-border cat-m-lg cat-p-sm"&gt;My first example&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          <p>
+            Save and refresh after every edit. If styles are missing, check for dist/catcss.min.css.
+          </p>
+        </div>
+        <div class="technical">
+          <p>
+            Use m for margin, p for padding and gap for the space between items. Each bar shows the
+            real size. Pixel values assume a 16px root.
+          </p>
+        </div>
         <div class="space-scale">
           <div>
             <code>--cat-spacing-xs</code
@@ -158,7 +224,7 @@
           </div>
         </section>
       </main>
-      <aside class="guide-toc">
+      <aside class="guide-toc cat-sticky cat-overflow-auto">
         <nav aria-label="On this page">
           <strong>On this page</strong><a href="#related">Related guides</a>
         </nav>

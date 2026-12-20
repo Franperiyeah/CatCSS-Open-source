@@ -1214,8 +1214,135 @@
   }
 }
 
+/* src/css/components/code.css */
+@layer cat-components {
+  .cat-code {
+    min-width: 0;
+    max-width: 100%;
+    margin-block: 1.2rem;
+    background: #090e19;
+    color: #f1f5fb;
+    border: 1px solid #2c3648;
+    border-radius: 14px;
+    padding: 4px;
+    color-scheme: dark;
+    overflow: hidden;
+  }
+  .cat-code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0 0.6rem 0.25rem 0.8rem;
+    font: 500 0.82rem/1.5 system-ui, sans-serif;
+    color: #c5cfdf;
+  }
+  .cat-code .cat-code-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 36px;
+    padding: 4px 8px;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    color: #dcf6ef;
+    font: inherit;
+  }
+  .cat-code-copy::before {
+    content: "";
+    width: 0.65rem;
+    height: 0.76rem;
+    border: 1px solid currentcolor;
+    border-radius: 2px;
+    box-shadow: -3px -3px 0 -1px #090e19, -3px -3px currentColor;
+  }
+  .cat-code .cat-code-copy:hover {
+    background: #26334a;
+  }
+  .cat-code pre {
+    background: #191f2c;
+    color: #eef3fc;
+    border: 1px solid #354055;
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 0;
+    white-space: pre;
+    overflow: auto;
+    tab-size: 2;
+    text-align: left;
+    max-height: 32rem;
+  }
+  .cat-code pre code {
+    font:
+      400 0.9rem/1.75 ui-monospace,
+      Consolas,
+      monospace;
+    color: inherit;
+    white-space: pre;
+    overflow-wrap: normal;
+    word-break: normal;
+    background: none;
+    padding: 0;
+  }
+  .cat-code :focus-visible {
+    outline: 2px solid #6ffbd8;
+    outline-offset: -3px;
+  }
+  .cat-code .syntax-tag {
+    color: #ff93b9;
+  }
+  .cat-code .syntax-value {
+    color: #83defe;
+  }
+  .cat-code .syntax-key {
+    color: #f3e5ff;
+  }
+  .cat-code .syntax-note,
+  .cat-code .syntax-mark {
+    color: #acbbd2;
+  }
+}
+
 /* src/css/components/index.css */
 @layer cat-components;
+
+/* src/css/utilities/composition.css */
+@layer cat-utilities {
+  .cat-container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--cat-container-max, 72rem);
+    margin-inline: auto;
+  }
+  .cat-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cat-cluster-gap, var(--cat-spacing-sm));
+  }
+  .cat-grid {
+    display: grid;
+  }
+  .cat-skip-link {
+    position: absolute;
+    inset-inline-start: 1rem;
+    inset-block-start: 1rem;
+    z-index: var(--cat-skip-z, 1000);
+    padding: var(--cat-spacing-md);
+    background: var(--cat-color-background);
+    color: var(--cat-color-link);
+  }
+  .cat-skip-link:not(:focus) {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
 
 /* src/css/utilities/display.css */
 @layer cat-utilities {

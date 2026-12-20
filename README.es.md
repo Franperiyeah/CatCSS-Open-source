@@ -61,6 +61,17 @@ La [guía](./docs/es.html) y los [19 ejemplos](./examples/playground/es.html) so
 
 [Colores semánticos](./docs/semantic-es.html) · [Tipografía](./docs/typography-es.html) · [Espaciado y dimensiones](./docs/spacing-es.html) · [Bordes y radios](./docs/borders-es.html) · [Sombras e interacción](./docs/shadows-es.html)
 
+## Optimizar CSS en desarrollo
+
+La [estructura de la guía](./docs/composition-es.html) usa CatCSS. El proceso de compilación genera una [hoja optimizada](./docs/optimize-es.html) para todas sus páginas. Para tu propio sitio, ejecuta desde el repositorio con las dependencias de desarrollo instaladas y sustituye la carpeta de ejemplo por tus archivos.
+
+```sh
+npm run build
+npm run optimize -- examples/playground --out dist/site.min.css --keep cat-bg-success,cat-bg-danger
+```
+
+El optimizador conserva componentes y estilos base. Incluye las clases construidas dinámicamente con `--keep`.
+
 ## Contribuir
 
 [Cómo contribuir](./CONTRIBUTING.md#español) · [Código de conducta](./CODE_OF_CONDUCT.md#español) · [Seguridad](./SECURITY.md#español) · [Historial de cambios](./CHANGELOG.md#español) · [Hoja de ruta](./ROADMAP.md#español)

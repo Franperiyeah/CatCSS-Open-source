@@ -1,5 +1,6 @@
 /* CatCSS - Utilities */
 
+@import url('./composition.css');
 @import url('./display.css');
 @import url('./flex.css');
 @import url('./spacing.css');

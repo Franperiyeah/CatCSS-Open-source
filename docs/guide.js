@@ -83,29 +83,3 @@ if (copyButton) {
     }
   });
 }
-
-for (const pre of document.querySelectorAll('main pre')) {
-  const code = pre.querySelector('code');
-  if (!code || code === snippet) continue;
-  const copy = document.createElement('button');
-  const es = document.documentElement.lang === 'es';
-  copy.type = 'button';
-  copy.className = 'copy-code';
-  copy.textContent = es ? 'Copiar código' : 'Copy code';
-  copy.setAttribute('aria-live', 'polite');
-  pre.after(copy);
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      copy.textContent = es ? 'Copiado' : 'Copied';
-    } catch {
-      const selection = getSelection();
-      selection.removeAllRanges();
-      selection.selectAllChildren(code);
-      copy.textContent = es ? 'Seleccionado · Ctrl+C' : 'Selected · Ctrl+C';
-    }
-    setTimeout(() => {
-      copy.textContent = es ? 'Copiar código' : 'Copy code';
-    }, 2200);
-  });
-}

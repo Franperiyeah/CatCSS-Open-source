@@ -49,7 +49,7 @@ for (const [file, lang] of [
     page.on('pageerror', (err) => errors.push(err.message));
     await page.goto(local('docs/' + file + '.html'));
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
-    await expect(page.locator('main pre')).toHaveCount(0);
+    await expect(page.locator('main pre:visible')).toHaveCount(0);
     for (const key of ['choose', 'start', 'brand', 'foundations', 'examples']) {
       const path = key + (lang === 'es' ? '-es' : '') + '.html';
       const toggle = page.locator('.guide-nav button');
@@ -501,7 +501,7 @@ for (const suffix of ['', '-es']) {
         'href',
         key + suffix + '.html',
       );
-      await expect(page.locator('#guide-links a:not([href^="#"])')).toHaveCount(58);
+      await expect(page.locator('#guide-links a:not([href^="#"])')).toHaveCount(61);
       await expect(page.locator('header a[lang]')).toHaveAttribute(
         'href',
         key + (suffix ? '' : '-es') + '.html',
@@ -980,5 +980,158 @@ test('Color guide updates example, markup and search', async ({ page }) => {
       'href',
       'colors' + suffix + '.html#cat-bg-primary',
     );
+  }
+});
+
+test('Optimized CSS retains state, responsive, dynamic and component styles', async ({
+  page,
+}, testInfo) => {
+  const { execFileSync } = require('node:child_process');
+  const { writeFileSync, readFileSync } = require('node:fs');
+  const out = testInfo.outputPath('site.min.css');
+  const input = testInfo.outputPath('demo.html');
+  const markup =
+    '<button class="btn cat-flex cat-flex-column md:cat-flex-row hover:cat-opacity-75">Save</button>';
+  writeFileSync(input, markup);
+  const run = (keep) =>
+    execFileSync(process.execPath, ['scripts/optimize.mjs', input, '--out', out, '--keep', keep], {
+      stdio: 'pipe',
+    });
+  run('cat-bg-danger');
+  const css = readFileSync(out, 'utf8');
+  expect(css).not.toContain('cat-shadow-xl');
+  expect(css).toContain('.cat-bg-danger');
+  expect(css).not.toContain('xl\\\\:cat-flex-row');
+  run('cat-bg-danger');
+  expect(readFileSync(out, 'utf8')).toBe(css);
+  expect(() => run('cat-typo')).toThrow();
+  await page.setContent(markup);
+  await page.addStyleTag({ path: out });
+  const button = page.locator('button');
+  await page.setViewportSize({ width: 767, height: 640 });
+  await expect(button).toHaveCSS('flex-direction', 'column');
+  await page.setViewportSize({ width: 768, height: 640 });
+  await expect(button).toHaveCSS('flex-direction', 'row');
+  await expect(button).toHaveCSS('cursor', 'pointer');
+  await button.hover();
+  await expect(button).toHaveCSS('opacity', '0.75');
+  writeFileSync(out, '/* user stylesheet */');
+  expect(() => run('cat-bg-danger')).toThrow();
+  expect(readFileSync(out, 'utf8')).toBe('/* user stylesheet */');
+});
+test('Guide uses optimized CatCSS layout and a working skip link', async ({ page }) => {
+  await page.goto(local('docs/composition-es.html'));
+  await expect(page.locator('header .cat-cluster')).toHaveCSS('display', 'flex');
+  await expect(page.locator('.cat-container.guide-layout')).toHaveCSS(
+    'display',
+    page.viewportSize().width >= 960 ? 'grid' : 'flex',
+  );
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.cat-skip-link')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#content')).toBeFocused();
+});
+
+test('Technical by default, guided preference and live snippet highlighting', async ({ page }) => {
+  await page.goto(local('docs/buttons-es.html'));
+  await expect(page.locator('.technical')).toBeVisible();
+  await expect(page.locator('.guided')).toBeHidden();
+  await page.click('[data-level=guided]');
+  await expect(page.locator('.guided pre')).toContainText('<!doctype html>');
+  await expect(page.locator('.guided pre')).toContainText('Guardar cambios');
+  await expect(page.locator('.technical')).toBeHidden();
+  await page.goto(local('docs/buttons.html'));
+  await expect(page.locator('.guided')).toBeVisible();
+  await page.selectOption('#variant', 'btn-secondary');
+  await expect(
+    page.locator('#snippet .syntax-value').filter({ hasText: 'btn-secondary' }),
+  ).toHaveCount(1);
+  await expect(page.locator('#snippet')).toHaveText(
+    await page.locator('.button-preview button').evaluate((el) => el.outerHTML),
+  );
+  await page.click('[data-level=technical]');
+  await page.reload();
+  await expect(page.locator('.guided')).toBeHidden();
+});
+test('Every beginner page has an example and fits the viewport', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.goto(local('docs/optimize.html'));
+  await page.click('[data-level=guided]');
+  for (const { pages } of require('../docs-src/navigation.json'))
+    for (const { key } of pages)
+      for (const suffix of ['', '-es']) {
+        const name = key === 'index' && suffix ? 'es' : key + suffix;
+        await page.goto(local('docs/' + name + '.html'));
+        if (['index', 'start', 'choose'].includes(key)) {
+          await expect(page.locator('.reading, .guided')).toHaveCount(0);
+          continue;
+        }
+        const state = await page.evaluate(() => [
+          document.querySelector('.guided').hidden,
+          document.querySelectorAll('.guided li').length,
+          document.querySelector('.guided pre').textContent.trim().length > 20,
+          document.documentElement.scrollWidth <= innerWidth,
+        ]);
+        expect(state, name).toEqual([false, 3, true, true]);
+      }
+});
+test('Templates link to each other without horizontal scrolling', async ({ page }) => {
+  for (const suffix of ['', '-es']) {
+    for (const name of ['landing', 'pricing', 'login', 'dashboard', 'settings']) {
+      await page.goto(local('examples/templates/' + name + suffix + '.html'));
+      await expect(page.locator('header a[aria-current=page]')).toHaveAttribute(
+        'href',
+        name + suffix + '.html',
+      );
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      ).toBeTruthy();
+    }
+    await page.selectOption('#theme', 'dark');
+    await page.click('#settings button');
+    await expect(page.locator('html')).toHaveAttribute('data-cat-theme', 'dark');
+  }
+});
+
+test('Studio templates support a complete local demo', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(err.message));
+  await page.goto(local('examples/templates/pricing-es.html'));
+  await page.click('[data-cycle="1"]');
+  await expect(page.locator('[data-price="15"]')).toHaveText('12 €');
+  await expect(page.locator('.plans')).toContainText('144 € al año');
+  await page.locator('.plans a').first().click();
+  await page.selectOption('#account', 'Lucía Cruz');
+  await page.click('#login button');
+  await expect(page.locator('h1')).toContainText('Lucía');
+  await page.click('#create');
+  await page.fill('#title', 'Revisar el catálogo');
+  await page.selectOption('#project', 'Orbit®');
+  await page.click('#new-task button[type=submit], #new-task button:not([type])');
+  const item = page.locator('.task').filter({ hasText: 'Revisar el catálogo' });
+  await expect(item).toContainText('Orbit®');
+  await item.locator('input').check();
+  await page.selectOption('#filter', 'open');
+  await expect(item).toBeHidden();
+  await page.reload();
+  await expect(item.locator('input')).toBeChecked();
+  await page.click('#create');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+test('Intro skips level controls except for CSS optimization', async ({ page }) => {
+  for (const lang of ['en', 'es']) {
+    const suffix = lang === 'es' ? '-es' : '';
+    await page.goto(local('docs/optimize' + suffix + '.html'));
+    await page.click('[data-level=guided]');
+    await expect(page.locator('#measure')).toContainText('gzip');
+    for (const key of [lang === 'es' ? 'es' : 'index', 'start' + suffix, 'choose' + suffix]) {
+      await page.goto(local('docs/' + key + '.html'));
+      await expect(page.locator('.reading')).toHaveCount(0);
+    }
+    await page.goto(local('docs/templates' + suffix + '.html'));
+    await expect(page.locator('.guided')).toBeVisible();
+    await expect(page.locator('.nido-gallery a')).toHaveCount(5);
   }
 });

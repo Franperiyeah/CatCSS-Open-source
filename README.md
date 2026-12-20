@@ -61,6 +61,17 @@ The [guide](./docs/index.html) and [19 examples](./examples/playground/index.htm
 
 [Semantic colors](./docs/semantic.html) · [Typography](./docs/typography.html) · [Spacing and sizing](./docs/spacing.html) · [Borders and radii](./docs/borders.html) · [Shadows and interaction](./docs/shadows.html)
 
+## Optimize CSS in development
+
+The [guide layout](./docs/composition.html) uses CatCSS. The build generates an [optimized stylesheet](./docs/optimize.html) for all guide pages. To build your own, run these commands from the repository with development dependencies installed and replace the example folder with your source files.
+
+```sh
+npm run build
+npm run optimize -- examples/playground --out dist/site.min.css --keep cat-bg-success,cat-bg-danger
+```
+
+The optimizer retains components and base styles. List dynamically constructed class names with `--keep`.
+
 ## Contribute
 
 [Contributing](./CONTRIBUTING.md) · [Code of conduct](./CODE_OF_CONDUCT.md) · [Security](./SECURITY.md) · [Changelog](./CHANGELOG.md) · [Roadmap](./ROADMAP.md)

@@ -1,0 +1,36 @@
+.cat-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--cat-container-max, 72rem);
+  margin-inline: auto;
+}
+
+.cat-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cat-cluster-gap, var(--cat-spacing-sm));
+}
+
+.cat-grid {
+  display: grid;
+}
+
+.cat-skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: 1rem;
+  z-index: var(--cat-skip-z, 1000);
+  padding: var(--cat-spacing-md);
+  background: var(--cat-color-background);
+  color: var(--cat-color-link);
+}
+
+.cat-skip-link:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}

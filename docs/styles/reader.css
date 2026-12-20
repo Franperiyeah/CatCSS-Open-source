@@ -1,0 +1,62 @@
+.reading:not([hidden]) {
+  display: inline-flex;
+  gap: 0.25rem;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  padding: 0.25rem;
+  margin: 0 0 0.9rem;
+  max-width: 100%;
+}
+.reading button {
+  background: transparent;
+  color: var(--brand);
+  border: none;
+  cursor: pointer;
+  font: 600 0.88rem/1.4 system-ui;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.5rem;
+}
+.reading button[aria-pressed='true'] {
+  color: var(--cat-color-on-primary);
+  background: var(--cat-color-primary);
+}
+.reading button:focus-visible {
+  outline: 2px solid var(--cat-color-link);
+  outline-offset: 2px;
+}
+.guided {
+  background: var(--soft);
+  margin-bottom: 1.5rem;
+  min-width: 0;
+}
+.guided h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+.guided ol {
+  padding-inline-start: 1.5rem;
+  list-style: decimal;
+}
+.guided li {
+  margin-block: 0.65rem;
+}
+.guided li::marker {
+  font-weight: bold;
+  color: var(--brand);
+}
+main .cat-code pre,
+main .cat-code pre code {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+main .cat-code pre {
+  margin: 0;
+}
+main .cat-code pre code {
+  color: #eef3fc;
+}
+main .cat-code .cat-code-copy {
+  color: #dcf6ef;
+  background: #090e19;
+}
