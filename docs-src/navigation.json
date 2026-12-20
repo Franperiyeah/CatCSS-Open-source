@@ -337,6 +337,12 @@
         "en": "Loading indicators",
         "es": "Indicadores de carga",
         "scripts": ["../dist/catcss.js", "samples.js"]
+      },
+      {
+        "key": "workspace",
+        "en": "Project panels",
+        "es": "Paneles de proyecto",
+        "scripts": ["workspace.js"]
       }
     ]
   },

@@ -1,0 +1,99 @@
+/* Composable surfaces and status indicators */
+.cat-panel {
+  border: 1px solid var(--cat-panel-border, var(--cat-color-border));
+  border-radius: var(--cat-panel-radius, var(--cat-border-radius-lg));
+  background: var(--cat-panel-bg, var(--cat-color-surface));
+  color: var(--cat-panel-text, var(--cat-color-text));
+  box-shadow: var(--cat-panel-shadow, var(--cat-box-shadow-xs));
+}
+
+.cat-avatar {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--cat-avatar-size, 2rem);
+  height: var(--cat-avatar-size, 2rem);
+  border-radius: 50%;
+  color: var(--cat-avatar-text, var(--cat-color-on-secondary));
+  background: var(--cat-avatar-bg, var(--cat-color-secondary));
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.cat-avatar-group {
+  display: flex;
+  padding-inline-start: var(--cat-avatar-overlap, 0.4375rem);
+}
+
+.cat-avatar-group .cat-avatar {
+  margin-inline-start: calc(-1 * var(--cat-avatar-overlap, 0.4375rem));
+  border: 2px solid var(--cat-avatar-ring, var(--cat-color-surface));
+}
+
+.cat-progress {
+  display: block;
+  width: 100%;
+  height: var(--cat-progress-height, 0.375rem);
+  accent-color: var(--cat-progress-fill, var(--cat-color-primary));
+}
+
+.cat-progress[value] {
+  appearance: none;
+  border: 0;
+  overflow: hidden;
+  border-radius: var(--cat-border-radius-full, 9999px);
+  background: var(--cat-progress-track, var(--cat-color-secondary));
+}
+
+.cat-progress[value]::-webkit-progress-bar {
+  background: var(--cat-progress-track, var(--cat-color-secondary));
+}
+
+.cat-progress[value]::-webkit-progress-value {
+  background: var(--cat-progress-fill, var(--cat-color-primary));
+}
+
+.cat-progress[value]::-moz-progress-bar {
+  background: var(--cat-progress-fill, var(--cat-color-primary));
+}
+
+.cat-segments {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  padding: 5px;
+  border: 1px solid var(--cat-segments-border, var(--cat-color-border));
+  background: var(--cat-segments-bg, var(--cat-color-surface));
+  border-radius: 35px;
+}
+
+.cat-segments > button {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: 28px;
+  padding: 10px 18px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cat-segments > button[aria-pressed='true'] {
+  color: var(--cat-segments-on-active, var(--cat-color-on-primary));
+  background: var(--cat-segments-active, var(--cat-color-primary));
+}
+
+.cat-segments > button:focus-visible {
+  outline: 2px solid var(--cat-color-link);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .cat-progress[value] {
+    appearance: auto;
+  }
+
+  .cat-segments > button[aria-pressed='true'] {
+    border: 2px solid Highlight;
+  }
+}

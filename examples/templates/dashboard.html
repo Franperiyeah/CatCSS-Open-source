@@ -19,7 +19,7 @@
           >Nido</a
         >
         <div class="team">
-          <span class="avatar" data-id="S">S</span>
+          <span class="cat-avatar" data-id="S">S</span>
           <div><strong>Studio Alto</strong><small>Team · 3 members</small></div>
         </div>
         <nav>
@@ -115,17 +115,17 @@
         </div>
       </header>
       <div class="desk">
-        <div class="deskbar between">
+        <div class="deskbar cat-cluster cat-justify-between">
           <span>Studio Alto <span class="slash"> / </span> <b>Workspace</b></span>
           <div class="cat-cluster cat-gap-md">
             <a class="lang" href="dashboard-es.html" lang="es">ES</a
             ><a class="profile" href="settings.html"
-              ><span class="avatar" data-id="AM">AM</span><span data-name>Alex Mora</span></a
+              ><span class="cat-avatar" data-id="AM">AM</span><span data-name>Alex Mora</span></a
             >
           </div>
         </div>
         <main id="content">
-          <div class="between">
+          <div class="cat-cluster cat-justify-between">
             <div>
               <h1>Hi, <span data-name>Alex</span>.</h1>
               <p>Here’s what’s happening in your studio.</p>
@@ -148,20 +148,25 @@
           </div>
           <section id="projects">
             <h2>Active projects <span>03</span></h2>
-            <div class="three">
-              <article class="project panel">
+            <div class="three cat-grid">
+              <article class="project cat-panel cat-overflow-hidden">
                 <div aria-hidden="true" class="art art0"></div>
                 <div class="cat-p-md">
-                  <div class="between">
+                  <div class="cat-cluster cat-justify-between">
                     <strong>Costa Brava</strong><span class="tiny">75%</span>
                   </div>
                   <p>Art direction</p>
-                  <progress max="100" value="75" aria-label="Costa Brava"></progress>
-                  <div class="between">
-                    <div class="people">
-                      <span class="avatar" data-id="AM">AM</span
-                      ><span class="avatar" data-id="LC">LC</span
-                      ><span class="avatar" data-id="JD">JD</span>
+                  <progress
+                    class="cat-progress"
+                    max="100"
+                    value="75"
+                    aria-label="Costa Brava"
+                  ></progress>
+                  <div class="cat-cluster cat-justify-between">
+                    <div class="cat-avatar-group">
+                      <span class="cat-avatar" data-id="AM">AM</span
+                      ><span class="cat-avatar" data-id="LC">LC</span
+                      ><span class="cat-avatar" data-id="JD">JD</span>
                     </div>
                     <small
                       ><svg
@@ -182,19 +187,24 @@
                   </div>
                 </div>
               </article>
-              <article class="project panel">
+              <article class="project cat-panel cat-overflow-hidden">
                 <div aria-hidden="true" class="art art1"></div>
                 <div class="cat-p-md">
-                  <div class="between">
+                  <div class="cat-cluster cat-justify-between">
                     <strong>Forma Studio</strong><span class="tiny">48%</span>
                   </div>
                   <p>Visual identity</p>
-                  <progress max="100" value="48" aria-label="Forma Studio"></progress>
-                  <div class="between">
-                    <div class="people">
-                      <span class="avatar" data-id="AM">AM</span
-                      ><span class="avatar" data-id="LC">LC</span
-                      ><span class="avatar" data-id="JD">JD</span>
+                  <progress
+                    class="cat-progress"
+                    max="100"
+                    value="48"
+                    aria-label="Forma Studio"
+                  ></progress>
+                  <div class="cat-cluster cat-justify-between">
+                    <div class="cat-avatar-group">
+                      <span class="cat-avatar" data-id="AM">AM</span
+                      ><span class="cat-avatar" data-id="LC">LC</span
+                      ><span class="cat-avatar" data-id="JD">JD</span>
                     </div>
                     <small
                       ><svg
@@ -215,17 +225,24 @@
                   </div>
                 </div>
               </article>
-              <article class="project panel">
+              <article class="project cat-panel cat-overflow-hidden">
                 <div aria-hidden="true" class="art art2"></div>
                 <div class="cat-p-md">
-                  <div class="between"><strong>Orbit®</strong><span class="tiny">90%</span></div>
+                  <div class="cat-cluster cat-justify-between">
+                    <strong>Orbit®</strong><span class="tiny">90%</span>
+                  </div>
                   <p>Digital product</p>
-                  <progress max="100" value="90" aria-label="Orbit®"></progress>
-                  <div class="between">
-                    <div class="people">
-                      <span class="avatar" data-id="AM">AM</span
-                      ><span class="avatar" data-id="LC">LC</span
-                      ><span class="avatar" data-id="JD">JD</span>
+                  <progress
+                    class="cat-progress"
+                    max="100"
+                    value="90"
+                    aria-label="Orbit®"
+                  ></progress>
+                  <div class="cat-cluster cat-justify-between">
+                    <div class="cat-avatar-group">
+                      <span class="cat-avatar" data-id="AM">AM</span
+                      ><span class="cat-avatar" data-id="LC">LC</span
+                      ><span class="cat-avatar" data-id="JD">JD</span>
                     </div>
                     <small
                       ><svg
@@ -249,8 +266,8 @@
             </div>
           </section>
           <div class="lower">
-            <section id="tasks" class="panel cat-p-lg">
-              <div class="between">
+            <section id="tasks" class="cat-panel cat-overflow-hidden cat-p-lg">
+              <div class="cat-cluster cat-justify-between">
                 <h2>My tasks</h2>
                 <select id="filter" aria-label="Filter tasks">
                   <option value="all">All</option>
@@ -262,30 +279,30 @@
                 <label class="task"
                   ><input type="checkbox" data-task="0" /><span>Approve the summer campaign</span
                   ><small class="badge b0">Costa Brava</small
-                  ><span class="avatar" data-id="AM">AM</span></label
+                  ><span class="cat-avatar" data-id="AM">AM</span></label
                 ><label class="task"
                   ><input type="checkbox" data-task="1" /><span>Review the packaging proofs</span
                   ><small class="badge b1">Forma Studio</small
-                  ><span class="avatar" data-id="LC">LC</span></label
+                  ><span class="cat-avatar" data-id="LC">LC</span></label
                 ><label class="task"
                   ><input type="checkbox" data-task="2" /><span>Send the interactive prototype</span
                   ><small class="badge b2">Orbit®</small
-                  ><span class="avatar" data-id="JD">JD</span></label
+                  ><span class="cat-avatar" data-id="JD">JD</span></label
                 ><label class="task"
                   ><input type="checkbox" data-task="3" checked /><span
                     >Export the brand guidelines</span
                   ><small class="badge b0">Costa Brava</small
-                  ><span class="avatar" data-id="AM">AM</span></label
+                  ><span class="cat-avatar" data-id="AM">AM</span></label
                 ><label class="task"
                   ><input type="checkbox" data-task="4" checked /><span
                     >Share the final artwork</span
                   ><small class="badge b1">Forma Studio</small
-                  ><span class="avatar" data-id="LC">LC</span></label
+                  ><span class="cat-avatar" data-id="LC">LC</span></label
                 >
               </div>
               <small role="status" id="count"></small>
             </section>
-            <section class="panel cat-p-lg">
+            <section class="cat-panel cat-overflow-hidden cat-p-lg">
               <h2>Activity</h2>
               <p>Deliveries · Last 7 days</p>
               <div class="bars">
@@ -301,7 +318,7 @@
           </div>
           <dialog id="add" aria-labelledby="dialog-title">
             <form id="new-task">
-              <div class="between">
+              <div class="cat-cluster cat-justify-between">
                 <h2 id="dialog-title">New task</h2>
                 <button type="button" class="icon" aria-label="Close" id="dismiss">
                   <svg

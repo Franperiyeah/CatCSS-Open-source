@@ -9,6 +9,7 @@ const text = (html) =>
     .replace(/\s+/g, ' ')
     .trim();
 const componentFiles = {
+  workspace: 'workspace',
   buttons: 'button',
   cards: 'card',
   forms: 'form',

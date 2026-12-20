@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { lesson } from './lesson.mjs';
 import { generate } from './optimize.mjs';
 import { states, stateNames } from './states.mjs';
@@ -250,6 +251,14 @@ function pageHtml(page, lang, classes) {
     list,
     skip: t('Skip to content', 'Saltar al contenido'),
     language: t('Language', 'Idioma'),
+    gallery:
+      '<a class="gallery-link" href="' +
+      href('templates', lang) +
+      '"' +
+      (key === 'templates' ? ' aria-current="page"' : '') +
+      '><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>' +
+      t('Examples<span> with CatCSS</span>', 'Ejemplos<span> con CatCSS</span>') +
+      '</a>',
     languages: es
       ? '<a lang="en" href="' + alternate + '">English</a> <b>Español</b>'
       : '<b>English</b> <a lang="es" href="' + alternate + '">Español</a>',
@@ -291,6 +300,24 @@ export async function buildDocs(directory = 'dist') {
     const path = 'docs/' + file;
     if (!existsSync(path) || read(path) !== html) writeFileSync(path, html);
   }
+  // Keep the full framework out of the documentation's initial payload.
+  const js = read(directory + '/catcss.min.js')
+    .replaceAll('\r\n', '\n')
+    .trim();
+  const assets = {
+    css: read(directory + '/catcss.min.css').replaceAll('\r\n', '\n'),
+    js,
+    hash: createHash('sha256').update(js).digest('base64'),
+  };
+  const source = 'const assets=' + JSON.stringify(assets) + ';\n' + read('scripts/editor.js');
+  const compiled = require('esbuild').transformSync(source, {
+    format: 'iife',
+    minify: true,
+    target: 'es2020',
+    charset: 'utf8',
+  }).code;
+  mkdirSync('docs/assets', { recursive: true });
+  writeFileSync('docs/assets/editor.min.js', compiled);
   buildGuideIndex([...outputs.keys()]);
   generate(
     [...outputs.keys()]

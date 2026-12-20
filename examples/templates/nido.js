@@ -28,7 +28,7 @@
       .forEach(
         (el) => (el.textContent = el.closest('h1') ? prefs.alias.split(' ')[0] : prefs.alias),
       );
-    document.querySelectorAll('.person .avatar,.profile .avatar').forEach(
+    document.querySelectorAll('.person .cat-avatar,.profile .cat-avatar').forEach(
       (el) =>
         (el.textContent = prefs.alias
           .split(/\s+/)
@@ -62,7 +62,7 @@
     select.onchange = () => {
       const v = select.value;
       $('#account-name').textContent = v;
-      $('.person .avatar').textContent = ['AM', 'LC', 'JD'][select.selectedIndex];
+      $('.person .cat-avatar').textContent = ['AM', 'LC', 'JD'][select.selectedIndex];
       $('#email').textContent = ['alex', 'lucia', 'jon'][select.selectedIndex] + '@example.com';
     };
     select.onchange();

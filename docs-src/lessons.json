@@ -292,5 +292,10 @@
     "es": "Elige un diseño, abre su enlace y copia el archivo HTML junto a sus estilos. Prueba primero con datos de ejemplo.",
     "en": "Pick a layout, open the link and copy the HTML file along with its styles. Start with sample data.",
     "sample": "@card"
+  },
+  "workspace": {
+    "en": "Change value from 75 to 30. Update the percentage next to the project name too. Try adding your initials to the group.",
+    "es": "Cambia value de 75 a 30. Actualiza también el porcentaje junto al nombre del proyecto. Añade tus iniciales al grupo.",
+    "sample": ""
   }
 }

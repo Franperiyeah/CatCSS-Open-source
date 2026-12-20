@@ -20,6 +20,7 @@
 <a class="skip-guide cat-skip-link" href="#content">@@skip@@</a>
 <header><nav class="cat-container cat-cluster" aria-label="@@language@@">
 <picture><source media="(prefers-color-scheme: dark)" srcset="../branding/logos/catcss-dark.svg"><img class="cat-block" src="../branding/logos/catcss.svg" alt="CatCSS" width="128"></picture>
+@@gallery@@
 @@languages@@
 </nav></header>
 <div class="guide-layout cat-container cat-grid cat-items-start">

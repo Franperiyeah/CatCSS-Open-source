@@ -380,7 +380,7 @@ test('Card editor and copied markup match in both languages and themes', async (
 test('Form validation, recovery and reset work in both languages', async ({ page }) => {
   for (const suffix of ['', '-es']) {
     await page.goto(local('docs/brand' + suffix + '.html'));
-    await expect(page.locator('header nav a')).toHaveCount(1);
+    await expect(page.locator('header nav a[lang]')).toHaveCount(1);
     await expect(page.locator('#guide-links a[href="forms' + suffix + '.html"]')).toHaveCount(1);
     await page.goto(local('docs/forms' + suffix + '.html'));
     const field = page.locator('#demo-email'),
@@ -501,7 +501,7 @@ for (const suffix of ['', '-es']) {
         'href',
         key + suffix + '.html',
       );
-      await expect(page.locator('#guide-links a:not([href^="#"])')).toHaveCount(61);
+      await expect(page.locator('#guide-links a:not([href^="#"])')).toHaveCount(62);
       await expect(page.locator('header a[lang]')).toHaveAttribute(
         'href',
         key + (suffix ? '' : '-es') + '.html',
@@ -1134,4 +1134,118 @@ test('Intro skips level controls except for CSS optimization', async ({ page }) 
     await expect(page.locator('.guided')).toBeVisible();
     await expect(page.locator('.nido-gallery a')).toHaveCount(5);
   }
+});
+
+test('Project patterns use native progress and keyboard controls in both languages', async ({
+  page,
+}) => {
+  for (const suffix of ['', '-es']) {
+    await page.goto(local('docs/workspace' + suffix + '.html'));
+    await expect(page.getByRole('progressbar')).toHaveAttribute('value', '75');
+    await expect(page.locator('#panel .cat-avatar')).toHaveCount(2);
+    const options = page.locator('#period button');
+    await options.last().press('Enter');
+    await expect(page.locator('#price')).toContainText('144');
+    await expect(options.first()).toHaveAttribute('aria-pressed', 'false');
+    await options.first().press('Space');
+    await expect(page.locator('#price')).toContainText('15');
+    await expect(options.last()).toHaveAttribute('aria-pressed', 'false');
+    await page.goto(local('examples/templates/dashboard' + suffix + '.html'));
+    await expect(page.locator('.cat-panel .cat-progress')).toHaveCount(3);
+    await expect(page.locator('.cat-avatar-group').first()).toHaveCSS('display', 'flex');
+    await expect(page.locator('.project.cat-panel').first()).toHaveCSS('border-radius', '20px');
+  }
+});
+
+test('Header opens the local gallery without a homepage showcase', async ({ page }) => {
+  for (const [home, suffix] of [
+    ['index', ''],
+    ['es', '-es'],
+  ]) {
+    await page.goto(local('docs/' + home + '.html'));
+    await expect(page.locator('#in-use,main .nido-card')).toHaveCount(0);
+    const link = page.locator('header .gallery-link');
+    await expect(link).toHaveAttribute('href', 'templates' + suffix + '.html');
+    await expect(page.locator('#find-doc')).toBeVisible();
+    await expect(page.locator('#doc-theme')).toBeVisible();
+    await link.click();
+    await expect(link).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('.nido-gallery a')).toHaveCount(5);
+  }
+});
+
+test('Studio edits, scales, restores and exports a standalone page', async ({ page }, testInfo) => {
+  const { readFileSync } = require('node:fs');
+  for (const suffix of ['', '-es']) {
+    await page.goto(local('docs/buttons' + suffix + '.html'));
+    await page.selectOption('#variant', 'btn-secondary');
+    const open = page
+      .locator('.cat-code')
+      .filter({ has: page.locator('#snippet') })
+      .locator('.open-studio');
+    await expect(page.locator('.cat-studio')).toHaveCount(0);
+    await open.click();
+    const editor = page.locator('#studio-code');
+    const frame = page.frameLocator('.cat-studio iframe');
+    await expect(editor).toHaveValue(/btn-secondary/);
+    const sample =
+      '<div class="cat-flex cat-flex-column md:cat-flex-row"><span>Alpha</span><span>Beta</span></div>';
+    await editor.fill(sample);
+    const preview = frame.locator('div.cat-flex');
+    await expect(preview).toHaveText('AlphaBeta');
+    for (const size of [375, 768, 1280]) {
+      await page.click('[data-size="' + size + '"]');
+      await expect(preview).toHaveCSS('flex-direction', size < 768 ? 'column' : 'row');
+      expect(await preview.evaluate((el) => el.ownerDocument.defaultView.innerWidth)).toBe(size);
+    }
+    await page.selectOption('#studio-theme', 'dark');
+    await expect(frame.locator('html')).toHaveAttribute('data-cat-theme', 'dark');
+    await page.keyboard.press('Escape');
+    await expect(open).toBeFocused();
+    await open.click();
+    await expect(editor).toHaveValue(sample);
+    await page.evaluate(() =>
+      Object.defineProperty(navigator, 'clipboard', {
+        value: {
+          writeText: async (text) => {
+            window.studioCopied = text;
+          },
+        },
+        configurable: true,
+      }),
+    );
+    await page.click('#studio-copy');
+    expect(await page.evaluate(() => window.studioCopied)).toBe(sample);
+    const pending = page.waitForEvent('download');
+    await page.click('#studio-download');
+    const download = await pending;
+    const out = testInfo.outputPath('studio' + suffix + '.html');
+    await download.saveAs(out);
+    expect(readFileSync(out, 'utf8')).toContain(sample);
+    await page.click('#studio-reset');
+    await expect(editor).toHaveValue(/btn-secondary/);
+    await page.click('#studio-close');
+    await expect(page.locator('#snippet')).toContainText('btn-secondary');
+    await page.goto(local(out));
+    await expect(page.locator('.cat-flex')).toHaveCSS('display', 'flex');
+  }
+});
+test('Studio runs bundled CatCSS interactions and omits custom scripts', async ({ page }) => {
+  await page.goto(local('docs/accordion-es.html'));
+  await page
+    .locator('.cat-code')
+    .filter({ has: page.locator('#snippet') })
+    .locator('.open-studio')
+    .click();
+  const frame = page.frameLocator('.cat-studio iframe');
+  const first = frame.locator('.accordion-header').first();
+  await first.click();
+  await expect(first).toHaveAttribute('aria-expanded', 'true');
+  await page.fill(
+    '#studio-code',
+    '<p>Preview</p><script>document.body.textContent="Changed"</script><iframe></iframe>',
+  );
+  await expect(frame.locator('p')).toHaveText('Preview');
+  await expect(frame.locator('iframe')).toHaveCount(0);
+  await expect(page.locator('.studio-status [role=status]')).toContainText('omitido');
 });

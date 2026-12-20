@@ -3,7 +3,7 @@
   const es = root.lang === 'es';
   const t = (english, spanish) => (es ? spanish : english);
   const toolbar = document.querySelector('header nav');
-  toolbar.setAttribute('aria-label', t('Guide preferences', 'Preferencias de la guía'));
+  toolbar.setAttribute('aria-label', t('Examples and preferences', 'Ejemplos y preferencias'));
   const tools = document.createElement('div');
   tools.className = 'doc-tools';
   tools.innerHTML =
@@ -20,7 +20,7 @@
     '</option><option value="dark">' +
     t('Dark', 'Oscuro') +
     '</option></select></label>';
-  toolbar.querySelector('picture').after(tools);
+  toolbar.querySelector('.gallery-link').after(tools);
   function save(key, value) {
     try {
       localStorage.setItem('catcss.docs.' + key, value);
@@ -151,6 +151,7 @@
   });
   input.addEventListener('input', render);
   document.addEventListener('keydown', (event) => {
+    if (document.querySelector('.cat-studio[open]')) return;
     if (
       (event.ctrlKey || event.metaKey) &&
       event.key.toLowerCase() === 'k' &&

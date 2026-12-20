@@ -30,6 +30,31 @@
       } catch {}
     });
   }
+  let loading;
+  async function launch(button, code) {
+    if (!loading)
+      loading = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'assets/editor.min.js';
+        script.onload = resolve;
+        script.onerror = () => {
+          script.remove();
+          reject(new Error('editor'));
+        };
+        document.head.append(script);
+      });
+    button.disabled = true;
+    try {
+      await loading;
+      button.disabled = false;
+      button.focus();
+      window.catOpenEditor(code);
+    } catch {
+      loading = undefined;
+      button.disabled = false;
+      button.textContent = es ? 'Reintentar' : 'Retry';
+    }
+  }
   const token =
     /<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|<\/?[\w!-]+|[\w:-]+(?=\s*=)|"[^"]*"|'[^']*'|--[\w-]+|\.[\w-]+(?=\s*[{,])|[\w-]+(?=\s*:)|#[\da-f]+|\b\d+(?:\.\d+)?(?:px|rem|%)?|\bnpm\b|\/?>/gi;
   for (const pre of document.querySelectorAll('main pre')) {
@@ -47,7 +72,13 @@
     const label = es ? 'Copiar' : 'Copy';
     copy.textContent = label;
     copy.setAttribute('aria-live', 'polite');
-    bar.append(name, copy);
+    const edit = document.createElement('button');
+    edit.type = 'button';
+    edit.className = 'open-studio';
+    edit.textContent = es ? 'Editar' : 'Edit';
+    edit.setAttribute('aria-haspopup', 'dialog');
+    edit.addEventListener('click', () => launch(edit, code));
+    bar.append(name, edit, copy);
     pre.before(shell);
     shell.append(bar, pre);
     function highlight() {
@@ -66,6 +97,8 @@
                   ? 'Clase'
                   : 'Class');
       name.textContent = file;
+      edit.hidden =
+        !/\.html$/.test(file) || !/<(?!link\b|meta\b|script\b|style\b)[a-z][\w-]*[\s>]/i.test(raw);
       shell.hidden = !raw.trim();
       const frag = document.createDocumentFragment();
       let offset = 0;
