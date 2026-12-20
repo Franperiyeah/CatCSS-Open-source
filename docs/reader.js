@@ -55,6 +55,44 @@
       button.textContent = es ? 'Reintentar' : 'Retry';
     }
   }
+  // Keep the header demo separate from each snippet's draft.
+  const studio = document.createElement('button');
+  studio.type = 'button';
+  studio.className = 'studio-launch';
+  studio.setAttribute('aria-haspopup', 'dialog');
+  studio.setAttribute('aria-label', 'CatCSS Studio');
+  studio.innerHTML =
+    '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span>CatCSS </span>Studio';
+  document.querySelector('.gallery-link').after(studio);
+  const starter = document.createElement('code');
+  const t = (en, sp) => (es ? sp : en);
+  starter.textContent = `<article class="cat-panel cat-p-lg">
+  <span class="badge badge-success">CatCSS Studio</span>
+  <h1>${t('Hello, world!', '¡Hola, mundo!')}</h1>
+  <p>${t('Edit this text and watch the preview change.', 'Cambia este texto y mira cómo se actualiza la vista previa.')}</p>
+
+  <div class="cat-flex cat-flex-column md:cat-flex-row cat-gap-sm cat-mt-lg">
+    <button class="btn btn-primary" data-cat-dialog="hello">
+      ${t('Say hello', 'Saludar')}
+    </button>
+    <button class="btn btn-secondary" data-cat-dialog="tip">
+      ${t('Try a challenge', 'Probar un reto')}
+    </button>
+  </div>
+</article>
+
+<dialog class="cat-dialog" id="hello" aria-labelledby="welcome">
+  <h2 id="welcome">${t('Hello from CatCSS!', '¡Hola desde CatCSS!')}</h2>
+  <p>${t('Change the heading in the editor and click again.', 'Cambia el título en el editor y vuelve a pulsar el botón.')}</p>
+  <button class="btn btn-primary" data-cat-close>${t('Close', 'Cerrar')}</button>
+</dialog>
+
+<dialog class="cat-dialog" id="tip" aria-labelledby="challenge">
+  <h2 id="challenge">${t('From column to row', 'De columna a fila')}</h2>
+  <p>${t('Switch from 375 to 768 px. Then replace md:cat-flex-row with lg:cat-flex-row and compare the buttons again.', 'Cambia de 375 a 768 px. Después sustituye md:cat-flex-row por lg:cat-flex-row y vuelve a comparar los botones.')}</p>
+  <button class="btn btn-primary" data-cat-close>${t('Got it', 'Entendido')}</button>
+</dialog>`;
+  studio.addEventListener('click', () => launch(studio, starter));
   const token =
     /<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|<\/?[\w!-]+|[\w:-]+(?=\s*=)|"[^"]*"|'[^']*'|--[\w-]+|\.[\w-]+(?=\s*[{,])|[\w-]+(?=\s*:)|#[\da-f]+|\b\d+(?:\.\d+)?(?:px|rem|%)?|\bnpm\b|\/?>/gi;
   for (const pre of document.querySelectorAll('main pre')) {

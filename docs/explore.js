@@ -3,7 +3,10 @@
   const es = root.lang === 'es';
   const t = (english, spanish) => (es ? spanish : english);
   const toolbar = document.querySelector('header nav');
-  toolbar.setAttribute('aria-label', t('Examples and preferences', 'Ejemplos y preferencias'));
+  toolbar.setAttribute(
+    'aria-label',
+    t('Examples, Studio and preferences', 'Ejemplos, Studio y preferencias'),
+  );
   const tools = document.createElement('div');
   tools.className = 'doc-tools';
   tools.innerHTML =
@@ -27,6 +30,10 @@
     } catch {
       /* Allow private browsing. */
     }
+  }
+  for (const entry of toolbar.querySelectorAll('a[lang],b')) {
+    entry.dataset.short = (entry.lang || root.lang).toUpperCase();
+    if (entry.lang) entry.setAttribute('aria-label', entry.textContent);
   }
   const language = toolbar.querySelector('a[lang]');
   language.addEventListener('click', () => save('language', language.lang));

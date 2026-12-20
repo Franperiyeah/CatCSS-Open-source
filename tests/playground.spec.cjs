@@ -1249,3 +1249,43 @@ test('Studio runs bundled CatCSS interactions and omits custom scripts', async (
   await expect(frame.locator('iframe')).toHaveCount(0);
   await expect(page.locator('.studio-status [role=status]')).toContainText('omitido');
 });
+
+test('Header Studio opens a bilingual starter without replacing snippet drafts', async ({
+  page,
+}) => {
+  for (const [home, lang] of [
+    ['es', 'es'],
+    ['index', 'en'],
+  ]) {
+    await page.goto(local('docs/' + home + '.html'));
+    const open = page.getByRole('button', { name: 'CatCSS Studio', exact: true });
+    await expect(open).toBeVisible();
+    await expect(page.locator('.cat-studio')).toHaveCount(0);
+    await open.click();
+    const frame = page.frameLocator('.cat-studio iframe');
+    await expect(frame.locator('h1')).toHaveText(lang === 'es' ? '¡Hola, mundo!' : 'Hello, world!');
+    await frame.locator('[data-cat-dialog=hello]').click();
+    await expect(frame.locator('#hello')).toBeVisible();
+    await frame.locator('#hello button').click();
+    await frame.locator('[data-cat-dialog=tip]').click();
+    await expect(frame.locator('#tip')).toBeVisible();
+    await frame.locator('#tip button').click();
+    await page.click('[data-size="375"]');
+    await expect(frame.locator('.cat-flex')).toHaveCSS('flex-direction', 'column');
+    await page.click('[data-size="768"]');
+    await expect(frame.locator('.cat-flex')).toHaveCSS('flex-direction', 'row');
+    await page.click('#studio-close');
+    await expect(open).toBeFocused();
+  }
+  await page.goto(local('docs/buttons-es.html'));
+  await page.click('.studio-launch');
+  await page.fill('#studio-code', '<p>Mi prueba</p>');
+  await page.click('#studio-close');
+  await page.locator('.open-studio:visible').first().click();
+  await expect(page.locator('#studio-code')).toHaveValue(/btn-primary/);
+  await page.click('#studio-close');
+  await page.click('.studio-launch');
+  await expect(page.locator('#studio-code')).toHaveValue('<p>Mi prueba</p>');
+  await page.click('#studio-reset');
+  await expect(page.locator('#studio-code')).toHaveValue(/Hola, mundo/);
+});
