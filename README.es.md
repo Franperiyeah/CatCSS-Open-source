@@ -6,15 +6,15 @@
 
 [English](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/README.md) · **Español** · [Identidad visual](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/branding/README.md) · [npm](https://www.npmjs.com/package/catcss) · [Comunicar un problema](https://github.com/Franperiyeah/CatCSS-Open-source/issues)
 
-## Elige una versión
-
-Los ejemplos usan `2.0.0-beta.1`. Las clases y los temas pueden cambiar. Para probar la beta antes de su publicación, ejecuta `npm pack` en la raíz del framework e instala el archivo generado desde tu proyecto.
+## Instalar CatCSS 2.0
 
 ```sh
-npm install ./catcss-2.0.0-beta.1.tgz
+npm install catcss@2.0.0
 ```
 
-Ajusta la ruta al archivo. Si necesitas la versión anterior, usa `npm install catcss@1.1.0`.
+### Migrar desde 1.1.0
+
+La ruta `catcss/dist/catcss.css` se mantiene. Si importas archivos de origen, los estilos se han trasladado a `src/css/` y los scripts a `src/js/`. Por ejemplo, sustituye `src/components/buttons.css` por `src/css/components/button.css`. Para incluir también las variables de diseño y los temas, usa la hoja completa. Comprueba los controles interactivos con teclado y revisa ambos temas. Si necesitas mantener la versión anterior, usa `npm install catcss@1.1.0`.
 
 Con un empaquetador puedes importar el CSS y, si usas componentes interactivos, el JavaScript.
 
@@ -60,7 +60,7 @@ Guarda este ejemplo como `demo.html` en la raíz del repositorio. La tarjeta res
 
 | Archivo en `dist/`         | Contenido                                                          |
 | -------------------------- | ------------------------------------------------------------------ |
-| `catcss.min.css`           | Core, grid de 12 columnas, 13 componentes y 172 utilidades         |
+| `catcss.min.css`           | Core, grid de 12 columnas, componentes y utilidades adaptables     |
 | `catcss-core.min.css`      | Variables de diseño, reset, tipografía, foco y temas               |
 | `catcss-utilities.min.css` | Utilidades con espaciado, tipografía, bordes, sombras y movimiento |
 

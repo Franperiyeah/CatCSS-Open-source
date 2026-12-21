@@ -6,15 +6,15 @@
 
 **English** · [Español](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/README.es.md) · [Visual identity](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/branding/README.md) · [npm](https://www.npmjs.com/package/catcss) · [Report an issue](https://github.com/Franperiyeah/CatCSS-Open-source/issues)
 
-## Choose a version
-
-The examples use `2.0.0-beta.1`. Classes and themes may change. To try the beta before publication, run `npm pack` at the framework root and install the generated archive from your project.
+## Install CatCSS 2.0
 
 ```sh
-npm install ./catcss-2.0.0-beta.1.tgz
+npm install catcss@2.0.0
 ```
 
-Adjust the archive path as needed. For the previous release, use `npm install catcss@1.1.0`.
+### Migrate from 1.1.0
+
+The `catcss/dist/catcss.css` import still works. If you import sources directly, styles moved to `src/css/` and scripts to `src/js/`. For example, replace `src/components/buttons.css` with `src/css/components/button.css`. Use the full stylesheet to include design tokens and themes. Test interactive controls with a keyboard and review both themes. To keep the previous version, use `npm install catcss@1.1.0`.
 
 With a bundler, import the stylesheet and optionally the JavaScript for interactive components.
 
@@ -60,7 +60,7 @@ Save this as `demo.html` at the repository root. The card uses the system theme.
 
 | File in `dist/`            | Includes                                                             |
 | -------------------------- | -------------------------------------------------------------------- |
-| `catcss.min.css`           | Core, 12-column grid, 13 components and 172 utilities                |
+| `catcss.min.css`           | Core, 12-column grid, components and responsive utilities            |
 | `catcss-core.min.css`      | Design tokens, reset, typography, focus styles and themes            |
 | `catcss-utilities.min.css` | Standalone utilities with spacing, type, borders, shadows and motion |
 

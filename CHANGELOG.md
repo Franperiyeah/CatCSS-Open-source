@@ -4,7 +4,11 @@
 
 ## English
 
-### 2.0.0-beta.1 · Unreleased
+### 2.0.0
+
+The CSS and JavaScript bundles are unchanged from 2.0.0-beta.1. See the README for migration steps from 1.1.0.
+
+### 2.0.0-beta.1
 
 - Added separate core, utilities and full CSS bundles, design tokens and theme support.
 - Moved guides, Studio, examples and their tests to CatCSS Website.
@@ -22,7 +26,11 @@ Initial release of this project on npm.
 
 ## Español
 
-### 2.0.0-beta.1 · Sin publicar
+### 2.0.0
+
+El CSS y JavaScript compilados son idénticos a los de 2.0.0-beta.1. Consulta los pasos de migración desde 1.1.0 en el README.
+
+### 2.0.0-beta.1
 
 - Distribuciones de estilos base, utilidades y CSS completo, variables de diseño y temas.
 - Traslado de las guías, Studio, los ejemplos y sus pruebas a CatCSS Website.

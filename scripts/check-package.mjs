@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 const root = process.cwd();
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 assert.equal(pkg.name, 'catcss');
-if (pkg.version.includes('-beta.')) assert.equal(pkg.publishConfig?.tag, 'beta');
+assert.equal(pkg.publishConfig?.tag, pkg.version.includes('-') ? 'beta' : 'latest');
 const npm = process.env.npm_execpath;
 assert(npm, 'Run with npm run pack:check');
 const temp = mkdtempSync(join(tmpdir(), 'catcss-package-'));
