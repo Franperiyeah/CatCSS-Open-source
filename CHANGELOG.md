@@ -6,6 +6,10 @@
 
 ### Unreleased
 
+- Added scrollable tables with compact rows, stripes, numeric alignment and row highlighting.
+
+- Added field groups, native date and file controls, choice labels and checkbox switches.
+
 - Restore visible keyboard focus for .btn on default surfaces in both themes. Override --cat-btn-focus-ring on custom backgrounds. Disabled primary and secondary buttons no longer use hover colors. Prefer native disabled. The aria-disabled attribute alone does not prevent activation.
 
 ### 2.0.0
@@ -31,6 +35,10 @@ Initial release of this project on npm.
 ## Español
 
 ### Sin publicar
+
+- Tablas con desplazamiento horizontal, filas compactas, bandas, alineación numérica y resaltado.
+
+- Nuevos grupos de campos, controles de fecha y archivo, etiquetas de selección e interruptores.
 
 - El foco de teclado de .btn vuelve a distinguirse sobre los fondos predeterminados en ambos temas. En fondos personalizados puedes cambiar --cat-btn-focus-ring. Los botones primarios y secundarios desactivados conservan su color al pasar el puntero. Usa disabled cuando sea posible. El atributo aria-disabled por sí solo no impide la activación.
 

@@ -25,6 +25,89 @@
         <button class="accordion-header">Details</button>
         <div class="accordion-content">Review the project.</div>
       </div>
+      <form id="project-settings">
+        <div class="cat-field">
+          <label for="project-name">Project name</label>
+          <input
+            class="cat-control"
+            id="project-name"
+            name="project"
+            type="text"
+            value="Nido"
+            aria-describedby="project-help"
+          />
+          <small class="cat-form-help" id="project-help">Shown in the team dashboard.</small>
+        </div>
+        <div class="cat-field">
+          <label for="launch">Launch date</label>
+          <input class="cat-control" type="date" id="launch" name="launch" />
+        </div>
+        <fieldset class="cat-field">
+          <legend>Visibility</legend>
+          <label class="cat-choice"
+            ><input type="radio" name="access" value="team" checked /> Team only</label
+          >
+          <label class="cat-choice"
+            ><input type="radio" name="access" value="public" /> Public</label
+          >
+        </fieldset>
+        <div class="cat-field">
+          <label for="cover">Cover image</label>
+          <input
+            class="cat-control"
+            id="cover"
+            name="cover"
+            type="file"
+            accept="image/png,image/jpeg"
+          />
+        </div>
+        <label class="cat-choice"
+          ><input type="checkbox" class="cat-switch" role="switch" name="updates" checked /> Weekly
+          summary</label
+        >
+        <button type="reset">Reset settings</button>
+      </form>
+      <div class="cat-table-scroll" role="region" aria-labelledby="team-caption" tabindex="0">
+        <table class="cat-table cat-table-striped cat-table-hover">
+          <caption id="team-caption">
+            Nido · Team activity
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              <th scope="col">Owner</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="cat-table-number">Tasks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Atlas</th>
+              <td>Ana Ruiz</td>
+              <td>In progress</td>
+              <td class="cat-table-number">12</td>
+            </tr>
+            <tr>
+              <th scope="row">Orbit</th>
+              <td>Leo Chen</td>
+              <td>In review</td>
+              <td class="cat-table-number">5</td>
+            </tr>
+            <tr>
+              <th scope="row">Delta</th>
+              <td>Eva Costa</td>
+              <td>Completed</td>
+              <td class="cat-table-number">103</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="3">Total</th>
+              <td class="cat-table-number">120</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
     </main>
   </body>
 </html>

@@ -433,3 +433,48 @@ for (const file of ['catcss.css', 'catcss.min.css']) {
     });
   }
 }
+
+for (const file of ['catcss.css', 'catcss.min.css'])
+  for (const theme of ['light', 'dark']) {
+    test('Project controls ' + file + ' ' + theme, async ({ page }) => {
+      await page.goto(require('node:url').pathToFileURL(resolve('tests/components.html')).href);
+      await page.evaluate((t) => {
+        document.documentElement.setAttribute('data-cat-theme', t);
+        document.querySelectorAll('link[rel=stylesheet]').forEach((x) => x.remove());
+      }, theme);
+      await page.addStyleTag({ path: resolve('dist', file) });
+      const group = page.locator('#project-settings');
+      await expect(group.locator('.cat-field').first()).toHaveCSS('display', 'grid');
+      const toggle = group.getByRole('switch');
+      await toggle.focus();
+      await page.keyboard.press('Space');
+      await expect(toggle).not.toBeChecked();
+      await expect(toggle).toHaveCSS('outline-style', 'solid');
+      await group.getByLabel('Public').check();
+      await group.getByLabel('Launch date').fill('2027-01-01');
+      await group.getByRole('button', { name: 'Reset settings' }).click();
+      await expect(toggle).toBeChecked();
+      await expect(group.getByLabel('Team only')).toBeChecked();
+      await expect(group.getByLabel('Launch date')).toHaveValue('');
+      await expect(group.evaluate((el) => el.scrollWidth <= el.clientWidth)).resolves.toBeTruthy();
+      await page.emulateMedia({ forcedColors: 'active' });
+      await expect(toggle).toHaveCSS('appearance', 'auto');
+    });
+  }
+
+for (const theme of ['light', 'dark'])
+  test('Responsive team table ' + theme, async ({ page }) => {
+    await page.goto(require('node:url').pathToFileURL(resolve('tests/components.html')).href);
+    await page.evaluate((t) => (document.documentElement.dataset.catTheme = t), theme);
+    const region = page.getByRole('region', { name: 'Nido · Team activity' });
+    await expect(region.getByRole('columnheader')).toHaveCount(4);
+    await expect(region.getByText('103')).toHaveCSS('text-align', 'end');
+    await region.evaluate((el) => (el.style.width = '245px'));
+    await region.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => region.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+    const cell = region.getByText('103');
+    const before = await cell.evaluate((el) => el.clientHeight);
+    await region.locator('table').evaluate((el) => el.classList.add('cat-table-compact'));
+    await expect.poll(() => cell.evaluate((el) => el.clientHeight)).toBeLessThan(before);
+  });

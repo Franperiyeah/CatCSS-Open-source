@@ -1,0 +1,57 @@
+.cat-table-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--cat-color-border);
+  border-radius: var(--cat-border-radius-form);
+}
+
+.cat-table-scroll:focus-visible {
+  outline: 3px solid var(--cat-color-text);
+  outline-offset: 2px;
+}
+
+.cat-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--cat-color-background);
+  color: var(--cat-color-text);
+  text-align: start;
+}
+
+.cat-table > caption {
+  text-align: start;
+  font-weight: 700;
+  padding: var(--cat-spacing-md);
+  background: var(--cat-color-background);
+  color: var(--cat-color-text);
+}
+
+.cat-table > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+  padding: var(--cat-table-padding, var(--cat-spacing-md));
+  text-align: inherit;
+  border-block-start: 1px solid var(--cat-color-border);
+  vertical-align: middle;
+}
+
+.cat-table > :is(thead, tfoot),
+.cat-table-striped > tbody > tr:nth-child(even) {
+  background: var(--cat-color-surface);
+}
+
+.cat-table > tfoot {
+  font-weight: 700;
+}
+
+.cat-table-compact {
+  --cat-table-padding: var(--cat-spacing-sm);
+}
+
+.cat-table > :is(thead, tbody, tfoot) > tr > .cat-table-number {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-table-hover > tbody > tr:is(:hover, :focus-within) {
+  background: color-mix(in srgb, var(--cat-color-primary) 10%, var(--cat-color-background));
+}
