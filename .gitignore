@@ -42,10 +42,6 @@ coverage/
 test-results/
 playwright-report/
 
-# Documentation builds
-docs/dist/
-docs/.astro/
-
 # Temporary files
 *.tmp
 *.temp

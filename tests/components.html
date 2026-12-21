@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CatCSS component checks</title>
+    <link rel="stylesheet" href="../dist/catcss.min.css" />
+    <script defer src="../dist/catcss.min.js"></script>
+  </head>
+  <body>
+    <main class="cat-p-md">
+      <h1>Project settings</h1>
+      <article class="card">
+        <h2>Design review</h2>
+        <span class="badge badge-success">Active</span
+        ><progress class="cat-progress" aria-label="Tasks" value="3" max="4">75%</progress>
+      </article>
+      <form>
+        <label>Email<input type="email" name="email" autocomplete="email" /></label
+        ><button class="btn btn-primary" type="submit">Save</button
+        ><button class="btn btn-secondary" type="reset">Reset</button>
+      </form>
+      <div class="alert alert-success" role="status">Saved</div>
+      <div class="accordion">
+        <button class="accordion-header">Details</button>
+        <div class="accordion-content">Review the project.</div>
+      </div>
+    </main>
+  </body>
+</html>

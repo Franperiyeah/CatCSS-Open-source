@@ -18,7 +18,7 @@ Para usar 1.1.0 con un empaquetador, importa la hoja de estilos `import 'catcss/
 
 ## Prueba la versión 2.0 en local
 
-Clona la rama de desarrollo y abre `docs/es.html` o `examples/playground/es.html` en el navegador. Los archivos compilados ya están incluidos.
+Clona la rama de desarrollo. Los archivos compilados ya están incluidos.
 
 ```sh
 git clone --branch develop https://github.com/Franperiyeah/CatCSS-Open-source.git
@@ -40,7 +40,9 @@ Guarda este ejemplo como `demo.html` en la raíz del repositorio. La tarjeta res
     <main class="cat-p-lg">
       <article class="card">
         <h1 class="card-header">Primeros pasos</h1>
-        <a href="./examples/playground/es.html#tarjetas">Explorar tarjetas</a>
+        <a href="https://github.com/Franperiyeah/CatCSS-Website/tree/develop/docs-src/es/cards.html"
+          >Ver ejemplo de tarjetas</a
+        >
       </article>
     </main>
   </body>
@@ -57,17 +59,17 @@ Guarda este ejemplo como `demo.html` en la raíz del repositorio. La tarjeta res
 
 Para las pestañas, los acordeones y las alertas descartables, añade `<script defer src="./dist/catcss.min.js"></script>`. El paquete también incluye navegación móvil, controles para diálogos nativos y cierre de ayudas con Escape.
 
-La [guía](./docs/es.html) y los [19 ejemplos](./examples/playground/es.html) son archivos HTML. Ábrelos en local para interactuar con ellos.
+La documentación bilingüe, Studio, las plantillas y el playground se mantienen en [CatCSS Website](https://github.com/Franperiyeah/CatCSS-Website/tree/develop).
 
-[Colores semánticos](./docs/semantic-es.html) · [Tipografía](./docs/typography-es.html) · [Espaciado y dimensiones](./docs/spacing-es.html) · [Bordes y radios](./docs/borders-es.html) · [Sombras e interacción](./docs/shadows-es.html)
+[Playground](https://github.com/Franperiyeah/CatCSS-Website/tree/develop/public/examples/playground) · [Guías](https://github.com/Franperiyeah/CatCSS-Website/tree/develop/docs-src/es)
 
 ## Optimizar CSS en desarrollo
 
-La [estructura de la guía](./docs/composition-es.html) usa CatCSS. El proceso de compilación genera una [hoja optimizada](./docs/optimize-es.html) para todas sus páginas. Para tu propio sitio, ejecuta desde el repositorio con las dependencias de desarrollo instaladas y sustituye la carpeta de ejemplo por tus archivos.
+Con las dependencias de desarrollo instaladas, genera una hoja optimizada para tu HTML. Sustituye demo.html por tu archivo o carpeta.
 
 ```sh
 npm run build
-npm run optimize -- examples/playground --out dist/site.min.css --keep cat-bg-success,cat-bg-danger
+npm run optimize -- demo.html --out dist/site.min.css --keep cat-bg-success,cat-bg-danger
 ```
 
 El optimizador conserva componentes y estilos base. Incluye las clases construidas dinámicamente con `--keep`.
@@ -82,7 +84,7 @@ Usa Node.js y npm. Edita `src/` y vuelve a generar `dist/`.
 
 ```sh
 npm ci
-npm run docs:build
+npm test
 npm run check
 npm run build:report
 ```

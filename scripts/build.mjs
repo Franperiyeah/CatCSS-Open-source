@@ -1,6 +1,5 @@
 import { stateCSS } from './states.mjs';
 import { responsiveCSS } from './responsive.mjs';
-import { buildDocs } from './docs-build.mjs';
 import { build } from 'esbuild';
 import { mkdir, appendFile } from 'node:fs/promises';
 
@@ -67,7 +66,6 @@ async function buildFramework() {
     await buildFile(entry, true);
   }
 
-  await buildDocs(outputDirectory);
   console.log('\nCatCSS build completed successfully!\n');
 }
 

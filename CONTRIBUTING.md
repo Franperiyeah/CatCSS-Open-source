@@ -14,21 +14,21 @@ Fork the repository, clone your fork and open its root directory. Use Node.js 26
 
 ```sh
 git switch develop
-git switch -c docs/improve-card-example
+git switch -c fix/card-spacing
 npm ci
 npm run build
 ```
 
 If your fork only contains the default branch, first fetch the development branch with `git fetch https://github.com/Franperiyeah/CatCSS-Open-source.git develop` and create it with `git switch -c develop FETCH_HEAD`. Then continue from the second command.
 
-Open [the English guide](docs/index.html) or [the playground](examples/playground/index.html) in a browser. These pages work from disk.
+Find the guides and examples in [CatCSS Website](https://github.com/Franperiyeah/CatCSS-Website/tree/develop).
 
 ### Make a focused change
 
 - Edit CSS in `src/css/` and interaction logic in `src/js/`. Keep class names compatible or explain the migration.
-- Edit the matching sources in `docs-src/` and examples in `examples/playground/` in both languages when possible. Flag missing translations in your pull request.
-- Run `npm run docs:build` for guides alone or `npm run build` after changing source or documentation. It regenerates `dist/` and `docs/search-index.js`. Include changed outputs in the commit. Edit the sources to change generated content.
-- Add a regression test in `tests/playground.spec.cjs` for behavior changes. For a first contribution, try improving a confusing example and check both languages.
+- Send guide updates to CatCSS Website in both languages.
+- Run `npm run build` and commit the regenerated files in `dist/`.
+- Add a regression test in `tests/framework.spec.cjs` for behavior changes. For a first contribution, try improving a confusing example and check both languages.
 
 ### Check your work
 
@@ -59,21 +59,21 @@ Crea un fork, clónalo y abre su carpeta raíz. Usa Node.js 26 para coincidir co
 
 ```sh
 git switch develop
-git switch -c docs/mejorar-ejemplo-tarjetas
+git switch -c fix/espaciado-tarjetas
 npm ci
 npm run build
 ```
 
 Si tu fork solo contiene la rama predeterminada, ejecuta primero `git fetch https://github.com/Franperiyeah/CatCSS-Open-source.git develop` y crea la rama con `git switch -c develop FETCH_HEAD`. Continúa desde el segundo comando.
 
-Abre [la guía en español](docs/es.html) o [el playground](examples/playground/es.html) en el navegador. Funcionan desde el disco.
+Consulta las guías y ejemplos en [CatCSS Website](https://github.com/Franperiyeah/CatCSS-Website/tree/develop).
 
 ### Preparar un cambio
 
 - Edita los estilos en `src/css/` y las interacciones en `src/js/`. Mantén las clases existentes o explica cómo migrar.
-- Actualiza los originales en `docs-src/` y los ejemplos de `examples/playground/` en ambos idiomas cuando sea posible. Indica en la propuesta si queda alguna traducción pendiente.
-- Ejecuta `npm run docs:build` para regenerar solo las guías o `npm run build` tras modificar el código o la documentación. Regenera `dist/` y `docs/search-index.js`. Incluye los resultados modificados en el commit. Para cambiar el contenido generado, edita los archivos de origen.
-- Añade una prueba en `tests/playground.spec.cjs` si cambia el comportamiento. Como primera contribución, puedes aclarar un ejemplo y comprobar los dos idiomas.
+- Envía las mejoras de las guías a CatCSS Website en ambos idiomas.
+- Ejecuta `npm run build` e incluye los archivos regenerados en `dist/`.
+- Añade una prueba en `tests/framework.spec.cjs` si cambia el comportamiento. Como primera contribución, puedes aclarar un ejemplo y comprobar los dos idiomas.
 
 ### Comprobar el resultado
 

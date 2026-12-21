@@ -39,8 +39,8 @@ jobs:
 
       - name: Check committed distribution
         run: |
-          git diff --exit-code -- dist docs
-          test -z "$(git ls-files --others --exclude-standard -- dist docs)"
+          git diff --exit-code -- dist
+          test -z "$(git ls-files --others --exclude-standard -- dist)"
 
       - name: Install Chromium
         run: npx --no-install playwright install --with-deps chromium

@@ -18,7 +18,7 @@ For 1.1.0, import the stylesheet with your bundler `import 'catcss/dist/catcss.c
 
 ## Try 2.0 locally
 
-Clone the development branch, then open `docs/index.html` or `examples/playground/index.html` in your browser. The compiled files are included.
+Clone the development branch. Compiled assets are included.
 
 ```sh
 git clone --branch develop https://github.com/Franperiyeah/CatCSS-Open-source.git
@@ -40,7 +40,9 @@ Save this as `demo.html` at the repository root. The card uses the system theme.
     <main class="cat-p-lg">
       <article class="card">
         <h1 class="card-header">First steps</h1>
-        <a href="./examples/playground/index.html#tarjetas">Explore cards</a>
+        <a href="https://github.com/Franperiyeah/CatCSS-Website/tree/develop/docs-src/en/cards.html"
+          >View card examples</a
+        >
       </article>
     </main>
   </body>
@@ -57,17 +59,17 @@ Save this as `demo.html` at the repository root. The card uses the system theme.
 
 For tabs, accordions and dismissible alerts, add `<script defer src="./dist/catcss.min.js"></script>`. The bundle also includes mobile navigation, native dialog controls and Escape for tooltips.
 
-The [guide](./docs/index.html) and [19 examples](./examples/playground/index.html) are HTML files. Open them locally to interact with them.
+Find the bilingual guides, Studio, templates and playground in [CatCSS Website](https://github.com/Franperiyeah/CatCSS-Website/tree/develop).
 
-[Semantic colors](./docs/semantic.html) · [Typography](./docs/typography.html) · [Spacing and sizing](./docs/spacing.html) · [Borders and radii](./docs/borders.html) · [Shadows and interaction](./docs/shadows.html)
+[Playground](https://github.com/Franperiyeah/CatCSS-Website/tree/develop/public/examples/playground) · [Guides](https://github.com/Franperiyeah/CatCSS-Website/tree/develop/docs-src/en)
 
 ## Optimize CSS in development
 
-The [guide layout](./docs/composition.html) uses CatCSS. The build generates an [optimized stylesheet](./docs/optimize.html) for all guide pages. To build your own, run these commands from the repository with development dependencies installed and replace the example folder with your source files.
+Install the development dependencies and build a stylesheet for your HTML. Replace demo.html with your own file or directory.
 
 ```sh
 npm run build
-npm run optimize -- examples/playground --out dist/site.min.css --keep cat-bg-success,cat-bg-danger
+npm run optimize -- demo.html --out dist/site.min.css --keep cat-bg-success,cat-bg-danger
 ```
 
 The optimizer retains components and base styles. List dynamically constructed class names with `--keep`.
@@ -82,7 +84,7 @@ Use Node.js and npm. Edit `src/`, then regenerate `dist/`.
 
 ```sh
 npm ci
-npm run docs:build
+npm test
 npm run check
 npm run build:report
 ```
