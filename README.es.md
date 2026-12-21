@@ -1,20 +1,27 @@
-<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./branding/logos/catcss-dark.svg"><img src="./branding/logos/catcss.svg" width="320" alt="CatCSS"></picture></h1>
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Franperiyeah/CatCSS-Open-source/develop/branding/logos/catcss-dark.svg"><img src="https://raw.githubusercontent.com/Franperiyeah/CatCSS-Open-source/develop/branding/logos/catcss.svg" width="320" alt="CatCSS"></picture></h1>
 
 <p align="center"><strong>Fácil para empezar. Potente para crecer.</strong></p>
 
 <p align="center">Crea una página adaptable con una hoja de estilos. Añade JavaScript para las pestañas, los acordeones y las alertas descartables.</p>
 
-[English](./README.md) · **Español** · [Identidad visual](./branding/README.md) · [npm](https://www.npmjs.com/package/catcss) · [Comunicar un problema](https://github.com/Franperiyeah/CatCSS-Open-source/issues)
+[English](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/README.md) · **Español** · [Identidad visual](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/branding/README.md) · [npm](https://www.npmjs.com/package/catcss) · [Comunicar un problema](https://github.com/Franperiyeah/CatCSS-Open-source/issues)
 
 ## Elige una versión
 
-**1.1.0 en npm** es la versión publicada. **2.0 en `develop`** está en desarrollo. Los ejemplos de esta guía usan la 2.0. Las clases y los temas aún pueden cambiar.
+Los ejemplos usan `2.0.0-beta.1`. Las clases y los temas pueden cambiar. Para probar la beta antes de su publicación, ejecuta `npm pack` en la raíz del framework e instala el archivo generado desde tu proyecto.
 
 ```sh
-npm install catcss@1.1.0
+npm install ./catcss-2.0.0-beta.1.tgz
 ```
 
-Para usar 1.1.0 con un empaquetador, importa la hoja de estilos `import 'catcss/dist/catcss.css';`
+Ajusta la ruta al archivo. Si necesitas la versión anterior, usa `npm install catcss@1.1.0`.
+
+Con un empaquetador puedes importar el CSS y, si usas componentes interactivos, el JavaScript.
+
+```js
+import 'catcss/dist/catcss.css';
+import 'catcss/dist/catcss.min.js';
+```
 
 ## Prueba la versión 2.0 en local
 
@@ -76,7 +83,7 @@ El optimizador conserva componentes y estilos base. Incluye las clases construid
 
 ## Contribuir
 
-[Cómo contribuir](./CONTRIBUTING.md#español) · [Código de conducta](./CODE_OF_CONDUCT.md#español) · [Seguridad](./SECURITY.md#español) · [Historial de cambios](./CHANGELOG.md#español) · [Hoja de ruta](./ROADMAP.md#español)
+[Cómo contribuir](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/CONTRIBUTING.md#español) · [Código de conducta](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/CODE_OF_CONDUCT.md#español) · [Seguridad](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/SECURITY.md#español) · [Historial de cambios](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/CHANGELOG.md#español) · [Hoja de ruta](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/ROADMAP.md#español)
 
 Prueba un componente y cuéntanos qué querías construir. Puedes [abrir una incidencia](https://github.com/Franperiyeah/CatCSS-Open-source/issues/new/choose) o enviar una propuesta en español o inglés. Dirige los cambios a la rama `develop`.
 
@@ -91,4 +98,4 @@ npm run build:report
 
 Prettier y Stylelint comprueban el formato y las reglas de CSS. Revisa el contraste en ambos temas y prueba la navegación con teclado. Revisa manualmente el contraste de los botones pastel.
 
-**Licencia** · [MIT](./LICENSE) · Fran Santaclara
+**Licencia** · [MIT](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/LICENSE) · Fran Santaclara

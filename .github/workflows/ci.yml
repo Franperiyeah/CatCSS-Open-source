@@ -42,6 +42,9 @@ jobs:
           git diff --exit-code -- dist
           test -z "$(git ls-files --others --exclude-standard -- dist)"
 
+      - name: Verify the npm archive with an offline install
+        run: npm run pack:check
+
       - name: Install Chromium
         run: npx --no-install playwright install --with-deps chromium
 
