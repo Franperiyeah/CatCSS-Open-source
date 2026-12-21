@@ -6,6 +6,18 @@
 
 [English](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/README.md) · **Español** · [Identidad visual](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/branding/README.md) · [npm](https://www.npmjs.com/package/catcss) · [Comunicar un problema](https://github.com/Franperiyeah/CatCSS-Open-source/issues)
 
+<p align="center">
+<a href="https://www.npmjs.com/package/catcss/v/2.0.0"><img alt="CatCSS 2.0.0" src="https://img.shields.io/badge/npm-2.0.0-006354"></a>
+<a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-006354"></a>
+<a href="https://catcss-one.vercel.app/es/blog/lighthouse/"><img alt="CSS 11.9 kB gzip" src="https://img.shields.io/badge/CSS-11.9_kB_gzip-006354"></a>
+</p>
+
+[Web](https://catcss-one.vercel.app/es/) · [CatCSS Studio](https://catcss-one.vercel.app/es/?studio) · [Plantillas](https://catcss-one.vercel.app/docs/templates-es.html)
+
+Empieza con un componente, organiza la página con utilidades y personaliza el tema con variables CSS. La hoja de estilos completa de la versión 2.0.0 ocupa 11.927 bytes minificada y comprimida con gzip.
+
+En diciembre de 2026 la portada de CatCSS obtuvo 100 puntos en las cuatro categorías de Lighthouse en móvil y escritorio. [Cómo lo medimos](https://catcss-one.vercel.app/es/blog/lighthouse/)
+
 ## Instalar CatCSS 2.0
 
 ```sh
@@ -47,9 +59,7 @@ Guarda este ejemplo como `demo.html` en la raíz del repositorio. La tarjeta res
     <main class="cat-p-lg">
       <article class="card">
         <h1 class="card-header">Primeros pasos</h1>
-        <a href="https://github.com/Franperiyeah/CatCSS-Website/tree/develop/docs-src/es/cards.html"
-          >Ver ejemplo de tarjetas</a
-        >
+        <a href="https://catcss-one.vercel.app/docs/cards-es.html">Ver ejemplo de tarjetas</a>
       </article>
     </main>
   </body>
@@ -68,7 +78,7 @@ Para las pestañas, los acordeones y las alertas descartables, añade `<script d
 
 La documentación bilingüe, Studio, las plantillas y el playground se mantienen en [CatCSS Website](https://github.com/Franperiyeah/CatCSS-Website/tree/develop).
 
-[Playground](https://github.com/Franperiyeah/CatCSS-Website/tree/develop/public/examples/playground) · [Guías](https://github.com/Franperiyeah/CatCSS-Website/tree/develop/docs-src/es)
+[Playground](https://catcss-one.vercel.app/examples/playground/es.html) · [Guías](https://catcss-one.vercel.app/docs/es.html)
 
 ## Optimizar CSS en desarrollo
 
