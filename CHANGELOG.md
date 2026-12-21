@@ -4,6 +4,10 @@
 
 ## English
 
+### Unreleased
+
+- Restore visible keyboard focus for .btn on default surfaces in both themes. Override --cat-btn-focus-ring on custom backgrounds. Disabled primary and secondary buttons no longer use hover colors. Prefer native disabled. The aria-disabled attribute alone does not prevent activation.
+
 ### 2.0.0
 
 The CSS and JavaScript bundles are unchanged from 2.0.0-beta.1. See the README for migration steps from 1.1.0.
@@ -25,6 +29,10 @@ Added the badge component. The [legacy snapshot](https://github.com/Franperiyeah
 Initial release of this project on npm.
 
 ## Español
+
+### Sin publicar
+
+- El foco de teclado de .btn vuelve a distinguirse sobre los fondos predeterminados en ambos temas. En fondos personalizados puedes cambiar --cat-btn-focus-ring. Los botones primarios y secundarios desactivados conservan su color al pasar el puntero. Usa disabled cuando sea posible. El atributo aria-disabled por sí solo no impide la activación.
 
 ### 2.0.0
 

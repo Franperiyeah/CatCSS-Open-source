@@ -380,3 +380,56 @@ test('Optimized CSS retains state, responsive, dynamic and component styles', as
   expect(() => run('cat-bg-danger')).toThrow();
   expect(readFileSync(out, 'utf8')).toBe('/* user stylesheet */');
 });
+
+for (const file of ['catcss.css', 'catcss.min.css']) {
+  for (const theme of ['light', 'dark']) {
+    test(file + ' ' + theme + ' keyboard focus and unavailable actions', async ({ page }) => {
+      await page.setContent(
+        '<html data-cat-theme="' +
+          theme +
+          '"><body>' +
+          ['primary', 'secondary']
+            .map(
+              (variant) =>
+                '<button class="btn btn-' +
+                variant +
+                '">Save</button><button disabled class="btn btn-' +
+                variant +
+                '">Disabled</button><button aria-disabled="true" class="btn btn-' +
+                variant +
+                '">Unavailable</button>',
+            )
+            .join('') +
+          '</body></html>',
+      );
+      await page.addStyleTag({ path: resolve('dist', file) });
+      const buttons = page.locator('button');
+      for (const i of [0, 2, 3, 5]) {
+        await page.keyboard.press('Tab');
+        const button = buttons.nth(i);
+        await expect(button).toBeFocused();
+        const colors = await button.evaluate((el) => [
+          getComputedStyle(el).outlineColor,
+          getComputedStyle(document.body).backgroundColor,
+        ]);
+        expect(contrast(colors)).toBeGreaterThanOrEqual(3);
+        await expect(button).toHaveCSS('outline-style', 'solid');
+      }
+      for (const i of [1, 2, 4, 5]) {
+        const button = buttons.nth(i);
+        const read = () => button.evaluate((el) => getComputedStyle(el).backgroundColor);
+        const bg = await read();
+        await button.hover();
+        expect(await read()).toBe(bg);
+        await expect(button).toHaveCSS('cursor', 'not-allowed');
+      }
+      const first = buttons.first();
+      const bg = await first.evaluate((el) => getComputedStyle(el).backgroundColor);
+      await first.hover();
+      await expect(first).not.toHaveCSS('background-color', bg);
+      await page.emulateMedia({ forcedColors: 'active' });
+      await first.focus();
+      await expect(first).not.toHaveCSS('outline-style', 'none');
+    });
+  }
+}

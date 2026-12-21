@@ -14,7 +14,7 @@
   border: none;
 }
 
-.btn-primary:hover {
+.btn-primary:hover:where(:not(:disabled, [aria-disabled='true'])) {
   background-color: var(--cat-color-primary-hover);
 }
 
@@ -24,6 +24,28 @@
   border: none;
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover:where(:not(:disabled, [aria-disabled='true'])) {
   background-color: var(--cat-color-secondary-hover);
+}
+
+/* The ring sits outside the control, on the surrounding surface. */
+.btn:focus-visible {
+  outline-color: var(--cat-btn-focus-ring, var(--cat-color-text));
+}
+
+.btn:is(:disabled, [aria-disabled='true']) {
+  cursor: not-allowed;
+  background-color: var(--cat-color-secondary);
+  color: var(--cat-color-text);
+  box-shadow: inset 0 0 0 1px currentcolor;
+}
+
+@media (forced-colors: active) {
+  .btn:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .btn:is(:disabled, [aria-disabled='true']) {
+    color: GrayText;
+  }
 }
