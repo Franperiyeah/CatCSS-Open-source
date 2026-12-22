@@ -1,3 +1,5 @@
+import { checkWatch } from './check-watch.mjs';
+import { utilityIndex } from './index-utilities.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -5,6 +7,11 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 
+assert.equal(
+  readFileSync('scripts/utility-index.json', 'utf8'),
+  utilityIndex(),
+  'Run npm run build to refresh the utility index',
+);
 const root = process.cwd();
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 assert.equal(pkg.name, 'catcss');
@@ -36,13 +43,22 @@ const temp = mkdtempSync(join(tmpdir(), 'catcss-package-'));
 const run = (cwd, ...args) =>
   execFileSync(
     process.execPath,
-    [npm, ...args, '--ignore-scripts', '--offline', '--no-audit', '--no-fund'],
-    { cwd, encoding: 'utf8' },
+    [npm, '--ignore-scripts', '--offline', '--no-audit', '--no-fund', ...args],
+    { cwd, encoding: 'utf8', stdio: 'pipe' },
   );
 try {
   const [pack] = JSON.parse(run(root, 'pack', '--json', '--pack-destination', temp));
   assert.equal(pack.version, pkg.version);
-  const expected = ['LICENSE', 'README.md', 'README.es.md', 'CHANGELOG.md', 'package.json'];
+  const expected = [
+    'scripts/catcss.mjs',
+    'scripts/optimize.mjs',
+    'scripts/utility-index.json',
+    'LICENSE',
+    'README.md',
+    'README.es.md',
+    'CHANGELOG.md',
+    'package.json',
+  ];
   for (const name of ['catcss', 'catcss-core', 'catcss-utilities'])
     for (const ext of ['css', 'min.css']) expected.push('dist/' + name + '.' + ext);
   expected.push('dist/catcss.js', 'dist/catcss.min.js');
@@ -66,6 +82,45 @@ try {
       readFileSync(resolve(file)),
       file,
     );
+  const cli = (...args) => run(temp, 'exec', '--', 'catcss', ...args);
+  assert.equal(cli('--version').trim(), pkg.version);
+  cli('init');
+  const config = join(temp, 'catcss.config.json');
+  const settings = JSON.parse(readFileSync(config, 'utf8'));
+  settings.keep = ['cat-bg-danger'];
+  writeFileSync(config, JSON.stringify(settings));
+  assert.throws(() => cli('init'));
+  assert.deepEqual(JSON.parse(readFileSync(config, 'utf8')), settings);
+  const input = join(temp, 'index.html');
+  writeFileSync(
+    input,
+    '<button class="btn cat-flex md:cat-flex-row hover:cat-opacity-75">Save</button>',
+  );
+  cli('build');
+  const output = join(temp, settings.output);
+  const css = readFileSync(output, 'utf8');
+  for (const name of [
+    '.btn-primary',
+    '.cat-flex{',
+    '.md\\:cat-flex-row',
+    '.hover\\:cat-opacity-75',
+    '.cat-bg-danger',
+  ])
+    assert.ok(css.includes(name), name);
+  assert.ok(!css.includes('.cat-shadow-xl'));
+  assert.ok(css.length < readFileSync('dist/catcss.min.css', 'utf8').length);
+  cli('build');
+  assert.equal(readFileSync(output, 'utf8'), css);
+  assert.throws(() => cli('build', '--keep', 'cat-typo'));
+  assert.equal(readFileSync(output, 'utf8'), css);
+  writeFileSync(output, '/* user stylesheet */');
+  assert.throws(() => cli('build'));
+  assert.equal(readFileSync(output, 'utf8'), '/* user stylesheet */');
+  cli('build', 'index.html', '--keep', 'cat-shadow-xl', '--out', 'custom.css');
+  assert.ok(readFileSync(join(temp, 'custom.css'), 'utf8').includes('.cat-shadow-xl'));
+  cli('build', '**/*.{html,php}', '--out', 'glob.css');
+  assert.equal(readFileSync(join(temp, 'glob.css'), 'utf8'), css);
+  await checkWatch(temp, consumer.resolve('catcss/scripts/catcss.mjs'));
   console.log(
     pack.filename,
     expected.length,

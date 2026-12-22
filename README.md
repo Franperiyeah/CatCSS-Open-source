@@ -118,16 +118,34 @@ Find the bilingual guides, Studio, templates and playground in [CatCSS Website](
 
 [Playground](https://catcss.org/examples/playground/index.html) · [Guides](https://catcss.org/docs/index.html)
 
-## Optimize CSS in development
+## Experimental CLI on develop
 
-Install the development dependencies and build a stylesheet for your HTML. Replace demo.html with your own file or directory.
+The published 2.1.0 package does not include this CLI. To try it, run these commands at the repository root with a demo.html file.
 
 ```sh
-npm run build
-npm run optimize -- demo.html --out dist/site.min.css --keep cat-bg-success,cat-bg-danger
+node scripts/catcss.mjs init
+node scripts/catcss.mjs build demo.html --keep cat-bg-success,cat-bg-danger
 ```
 
-The optimizer retains components and base styles. List dynamically constructed class names with `--keep`.
+In a project with the CLI installed from a local package build, use `npx catcss init` and `npx catcss build`. The first command creates `catcss.config.json` once. The second also works without a config file.
+
+```json
+{ "content": ["demo.html"], "output": "dist/site.min.css", "keep": ["cat-bg-success"] }
+```
+
+### Rebuild on changes
+
+From the repository root, run the command below. Quote the pattern so CatCSS receives it unchanged. It matches HTML and PHP files at any depth inside views.
+
+```sh
+node scripts/catcss.mjs watch "views/**/*.{html,php}" --out dist/site.min.css
+```
+
+Use Node 22.14 or newer for globs. In a project with the local CLI installed, run `npx catcss watch`. Stop with Ctrl+C. Mix files, directories and patterns in `content`. Paths are relative to the working directory. Positional inputs override `content`.
+
+Watch polls inputs and configuration every 600 ms. Limit the search to template directories on large projects. With no matches it retains base styles, components and utilities in `keep`. One-off builds require at least one file. Link the generated stylesheet instead of the full one.
+
+Components, base styles and themes stay intact. The scanner finds complete utility names in text, including comments. For names assembled at runtime, list the final classes in `keep` or pass a comma-separated list to `--keep`. Use `--out` to override the destination. Reserve that file for generated styles because each build replaces it.
 
 ## Contribute
 

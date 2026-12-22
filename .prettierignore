@@ -17,3 +17,4 @@ playwright-report/
 
 # Cache
 .cache/
+scripts/utility-index.json

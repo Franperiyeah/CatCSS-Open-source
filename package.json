@@ -18,7 +18,10 @@
     "dist",
     "src",
     "README.es.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "scripts/catcss.mjs",
+    "scripts/optimize.mjs",
+    "scripts/utility-index.json"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -64,5 +67,8 @@
   "publishConfig": {
     "tag": "latest",
     "access": "public"
+  },
+  "bin": {
+    "catcss": "scripts/catcss.mjs"
   }
 }

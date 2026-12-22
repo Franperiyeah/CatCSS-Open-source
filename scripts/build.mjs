@@ -1,3 +1,4 @@
+import { writeIndex } from './index-utilities.mjs';
 import { stateCSS } from './states.mjs';
 import { responsiveCSS } from './responsive.mjs';
 import { build } from 'esbuild';
@@ -66,6 +67,7 @@ async function buildFramework() {
     await buildFile(entry, true);
   }
 
+  writeIndex();
   console.log('\nCatCSS build completed successfully!\n');
 }
 

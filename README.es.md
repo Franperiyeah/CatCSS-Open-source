@@ -118,16 +118,34 @@ La documentación bilingüe, Studio, las plantillas y el playground se mantienen
 
 [Playground](https://catcss.org/examples/playground/es.html) · [Guías](https://catcss.org/docs/es.html)
 
-## Optimizar CSS en desarrollo
+## CLI experimental en develop
 
-Con las dependencias de desarrollo instaladas, genera una hoja optimizada para tu HTML. Sustituye demo.html por tu archivo o carpeta.
+La versión 2.1.0 de npm todavía no incluye la CLI. Para probarla, ejecuta estos comandos desde la raíz del repositorio con un archivo demo.html.
 
 ```sh
-npm run build
-npm run optimize -- demo.html --out dist/site.min.css --keep cat-bg-success,cat-bg-danger
+node scripts/catcss.mjs init
+node scripts/catcss.mjs build demo.html --keep cat-bg-success,cat-bg-danger
 ```
 
-El optimizador conserva componentes y estilos base. Incluye las clases construidas dinámicamente con `--keep`.
+En un proyecto que tenga instalada la compilación local con la CLI, usa `npx catcss init` y `npx catcss build`. El primer comando crea `catcss.config.json` y respeta la configuración existente. El segundo funciona también sin configuración.
+
+```json
+{ "content": ["demo.html"], "output": "dist/site.min.css", "keep": ["cat-bg-success"] }
+```
+
+### Actualización automática
+
+Desde la raíz del repositorio, ejecuta el siguiente comando. Las comillas dejan que CatCSS interprete el patrón. El ejemplo incluye archivos HTML y PHP en cualquier nivel de la carpeta views.
+
+```sh
+node scripts/catcss.mjs watch "views/**/*.{html,php}" --out dist/site.min.css
+```
+
+Usa Node 22.14 o posterior para los patrones. En un proyecto con la CLI local instalada, ejecuta `npx catcss watch`. Detén el proceso con Ctrl+C. Puedes combinar archivos, carpetas y patrones en `content`. Las rutas se resuelven desde la carpeta actual. Los argumentos de entrada sustituyen a `content`.
+
+El monitor revisa las entradas y la configuración cada 600 ms. Limita la búsqueda a las carpetas de plantillas en proyectos grandes. Si no encuentra archivos, conserva los estilos base, los componentes y las utilidades de `keep`. El comando `build` exige al menos un archivo. Enlaza la hoja generada en lugar de la completa.
+
+Se conservan los componentes, la base y los temas. El escáner busca nombres de utilidades completos en el texto, incluso en comentarios. Si tu servidor construye nombres por partes, añade las clases finales en `keep` o en `--keep`, separadas por comas. Usa `--out` para cambiar el destino. Reserva ese archivo para la CLI porque se sustituye en cada ejecución.
 
 ## Contribuir
 

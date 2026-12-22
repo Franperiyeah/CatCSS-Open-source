@@ -1,83 +1,107 @@
-import { createRequire } from 'node:module';
-import {
-  readFileSync,
-  writeFileSync,
-  readdirSync,
-  lstatSync,
-  existsSync,
-  mkdirSync,
-} from 'node:fs';
-import { resolve, dirname, join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { readFileSync, writeFileSync, readdirSync, lstatSync, mkdirSync } from 'node:fs';
+import path, { resolve, dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
-const require = createRequire(import.meta.url);
-const postcss = require('postcss');
-const { transformSync } = require('esbuild');
+import { createHash } from 'node:crypto';
 const read = (f) => readFileSync(f, 'utf8');
 const marker =
   '/*! CatCSS optimized | MIT License | https://github.com/Franperiyeah/CatCSS-Open-source */';
 const token = /(?:[\w-]+:)?cat-[\w-]+/g;
 export function optimize(css, content, keep = []) {
   const used = new Set(content.match(token) || []);
+  const { hash, rules } = JSON.parse(read(new URL('./utility-index.json', import.meta.url)));
+  if (createHash('sha256').update(css).digest('hex') !== hash)
+    throw Error('Utility index is stale. Rebuild CatCSS.');
   const available = new Set();
-  const root = postcss.parse(css);
-  const candidates = [];
-  root.walkAtRules('layer', (layer) => {
-    if (layer.params !== 'cat-utilities') return;
-    layer.walkRules((rule) => {
-      // Only prune rules whose every selector begins with a CatCSS utility.
-      const names = rule.selectors.map((s) =>
-        s.match(/^\.((?:[\w-]+\\:)?cat-[\w-]+)(?=[:.\s[]|$)/)?.[1]?.replace('\\:', ':'),
-      );
-      if (!names.length || names.some((n) => !n)) return;
-      for (const n of names) available.add(n);
-      candidates.push([rule, names]);
-    });
-  });
-  if (!available.size) throw Error('Missing utility layer. Run npm run build first.');
-  for (const n of keep) {
-    if (!available.has(n)) throw Error('Unknown --keep class: ' + n);
-    used.add(n);
+  let start = 0,
+    code = '';
+  for (const name of keep) used.add(name);
+  for (const [from, to, ...names] of rules) {
+    for (const name of names) available.add(name);
+    if (names.some((name) => used.has(name))) continue;
+    code += css.slice(start, from);
+    start = to;
   }
-  for (const [rule, names] of candidates) if (!names.some((n) => used.has(n))) rule.remove();
-  for (const kind of ['media', 'layer'])
-    root.walkAtRules(kind, (a) => {
-      if (a.nodes?.every((n) => n.type === 'comment')) a.remove();
-    });
-  const code = transformSync(root.toString(), {
-    loader: 'css',
-    minify: true,
-    target: 'esnext',
-    legalComments: 'none',
-    charset: 'utf8',
-  }).code;
+  for (const name of keep) if (!available.has(name)) throw Error('Unknown --keep class: ' + name);
+  code += css.slice(start);
   return {
     css: marker + '\n' + code,
     count: [...available].filter((n) => used.has(n)).length,
     total: available.size,
   };
 }
-function scan(file, files) {
+function scan(file, files, matches) {
   const stat = lstatSync(file);
   if (stat.isSymbolicLink()) return;
   if (stat.isDirectory()) {
     for (const name of readdirSync(file).sort())
-      if (!['node_modules', '.git', 'dist', 'coverage', 'test-results'].includes(name))
-        scan(join(file, name), files);
-  } else if (stat.isFile() && /\.(html?|tpl|[cm]?[jt]sx?|vue|svelte|astro|mdx?|php)$/i.test(file))
-    files.add(resolve(file));
+      if (
+        ![
+          'node_modules',
+          '.git',
+          'dist',
+          'coverage',
+          'test-results',
+          '.next',
+          '.astro',
+          '.nuxt',
+          'vendor',
+          'playwright-report',
+        ].includes(name)
+      )
+        scan(join(file, name), files, matches);
+  } else if (
+    stat.isFile() &&
+    matches(file) &&
+    /\.(html?|tpl|[cm]?[jt]sx?|vue|svelte|astro|mdx?|php|twig|erb|hbs|cshtml|razor)$/i.test(file)
+  )
+    files.set(resolve(file), [stat.size, stat.mtimeMs, stat.ctimeMs, stat.ino]);
 }
-export function generate(inputs, out, keep = [], source = 'dist/catcss.css') {
-  const files = new Set();
-  for (const f of inputs) scan(f, files);
-  if (!files.size) throw Error('Provide at least one source file or directory.');
+function collect(inputs, watching) {
+  const files = new Map();
+  for (const input of inputs) {
+    const literal = lstatSync(input, { throwIfNoEntry: false });
+    if (literal) {
+      scan(input, files, () => true);
+      continue;
+    }
+    const pattern = input.replaceAll('\\', '/');
+    const wildcard = pattern.search(/[*?{\[]/);
+    if (wildcard < 0) {
+      if (watching) continue;
+      throw Error('Input not found: ' + input);
+    }
+    if (!path.matchesGlob) throw Error('Glob patterns require Node 22.14 or newer.');
+    const split = pattern.lastIndexOf('/', wildcard) + 1;
+    const root = pattern.slice(0, split) || '.';
+    const suffix = pattern.slice(split);
+    if (!lstatSync(root, { throwIfNoEntry: false })) continue;
+    scan(root, files, (file) =>
+      path.matchesGlob(path.relative(root, file).replaceAll('\\', '/'), suffix),
+    );
+  }
+  return files;
+}
+export function generate(
+  inputs,
+  out,
+  keep = [],
+  source = fileURLToPath(new URL('../dist/catcss.min.css', import.meta.url)),
+  state,
+) {
+  const files = collect(inputs, !!state);
+  const signature = state && JSON.stringify([inputs, out, keep, [...files]]);
+  if (state && signature === state.last) return;
+  if (!files.size && !state) throw Error('Provide at least one source file or directory.');
   if (!out?.endsWith('.css') || resolve(source) === resolve(out))
     throw Error('Specify a separate --out file.css');
-  if (existsSync(out) && (lstatSync(out).isSymbolicLink() || !read(out).startsWith(marker)))
+  const previous = lstatSync(out, { throwIfNoEntry: false });
+  if (previous && (!previous.isFile() || previous.nlink > 1 || !read(out).startsWith(marker)))
     throw Error('Refusing to overwrite ' + out);
-  const result = optimize(read(source), [...files].map(read).join('\n'), keep);
+  const result = optimize(read(source), [...files.keys()].map(read).join('\n'), keep);
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, result.css);
+  writeFileSync(out, result.css, { flag: previous ? 'w' : 'wx' });
+  if (state) state.last = signature;
   console.log(
     out +
       ' | ' +

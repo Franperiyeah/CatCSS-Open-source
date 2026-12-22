@@ -13,7 +13,7 @@
 ### Proposed next steps
 
 1. **Controls and focus.** Extend the button focus and forced-color checks to forms, navigation and dialogs with keyboard and screen reader users. Test custom backgrounds too. Record unresolved manual checks separately.
-2. **An optimizer for consumers.** The current repository script scans literal classes and prunes the utilities layer. It is absent from the npm package. Publish an optional CLI with an explicit input, output and keep list. Prove it works in a clean project without cloning this repository. Compare gzip size and screenshots for a form and a dashboard. Preserve all component styles and dynamically selected classes listed by the user.
+2. **CLI on develop.** Test the packaged init and build commands in real applications before release. Compare the full and optimized stylesheets on a dashboard and a form, including responsive states and classes built at runtime.
 3. **One source for tooling.** Generate a versioned list of classes, variants and tokens from the release. Consume it in Studio and the docs before building a VS Code extension. Fail tests on stale suggestions. Share the optimizer instead of maintaining two implementations.
 4. **Dynamic interfaces.** Accordion and tab initialization currently runs on DOMContentLoaded. Design an explicit, repeatable initialization API for inserted content. Verify two initializations produce one action per click. Test an HTML page, Astro navigation and one Vue or React example before promising support.
 
@@ -32,7 +32,7 @@ Build an accessible projects list with filtering, pagination, empty states and a
 ### Próximos pasos propuestos
 
 1. **Controles y foco.** Ampliar las pruebas de foco y colores forzados de los botones a formularios, navegación y diálogos con personas que usen teclado y lectores de pantalla. Probar fondos personalizados y registrar las comprobaciones manuales pendientes.
-2. **Optimizador instalable.** El script actual detecta clases literales y recorta la capa de utilidades. El paquete npm no lo incluye. Publicar una herramienta opcional con entrada, salida y lista de clases que conservar. Probarla en un proyecto limpio sin clonar el repositorio. Comparar peso gzip y capturas de un formulario y un panel. Conservar los componentes y las clases dinámicas que indique el usuario.
+2. **CLI en develop.** Probar los comandos init y build del paquete en aplicaciones reales antes de publicar. Comparar la hoja completa y la optimizada en un panel y un formulario, con variantes adaptables y clases generadas en tiempo de ejecución.
 3. **Una fuente común para las herramientas.** Generar con cada versión un catálogo de clases, variantes y variables. Usarlo en Studio y las guías antes de desarrollar una extensión para VS Code. Detectar sugerencias obsoletas en las pruebas y compartir el optimizador entre los dos repositorios.
 4. **Interfaces dinámicas.** El acordeón y las pestañas se inicializan en DOMContentLoaded. Diseñar una función que permita activar contenido insertado después. Al ejecutarla dos veces, cada clic debe producir una sola acción. Validar HTML, navegación en Astro y un ejemplo con Vue o React antes de anunciar compatibilidad.
 
