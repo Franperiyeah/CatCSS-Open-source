@@ -1,21 +1,28 @@
-<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Franperiyeah/CatCSS-Open-source/develop/branding/logos/catcss-dark.svg"><img src="https://raw.githubusercontent.com/Franperiyeah/CatCSS-Open-source/develop/branding/logos/catcss.svg" width="320" alt="CatCSS"></picture></h1>
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Franperiyeah/CatCSS-Open-source/main/branding/logos/catcss-dark.svg"><img src="https://raw.githubusercontent.com/Franperiyeah/CatCSS-Open-source/main/branding/logos/catcss.svg" width="320" alt="CatCSS"></picture></h1>
 
 <p align="center"><strong>Fácil para empezar. Potente para crecer.</strong></p>
 
 <p align="center">De un componente HTML a un panel completo.</p>
 
-[English](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/README.md) · **Español** · [Identidad visual](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/branding/README.md) · [npm](https://www.npmjs.com/package/catcss) · [Comunicar un problema](https://github.com/Franperiyeah/CatCSS-Open-source/issues)
+[English](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/README.md) · **Español** · [Identidad visual](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/branding/README.md) · [npm](https://www.npmjs.com/package/catcss) · [Comunicar un problema](https://github.com/Franperiyeah/CatCSS-Open-source/issues)
 
 <p align="center">
 <a href="https://www.npmjs.com/package/catcss"><img alt="CatCSS on npm" src="https://img.shields.io/npm/v/catcss?color=006354"></a>
-<a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-006354"></a>
+<a href="https://www.npmjs.com/package/catcss"><img alt="Descargas mensuales en npm" src="https://img.shields.io/npm/dm/catcss?color=006354"></a>
+<a href="https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-006354"></a>
 </p>
 
-[Web](https://catcss.org/es/) · [CatCSS Studio](https://catcss.org/es/?studio) · [Plantillas](https://catcss.org/docs/templates-es.html)
+[Documentación](https://catcss.org/docs/es.html) · [Web](https://catcss.org/es/) · [Abrir Studio](https://catcss.org/es/?studio) · [Plantillas](https://catcss.org/docs/templates-es.html)
 
-Empieza por una tarjeta de proyecto. Añade una tabla, una lista de tareas y un panel cuando crezca tu aplicación. CatCSS combina componentes HTML, utilidades adaptables y variables CSS. El JavaScript es opcional.
+CatCSS es un framework CSS modular para HTML. Empieza con un componente prediseñado, organiza la página con utilidades adaptables y personaliza el tema con variables CSS. Añade JavaScript cuando necesites controles interactivos.
 
-[Explora Nido](https://catcss.org/examples/templates/dashboard-es.html) para ver cómo un estudio creativo organiza sus proyectos. Nido combina componentes de CatCSS con ilustraciones, estilos propios y gestión local de tareas.
+## Prueba Nido, un panel para estudios creativos
+
+[![Panel de Nido con tres proyectos activos, lista de tareas y actividad semanal](https://catcss.org/docs/assets/nido/dashboard-es.jpg)](https://catcss.org/examples/templates/dashboard-es.html)
+
+[Abrir el panel](https://catcss.org/examples/templates/dashboard-es.html) y marca una tarea como completada. La demo combina paneles y barras de progreso de CatCSS con ilustraciones, estilos propios y gestión local de tareas.
+
+[Portada](https://catcss.org/examples/templates/landing-es.html) · [Inicio de sesión](https://catcss.org/examples/templates/login-es.html) · [Planes](https://catcss.org/examples/templates/pricing-es.html) · [Ajustes](https://catcss.org/examples/templates/settings-es.html)
 
 ## Novedades de la versión 2.1
 
@@ -26,8 +33,6 @@ Empieza por una tarjeta de proyecto. Añade una tabla, una lista de tareas y un 
 El CSS completo minificado ocupa unos 13,6 KiB con gzip. El JavaScript opcional añade unos 2,2 KiB. Usa `npm run build:report` en el repositorio para medir tu compilación.
 
 ## Instalar CatCSS 2.1
-
-Fija la versión con npm o utiliza el ejemplo local si estás probando una compilación antes de su publicación.
 
 ```sh
 npm install --save-exact catcss@2.1.0
@@ -40,13 +45,17 @@ import 'catcss/dist/catcss.css';
 import 'catcss/dist/catcss.min.js';
 ```
 
-### Actualizar desde 2.0.0
+### Tu primer componente
 
-Conserva las rutas de importación. Si copias los archivos a mano, sustituye la hoja de estilos y el script. Vuelve a generar el CSS optimizado. Revisa el foco, los botones deshabilitados, los controles de cierre y los colores personalizados en ambos temas. Para volver temporalmente a la versión anterior, usa `npm install --save-exact catcss@2.0.0` y recupera el HTML previo.
+Pega este bloque en el cuerpo de una página que cargue CatCSS. Cambia las dos apariciones de 75 para actualizar el valor y la etiqueta visible. El navegador dibuja la barra sin JavaScript.
 
-### Migrar desde 1.1.0
-
-La ruta `catcss/dist/catcss.css` se mantiene. Si importas archivos de origen, los estilos se han trasladado a `src/css/` y los scripts a `src/js/`. Por ejemplo, sustituye `src/components/buttons.css` por `src/css/components/button.css`. Para incluir también las variables de diseño y los temas, usa la hoja completa. Comprueba los controles interactivos con teclado y revisa ambos temas. Si necesitas mantener la versión anterior, usa `npm install catcss@1.1.0`.
+```html
+<article class="cat-panel cat-p-lg">
+  <h2>Costa Brava</h2>
+  <label for="art">Dirección de arte · 75%</label>
+  <progress id="art" class="cat-progress" max="100" value="75"></progress>
+</article>
+```
 
 ## Prueba la versión 2.1 en local
 
@@ -85,6 +94,16 @@ Guarda este ejemplo como `demo.html` en la raíz del repositorio. La tarjeta res
 </html>
 ```
 
+## Actualizar un proyecto existente
+
+### Actualizar desde 2.0.0
+
+Conserva las rutas de importación. Si copias los archivos a mano, sustituye la hoja de estilos y el script. Vuelve a generar el CSS optimizado. Revisa el foco, los botones deshabilitados, los controles de cierre y los colores personalizados en ambos temas. Para volver temporalmente a la versión anterior, usa `npm install --save-exact catcss@2.0.0` y recupera el HTML previo.
+
+### Migrar desde 1.1.0
+
+La ruta `catcss/dist/catcss.css` se mantiene. Si importas archivos de origen, los estilos se han trasladado a `src/css/` y los scripts a `src/js/`. Por ejemplo, sustituye `src/components/buttons.css` por `src/css/components/button.css`. Para incluir también las variables de diseño y los temas, usa la hoja completa. Comprueba los controles interactivos con teclado y revisa ambos temas. Si necesitas mantener la versión anterior, usa `npm install catcss@1.1.0`.
+
 ## Elige una hoja de estilos
 
 | Archivo en `dist/`         | Contenido                                                          |
@@ -112,9 +131,11 @@ El optimizador conserva componentes y estilos base. Incluye las clases construid
 
 ## Contribuir
 
-[Cómo contribuir](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/CONTRIBUTING.md#español) · [Código de conducta](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/CODE_OF_CONDUCT.md#español) · [Seguridad](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/SECURITY.md#español) · [Historial de cambios](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/CHANGELOG.md#español) · [Hoja de ruta](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/ROADMAP.md#español)
+[Cómo contribuir](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CONTRIBUTING.md#español) · [Código de conducta](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CODE_OF_CONDUCT.md#español) · [Seguridad](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/SECURITY.md#español) · [Historial de cambios](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CHANGELOG.md#español) · [Hoja de ruta](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/ROADMAP.md#español)
 
 Prueba un componente y cuéntanos qué querías construir. Puedes [abrir una incidencia](https://github.com/Franperiyeah/CatCSS-Open-source/issues/new/choose) o enviar una propuesta en español o inglés. Dirige los cambios a la rama `develop`.
+
+[Comunicar un error](https://github.com/Franperiyeah/CatCSS-Open-source/issues/new?template=bug.yml) · [Barrera de accesibilidad](https://github.com/Franperiyeah/CatCSS-Open-source/issues/new?template=accessibility.yml) · [Mejorar las guías](https://github.com/Franperiyeah/CatCSS-Open-source/issues/new?template=docs.yml) · [Proponer una función](https://github.com/Franperiyeah/CatCSS-Open-source/issues/new?template=feature.yml)
 
 Usa Node.js y npm. Edita `src/` y vuelve a generar `dist/`.
 
@@ -125,4 +146,4 @@ npm run release:check
 
 Prettier y Stylelint comprueban el formato y las reglas de CSS. Revisa el contraste en ambos temas y prueba la navegación con teclado. Revisa manualmente el contraste de los botones pastel.
 
-**Licencia** · [MIT](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/LICENSE) · Fran Santaclara
+**Licencia** · [MIT](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/LICENSE) · Fran Santaclara
