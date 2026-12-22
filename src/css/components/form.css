@@ -61,10 +61,9 @@ form button {
   border-radius: var(--cat-border-radius-form);
   font-size: var(--cat-font-size-base);
   cursor: pointer;
-  transition: background-color var(--cat-duration-medium) ease;
 }
 
-form button:hover {
+form button:hover:where(:not(.btn, :disabled, [aria-disabled='true'])) {
   background-color: var(--cat-color-primary-hover);
 }
 

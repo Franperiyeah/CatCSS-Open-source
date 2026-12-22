@@ -6,6 +6,10 @@
 
 ### Unreleased
 
+- Respect the hidden attribute on empty states.
+
+- Prevent transient low contrast when form buttons become enabled.
+
 - Added dashboard layouts, navigation, statistics, status labels and activity timelines.
 
 - Added dismissible notifications, busy buttons, skeletons, empty states and large progress bars.
@@ -41,6 +45,10 @@ Initial release of this project on npm.
 ## Español
 
 ### Sin publicar
+
+- Respeta el atributo hidden en los estados vacíos.
+
+- Evita la pérdida temporal de contraste al activar botones en formularios.
 
 - Paneles adaptables, navegación, estadísticas, indicadores de estado y cronologías.
 

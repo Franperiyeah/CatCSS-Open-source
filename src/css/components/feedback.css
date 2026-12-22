@@ -56,6 +56,10 @@
   overflow-wrap: anywhere;
 }
 
+.cat-empty[hidden] {
+  display: none;
+}
+
 .cat-progress-lg {
   --cat-progress-height: 0.875rem;
 }

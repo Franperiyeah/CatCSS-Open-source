@@ -542,6 +542,10 @@ for (const theme of ['light', 'dark'])
     await page.goto(require('node:url').pathToFileURL(resolve('tests/components.html')).href);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.evaluate((t) => (document.documentElement.dataset.catTheme = t), theme);
+    const empty = page.locator('.cat-empty');
+    await empty.evaluate((el) => (el.hidden = true));
+    await expect(empty).toBeHidden();
+    await empty.evaluate((el) => (el.hidden = false));
     const trigger = page.locator('[data-cat-toast]');
     await trigger.press('Enter');
     await expect(trigger).toBeFocused();
@@ -593,4 +597,32 @@ for (const theme of ['light', 'dark'])
     await root.locator('.cat-sidebar a').first().focus();
     await page.keyboard.press('Tab');
     await expect(root.locator('.cat-sidebar a').last()).toBeFocused();
+  });
+
+for (const theme of ['light', 'dark'])
+  test('Enabling form actions preserves contrast ' + theme, async ({ page }) => {
+    await page.setContent(
+      '<html data-cat-theme="' +
+        theme +
+        '"><body><form><button class="btn btn-primary" disabled>Save</button><button class="btn btn-secondary" disabled>Reset</button></form></body></html>',
+    );
+    await page.addStyleTag({ path: resolve('dist/catcss.min.css') });
+    for (const button of await page.locator('button').all()) {
+      const colors = await button.evaluate((el) => {
+        const read = () => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor];
+        const old = read();
+        el.disabled = false;
+        return [old, read()];
+      });
+      for (const pair of colors) expect(contrast(pair)).toBeGreaterThanOrEqual(4.5);
+      await button.hover();
+      expect(
+        contrast(
+          await button.evaluate((el) => [
+            getComputedStyle(el).color,
+            getComputedStyle(el).backgroundColor,
+          ]),
+        ),
+      ).toBeGreaterThanOrEqual(4.5);
+    }
   });
