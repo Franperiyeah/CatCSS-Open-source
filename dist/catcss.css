@@ -1650,6 +1650,103 @@
   }
 }
 
+/* src/css/components/feedback.css */
+@layer cat-components {
+  .cat-toasts {
+    position: fixed;
+    inset-inline-end: var(--cat-spacing-md);
+    inset-block-end: var(--cat-spacing-md);
+    z-index: var(--cat-z-navbar);
+    width: min(23rem, calc(100% - 2 * var(--cat-spacing-md)));
+    max-height: 45vh;
+    overflow: auto;
+    display: grid;
+    gap: var(--cat-spacing-sm);
+    pointer-events: none;
+  }
+  .cat-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cat-spacing-sm);
+    padding: var(--cat-spacing-sm) var(--cat-spacing-md);
+    color: var(--cat-color-text);
+    background: var(--cat-color-surface);
+    border: 1px solid var(--cat-color-outline);
+    border-inline-start: 4px solid var(--cat-color-primary);
+    border-radius: var(--cat-border-radius-sm);
+    overflow-wrap: anywhere;
+  }
+  .cat-toast > button {
+    flex: none;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+    border: 0;
+  }
+  .cat-toast > button:hover {
+    background: var(--cat-color-secondary);
+    color: var(--cat-color-text);
+  }
+  .cat-empty {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--cat-spacing-sm);
+    padding: var(--cat-spacing-lg);
+    border: 1px dashed var(--cat-color-outline);
+    border-radius: var(--cat-border-radius-lg);
+    color: var(--cat-color-text);
+    background: var(--cat-color-surface);
+    overflow-wrap: anywhere;
+  }
+  .cat-progress-lg {
+    --cat-progress-height: 0.875rem;
+  }
+  .cat-skeleton {
+    display: block;
+    height: 1em;
+    margin-block: var(--cat-spacing-sm);
+    border-radius: var(--cat-border-radius-sm);
+    background: color-mix(in srgb, var(--cat-color-text) 18%, var(--cat-color-background));
+  }
+  .cat-skeleton-short {
+    width: 60%;
+  }
+  .btn[aria-busy=true] {
+    cursor: progress;
+  }
+  .btn[aria-busy=true]::before {
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.15em;
+    margin-inline-end: var(--cat-spacing-sm);
+    border: 2px solid currentcolor;
+    border-top-color: transparent;
+    border-radius: 50%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn[aria-busy=true]::before {
+      animation: spin 1s linear infinite;
+    }
+    .cat-skeleton {
+      animation: cat-pulse 1.5s ease-in-out 3;
+    }
+  }
+  @keyframes cat-pulse {
+    50% {
+      opacity: 0.45;
+    }
+  }
+}
+
 /* src/css/components/index.css */
 @layer cat-components;
 

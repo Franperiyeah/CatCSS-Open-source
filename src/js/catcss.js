@@ -8,3 +8,4 @@ import './components/tabs.js';
 import './components/alert.js';
 import './components/navigation.js';
 import './components/dropdown.js';
+import './components/feedback.js';

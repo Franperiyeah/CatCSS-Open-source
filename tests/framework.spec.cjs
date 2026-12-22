@@ -536,3 +536,31 @@ test('Dropdown fits the lower right viewport corner', async ({ page }) => {
   await expect(root).toHaveAttribute('data-cat-flip', '');
   await expect(root.locator('.cat-dropdown-panel')).toBeInViewport({ ratio: 1 });
 });
+
+for (const theme of ['light', 'dark'])
+  test('Feedback controls ' + theme, async ({ page }) => {
+    await page.goto(require('node:url').pathToFileURL(resolve('tests/components.html')).href);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.evaluate((t) => (document.documentElement.dataset.catTheme = t), theme);
+    const trigger = page.locator('[data-cat-toast]');
+    await trigger.press('Enter');
+    await expect(trigger).toBeFocused();
+    await trigger.evaluate((el) => (el.dataset.catToast = '<b>Done</b>'));
+    await trigger.press('Enter');
+    const stack = page.locator('.cat-toasts');
+    await expect(stack.locator('.cat-toast')).toHaveCount(2);
+    await expect(stack.locator('b')).toHaveCount(0);
+    await expect(stack).toContainText('<b>Done</b>');
+    await stack.locator('button').first().press('Enter');
+    await expect(stack.locator('button')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(trigger).toBeFocused();
+    await expect(stack).toBeEmpty();
+    await expect(page.locator('.cat-skeleton').first()).toHaveCSS('animation-name', 'none');
+    const busy = page.locator('button[aria-busy=true]');
+    await expect(busy).toBeDisabled();
+    expect(await busy.evaluate((el) => getComputedStyle(el, '::before').animationName)).toBe(
+      'none',
+    );
+    await expect(page.locator('#report-progress')).toHaveCSS('height', '14px');
+  });

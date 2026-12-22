@@ -115,6 +115,28 @@
           <a href="#team-caption">Preferences</a>
         </div>
       </details>
+      <div class="cat-empty">
+        <strong>No reports yet</strong>
+        <p>Export your first report to share it with your team.</p>
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-cat-toast="Report ready"
+          data-cat-dismiss-label="Dismiss notification"
+        >
+          Try notification
+        </button>
+      </div>
+      <div class="cat-toasts" role="status" aria-atomic="false"></div>
+      <label for="report-progress">Export progress</label>
+      <progress class="cat-progress cat-progress-lg" id="report-progress" value="60" max="100">
+        60%
+      </progress>
+      <p>60% · 3 of 5 files</p>
+      <div aria-hidden="true">
+        <span class="cat-skeleton"></span><span class="cat-skeleton cat-skeleton-short"></span>
+      </div>
+      <button type="button" class="btn btn-primary" disabled aria-busy="true">Exporting…</button>
     </main>
   </body>
 </html>

@@ -6,6 +6,8 @@
 
 ### Unreleased
 
+- Added dismissible notifications, busy buttons, skeletons, empty states and large progress bars.
+
 - Added native dropdowns with keyboard shortcuts and grouped actions.
 
 - Added scrollable tables with compact rows, stripes, numeric alignment and row highlighting.
@@ -37,6 +39,8 @@ Initial release of this project on npm.
 ## Español
 
 ### Sin publicar
+
+- Notificaciones, botones en espera, esqueletos, estados vacíos y barras de progreso grandes.
 
 - Desplegables nativos con atajos de teclado y acciones agrupadas.
 
