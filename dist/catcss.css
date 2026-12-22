@@ -1569,6 +1569,87 @@
   }
 }
 
+/* src/css/components/dropdown.css */
+@layer cat-components {
+  .cat-dropdown {
+    position: relative;
+    display: inline-block;
+  }
+  .cat-dropdown > summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  .cat-dropdown > summary::-webkit-details-marker {
+    display: none;
+  }
+  .cat-dropdown > summary::after {
+    content: "";
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    margin-inline-start: 0.75em;
+    border-inline-end: 2px solid;
+    border-block-end: 2px solid;
+    transform: translateY(-0.15em) rotate(45deg);
+  }
+  .cat-dropdown[open] > summary::after {
+    transform: translateY(0.1em) rotate(225deg);
+  }
+  .cat-dropdown-panel {
+    position: absolute;
+    z-index: var(--cat-z-navbar);
+    inset-inline-start: 0;
+    top: calc(100% + var(--cat-spacing-xs));
+    width: max-content;
+    min-width: min(12rem, 90vw);
+    max-width: calc(100vw - 2rem);
+    max-height: min(22rem, 50vh, var(--cat-dropdown-room, 50vh));
+    translate: var(--cat-dropdown-shift, 0) 0;
+    overflow: auto;
+    padding: var(--cat-spacing-xs);
+    border: 1px solid var(--cat-color-border);
+    border-radius: var(--cat-border-radius-sm);
+    background: var(--cat-color-background);
+    color: var(--cat-color-text);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 14%);
+  }
+  .cat-dropdown-end > .cat-dropdown-panel {
+    inset-inline: auto 0;
+  }
+  .cat-dropdown-up > .cat-dropdown-panel,
+  .cat-dropdown[data-cat-flip] > .cat-dropdown-panel {
+    top: auto;
+    bottom: calc(100% + var(--cat-spacing-xs));
+  }
+  .cat-dropdown-panel > :is(a, button) {
+    display: block;
+    width: 100%;
+    padding: var(--cat-spacing-sm) var(--cat-spacing-md);
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .cat-dropdown-panel > :is(a, button):is(:hover, :focus-visible) {
+    color: var(--cat-color-on-primary);
+    background: var(--cat-color-primary);
+    outline-offset: -3px;
+  }
+  .cat-dropdown-panel > button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  .cat-dropdown-group {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cat-spacing-xs);
+  }
+}
+
 /* src/css/components/index.css */
 @layer cat-components;
 

@@ -6,6 +6,8 @@
 
 ### Unreleased
 
+- Added native dropdowns with keyboard shortcuts and grouped actions.
+
 - Added scrollable tables with compact rows, stripes, numeric alignment and row highlighting.
 
 - Added field groups, native date and file controls, choice labels and checkbox switches.
@@ -35,6 +37,8 @@ Initial release of this project on npm.
 ## Español
 
 ### Sin publicar
+
+- Desplegables nativos con atajos de teclado y acciones agrupadas.
 
 - Tablas con desplazamiento horizontal, filas compactas, bandas, alineación numérica y resaltado.
 

@@ -478,3 +478,61 @@ for (const theme of ['light', 'dark'])
     await region.locator('table').evaluate((el) => el.classList.add('cat-table-compact'));
     await expect.poll(() => cell.evaluate((el) => el.clientHeight)).toBeLessThan(before);
   });
+
+for (const file of ['catcss.js', 'catcss.min.js']) {
+  test('Dropdown keyboard and nested navbar ' + file, async ({ page }) => {
+    const js = require('node:fs').readFileSync(resolve('dist', file), 'utf8');
+    await page.setContent(
+      '<nav class="navbar"><button type="button" class="navbar-toggle" data-cat-menu aria-controls="links">Menu</button><div class="navbar-menu" id="links"><details class="cat-dropdown"><summary>Account</summary><div class="cat-dropdown-panel"><a href="#a">Profile</a><button type="button" disabled>Blocked</button><button type="button">Invite</button></div></details></div></nav><button style="margin-top:400px">Outside</button><script>' +
+        js +
+        '</script>',
+    );
+    await page.addStyleTag({ path: resolve('dist/catcss.min.css') });
+    const mobile = page.viewportSize().width <= 768;
+    const menu = page.getByText('Menu');
+    if (mobile) await menu.click();
+    const trigger = page.locator('summary');
+    const profile = page.getByText('Profile'),
+      invite = page.getByText('Invite');
+    await trigger.press('ArrowDown');
+    await expect(profile).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(invite).toBeFocused();
+    await page.keyboard.press('Home');
+    await expect(profile).toBeFocused();
+    await page.keyboard.press('ArrowUp');
+    await expect(invite).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await expect(profile).toBeHidden();
+    await trigger.press('Enter');
+    await expect(profile).toBeVisible();
+    await page.getByText('Outside').click();
+    await expect(profile).toBeHidden();
+    await trigger.press('ArrowUp');
+    await page.keyboard.press('Enter');
+    await expect(trigger).toBeFocused();
+    await expect(invite).toBeHidden();
+    if (mobile) {
+      await trigger.press('Escape');
+      await expect(menu).toBeFocused();
+      await expect(trigger).toBeHidden();
+    }
+  });
+}
+test('Native dropdown without scripts', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto(require('node:url').pathToFileURL(resolve('tests/components.html')).href);
+  await page.locator('.cat-dropdown summary').click();
+  await expect(page.locator('.cat-dropdown-panel a').first()).toBeVisible();
+  await page.close();
+});
+
+test('Dropdown fits the lower right viewport corner', async ({ page }) => {
+  await page.goto(require('node:url').pathToFileURL(resolve('tests/components.html')).href);
+  const root = page.locator('.cat-dropdown');
+  await root.evaluate((el) => (el.style.cssText = 'position:fixed;bottom:8px;right:8px'));
+  await root.locator('summary').click();
+  await expect(root).toHaveAttribute('data-cat-flip', '');
+  await expect(root.locator('.cat-dropdown-panel')).toBeInViewport({ ratio: 1 });
+});
