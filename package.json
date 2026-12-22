@@ -1,10 +1,10 @@
 {
   "name": "catcss",
-  "version": "2.0.0",
-  "description": "A lightweight, modular, and customizable CSS framework.",
+  "version": "2.1.0",
+  "description": "A modular CSS framework for responsive HTML interfaces with ready-made components, utilities, CSS variables and optional JavaScript.",
   "author": "Fran Santaclara",
   "license": "MIT",
-  "homepage": "https://github.com/Franperiyeah/CatCSS-Open-source#readme",
+  "homepage": "https://catcss-one.vercel.app/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Franperiyeah/CatCSS-Open-source.git"
@@ -46,7 +46,11 @@
     "customizable",
     "frontend",
     "ui",
-    "components"
+    "components",
+    "dark-mode",
+    "design-tokens",
+    "dashboard",
+    "html"
   ],
   "devDependencies": {
     "axe-core": "4.14.1",

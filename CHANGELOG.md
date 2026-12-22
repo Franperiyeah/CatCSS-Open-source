@@ -4,25 +4,24 @@
 
 ## English
 
-### Unreleased
+### 2.1.0
 
-- Increase alert dismiss targets and provide a Spanish fallback label for toast controls.
+#### New components
 
-- Respect the hidden attribute on empty states.
+- Build project dashboards with a responsive sidebar, metric cards, status labels, pagination and an activity timeline.
+- Group native fields with labels and help text. Use checkbox switches, date inputs and file pickers.
+- Wrap tables in a named scroll region and combine compact rows, stripes, numeric alignment and row highlighting.
+- Use native dropdowns with optional keyboard navigation, automatic placement and Escape handling.
+- Show dismissible notifications, busy buttons, skeletons, empty states and large progress bars.
 
-- Prevent transient low contrast when form buttons become enabled.
+#### Behavior and accessibility
 
-- Added dashboard layouts, navigation, statistics, status labels and activity timelines.
+- Preserve contrast when enabling form buttons. Disabled buttons keep their colors on hover. Use `--cat-btn-focus-ring` on custom surfaces.
+- Respect `hidden` on empty states. Increase alert dismiss targets and provide a Spanish fallback for notification labels.
 
-- Added dismissible notifications, busy buttons, skeletons, empty states and large progress bars.
+#### Upgrade from 2.0.0
 
-- Added native dropdowns with keyboard shortcuts and grouped actions.
-
-- Added scrollable tables with compact rows, stripes, numeric alignment and row highlighting.
-
-- Added field groups, native date and file controls, choice labels and checkbox switches.
-
-- Restore visible keyboard focus for .btn on default surfaces in both themes. Override --cat-btn-focus-ring on custom backgrounds. Disabled primary and secondary buttons no longer use hover colors. Prefer native disabled. The aria-disabled attribute alone does not prevent activation.
+Keep existing imports. Update CSS and JavaScript together. Check custom overrides for form buttons and close controls. If you optimize CSS, regenerate it from your current templates.
 
 ### 2.0.0
 
@@ -46,25 +45,24 @@ Initial release of this project on npm.
 
 ## Español
 
-### Sin publicar
+### 2.1.0
 
-- Amplía el botón de cierre de las alertas y añade una etiqueta de cierre en español para los avisos.
+#### Componentes nuevos
 
-- Respeta el atributo hidden en los estados vacíos.
+- Crea paneles con navegación lateral adaptable, métricas, estados, paginación y cronología.
+- Agrupa los campos nativos con sus etiquetas y ayudas. Añade interruptores, fechas y selectores de archivos.
+- Coloca las tablas en una región desplazable con nombre y combina filas compactas, bandas, alineación numérica y resaltado.
+- Usa desplegables nativos con navegación por teclado opcional, posición automática y cierre con Escape.
+- Muestra notificaciones, botones en espera, esqueletos, estados vacíos y barras de progreso grandes.
 
-- Evita la pérdida temporal de contraste al activar botones en formularios.
+#### Comportamiento y accesibilidad
 
-- Paneles adaptables, navegación, estadísticas, indicadores de estado y cronologías.
+- Los botones mantienen el contraste al activarse y conservan sus colores cuando están deshabilitados y reciben el puntero. Usa `--cat-btn-focus-ring` sobre fondos personalizados.
+- Los estados vacíos respetan `hidden`. Se amplía la zona de cierre de las alertas y se añade una etiqueta en español para cerrar notificaciones.
 
-- Notificaciones, botones en espera, esqueletos, estados vacíos y barras de progreso grandes.
+#### Actualización desde 2.0.0
 
-- Desplegables nativos con atajos de teclado y acciones agrupadas.
-
-- Tablas con desplazamiento horizontal, filas compactas, bandas, alineación numérica y resaltado.
-
-- Nuevos grupos de campos, controles de fecha y archivo, etiquetas de selección e interruptores.
-
-- El foco de teclado de .btn vuelve a distinguirse sobre los fondos predeterminados en ambos temas. En fondos personalizados puedes cambiar --cat-btn-focus-ring. Los botones primarios y secundarios desactivados conservan su color al pasar el puntero. Usa disabled cuando sea posible. El atributo aria-disabled por sí solo no impide la activación.
+Conserva las importaciones. Actualiza el CSS y el JavaScript juntos. Revisa los estilos personalizados de botones de formulario y controles de cierre. Si optimizas el CSS, vuelve a generarlo con las plantillas actuales.
 
 ### 2.0.0
 

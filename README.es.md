@@ -2,40 +2,53 @@
 
 <p align="center"><strong>Fácil para empezar. Potente para crecer.</strong></p>
 
-<p align="center">Crea una página adaptable con una hoja de estilos. Añade JavaScript para las pestañas, los acordeones y las alertas descartables.</p>
+<p align="center">De un componente HTML a un panel completo.</p>
 
 [English](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/README.md) · **Español** · [Identidad visual](https://github.com/Franperiyeah/CatCSS-Open-source/blob/develop/branding/README.md) · [npm](https://www.npmjs.com/package/catcss) · [Comunicar un problema](https://github.com/Franperiyeah/CatCSS-Open-source/issues)
 
 <p align="center">
-<a href="https://www.npmjs.com/package/catcss/v/2.0.0"><img alt="CatCSS 2.0.0" src="https://img.shields.io/badge/npm-2.0.0-006354"></a>
+<a href="https://www.npmjs.com/package/catcss"><img alt="CatCSS on npm" src="https://img.shields.io/npm/v/catcss?color=006354"></a>
 <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-006354"></a>
-<a href="https://catcss-one.vercel.app/es/blog/lighthouse/"><img alt="CSS 11.9 kB gzip" src="https://img.shields.io/badge/CSS-11.9_kB_gzip-006354"></a>
 </p>
 
 [Web](https://catcss-one.vercel.app/es/) · [CatCSS Studio](https://catcss-one.vercel.app/es/?studio) · [Plantillas](https://catcss-one.vercel.app/docs/templates-es.html)
 
-Empieza con un componente, organiza la página con utilidades y personaliza el tema con variables CSS. La hoja de estilos completa de la versión 2.0.0 ocupa 11.927 bytes minificada y comprimida con gzip.
+Empieza por una tarjeta de proyecto. Añade una tabla, una lista de tareas y un panel cuando crezca tu aplicación. CatCSS combina componentes HTML, utilidades adaptables y variables CSS. El JavaScript es opcional.
 
-En diciembre de 2026 la portada de CatCSS obtuvo 100 puntos en las cuatro categorías de Lighthouse en móvil y escritorio. [Cómo lo medimos](https://catcss-one.vercel.app/es/blog/lighthouse/)
+[Explora Nido](https://catcss-one.vercel.app/examples/templates/dashboard-es.html) para ver cómo un estudio creativo organiza sus proyectos. Nido combina componentes de CatCSS con ilustraciones, estilos propios y gestión local de tareas.
 
-## Instalar CatCSS 2.0
+## Novedades de la versión 2.1
+
+- Compón paneles con métricas, cronologías, navegación y tablas desplazables.
+- Agrupa campos y añade interruptores, selectores de archivo y desplegables nativos.
+- Muestra el progreso de una tarea, esqueletos de carga y notificaciones.
+
+El CSS completo minificado ocupa unos 13,6 KiB con gzip. El JavaScript opcional añade unos 2,2 KiB. Usa `npm run build:report` en el repositorio para medir tu compilación.
+
+## Instalar CatCSS 2.1
+
+Fija la versión con npm o utiliza el ejemplo local si estás probando una compilación antes de su publicación.
 
 ```sh
-npm install catcss@2.0.0
+npm install --save-exact catcss@2.1.0
 ```
 
-### Migrar desde 1.1.0
-
-La ruta `catcss/dist/catcss.css` se mantiene. Si importas archivos de origen, los estilos se han trasladado a `src/css/` y los scripts a `src/js/`. Por ejemplo, sustituye `src/components/buttons.css` por `src/css/components/button.css`. Para incluir también las variables de diseño y los temas, usa la hoja completa. Comprueba los controles interactivos con teclado y revisa ambos temas. Si necesitas mantener la versión anterior, usa `npm install catcss@1.1.0`.
-
-Con un empaquetador puedes importar el CSS y, si usas componentes interactivos, el JavaScript.
+Con un empaquetador, importa la hoja de estilos una sola vez. Incluye la segunda línea para los componentes interactivos.
 
 ```js
 import 'catcss/dist/catcss.css';
 import 'catcss/dist/catcss.min.js';
 ```
 
-## Prueba la versión 2.0 en local
+### Actualizar desde 2.0.0
+
+Conserva las rutas de importación. Si copias los archivos a mano, sustituye la hoja de estilos y el script. Vuelve a generar el CSS optimizado. Revisa el foco, los botones deshabilitados, los controles de cierre y los colores personalizados en ambos temas. Para volver temporalmente a la versión anterior, usa `npm install --save-exact catcss@2.0.0` y recupera el HTML previo.
+
+### Migrar desde 1.1.0
+
+La ruta `catcss/dist/catcss.css` se mantiene. Si importas archivos de origen, los estilos se han trasladado a `src/css/` y los scripts a `src/js/`. Por ejemplo, sustituye `src/components/buttons.css` por `src/css/components/button.css`. Para incluir también las variables de diseño y los temas, usa la hoja completa. Comprueba los controles interactivos con teclado y revisa ambos temas. Si necesitas mantener la versión anterior, usa `npm install catcss@1.1.0`.
+
+## Prueba la versión 2.1 en local
 
 Clona la rama de desarrollo. Los archivos compilados ya están incluidos.
 
@@ -57,9 +70,15 @@ Guarda este ejemplo como `demo.html` en la raíz del repositorio. La tarjeta res
   </head>
   <body>
     <main class="cat-p-lg">
-      <article class="card">
-        <h1 class="card-header">Primeros pasos</h1>
-        <a href="https://catcss-one.vercel.app/docs/cards-es.html">Ver ejemplo de tarjetas</a>
+      <article class="cat-panel cat-p-lg">
+        <div class="cat-page-header">
+          <h1>Costa Brava</h1>
+          <span class="cat-status cat-positive">En curso</span>
+        </div>
+        <label for="project">Dirección de arte · 75%</label>
+        <progress class="cat-progress cat-progress-lg" id="project" value="75" max="100">
+          75%
+        </progress>
       </article>
     </main>
   </body>
@@ -74,7 +93,7 @@ Guarda este ejemplo como `demo.html` en la raíz del repositorio. La tarjeta res
 | `catcss-core.min.css`      | Variables de diseño, reset, tipografía, foco y temas               |
 | `catcss-utilities.min.css` | Utilidades con espaciado, tipografía, bordes, sombras y movimiento |
 
-Para las pestañas, los acordeones y las alertas descartables, añade `<script defer src="./dist/catcss.min.js"></script>`. El paquete también incluye navegación móvil, controles para diálogos nativos y cierre de ayudas con Escape.
+Para los atajos de desplegables, las notificaciones, las pestañas, los acordeones y las alertas descartables, añade `<script defer src="./dist/catcss.min.js"></script>`. El paquete también incluye navegación móvil, controles para diálogos nativos y cierre de ayudas con Escape.
 
 La documentación bilingüe, Studio, las plantillas y el playground se mantienen en [CatCSS Website](https://github.com/Franperiyeah/CatCSS-Website/tree/develop).
 
@@ -101,9 +120,7 @@ Usa Node.js y npm. Edita `src/` y vuelve a generar `dist/`.
 
 ```sh
 npm ci
-npm test
-npm run check
-npm run build:report
+npm run release:check
 ```
 
 Prettier y Stylelint comprueban el formato y las reglas de CSS. Revisa el contraste en ambos temas y prueba la navegación con teclado. Revisa manualmente el contraste de los botones pastel.

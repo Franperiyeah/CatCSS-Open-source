@@ -8,6 +8,27 @@ import { createRequire } from 'node:module';
 const root = process.cwd();
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 assert.equal(pkg.name, 'catcss');
+const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
+assert.equal(lock.version, pkg.version);
+assert.equal(lock.packages[''].version, pkg.version);
+const changes = readFileSync('CHANGELOG.md', 'utf8').split(/\r?\n/);
+assert.equal(
+  changes.filter((line) => line === '### ' + pkg.version).length,
+  2,
+  'Check both changelog sections',
+);
+for (const name of ['README.md', 'README.es.md']) {
+  const doc = readFileSync(name, 'utf8');
+  assert.ok(
+    doc.includes('npm install --save-exact catcss@' + pkg.version),
+    name + ' install version mismatch',
+  );
+  for (const match of doc.matchAll(
+    /from ['"]catcss\/([^'"]+)['"]|import ['"]catcss\/([^'"]+)['"]/g,
+  )) {
+    assert.ok(readFileSync(resolve(match[1] || match[2])).length);
+  }
+}
 assert.equal(pkg.publishConfig?.tag, pkg.version.includes('-') ? 'beta' : 'latest');
 const npm = process.env.npm_execpath;
 assert(npm, 'Run with npm run pack:check');
@@ -20,6 +41,7 @@ const run = (cwd, ...args) =>
   );
 try {
   const [pack] = JSON.parse(run(root, 'pack', '--json', '--pack-destination', temp));
+  assert.equal(pack.version, pkg.version);
   const expected = ['LICENSE', 'README.md', 'README.es.md', 'CHANGELOG.md', 'package.json'];
   for (const name of ['catcss', 'catcss-core', 'catcss-utilities'])
     for (const ext of ['css', 'min.css']) expected.push('dist/' + name + '.' + ext);
