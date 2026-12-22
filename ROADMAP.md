@@ -10,7 +10,7 @@
 
 - Full CSS, core, utilities and optional JavaScript. The published full minified CSS weighs 11,927 bytes with Node's default gzip settings.
 - Fifteen component stylesheets, four responsive breakpoints and five state variants for selected utilities. The project already has a shadow scale and light and dark themes.
-- [Bilingual guides](https://catcss-one.vercel.app/docs/index.html), [Studio](https://catcss-one.vercel.app/?studio) and [templates](https://catcss-one.vercel.app/docs/templates.html) live in the website repository.
+- [Bilingual guides](https://catcss.org/docs/index.html), [Studio](https://catcss.org/?studio) and [templates](https://catcss.org/docs/templates.html) live in the website repository.
 
 ### Release priorities
 
@@ -31,7 +31,7 @@ Build an accessible projects list with filtering, pagination, empty states and a
 
 - CSS completo, base, utilidades y JavaScript opcional. El CSS completo minificado de la versión publicada ocupa 11.927 bytes con la configuración predeterminada de gzip en Node.
 - Quince hojas de componentes, cuatro puntos de ruptura y cinco variantes de estado para una selección de utilidades. Ya existen una escala de sombras y temas claro y oscuro.
-- Las [guías bilingües](https://catcss-one.vercel.app/docs/es.html), [Studio](https://catcss-one.vercel.app/es/?studio) y las [plantillas](https://catcss-one.vercel.app/docs/templates-es.html) están en el repositorio de la web.
+- Las [guías bilingües](https://catcss.org/docs/es.html), [Studio](https://catcss.org/es/?studio) y las [plantillas](https://catcss.org/docs/templates-es.html) están en el repositorio de la web.
 
 ### Prioridades de la versión
 

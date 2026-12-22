@@ -4,7 +4,7 @@
   "description": "A modular CSS framework for responsive HTML interfaces with ready-made components, utilities, CSS variables and optional JavaScript.",
   "author": "Fran Santaclara",
   "license": "MIT",
-  "homepage": "https://catcss-one.vercel.app/",
+  "homepage": "https://catcss.org/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Franperiyeah/CatCSS-Open-source.git"

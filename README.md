@@ -11,11 +11,11 @@
 <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-006354"></a>
 </p>
 
-[Website](https://catcss-one.vercel.app/) · [CatCSS Studio](https://catcss-one.vercel.app/?studio) · [Templates](https://catcss-one.vercel.app/docs/templates.html)
+[Website](https://catcss.org/) · [CatCSS Studio](https://catcss.org/?studio) · [Templates](https://catcss.org/docs/templates.html)
 
 Start with a project card. Add a table, a task list and a dashboard as your app grows. CatCSS combines HTML components, responsive utilities and CSS variables. JavaScript is optional.
 
-[Explore Nido](https://catcss-one.vercel.app/examples/templates/dashboard.html) to see how a creative studio tracks projects. Nido combines CatCSS components with custom artwork, styles and local task management.
+[Explore Nido](https://catcss.org/examples/templates/dashboard.html) to see how a creative studio tracks projects. Nido combines CatCSS components with custom artwork, styles and local task management.
 
 ## What is new in 2.1
 
@@ -97,7 +97,7 @@ For dropdown shortcuts, notifications, tabs, accordions and dismissible alerts, 
 
 Find the bilingual guides, Studio, templates and playground in [CatCSS Website](https://github.com/Franperiyeah/CatCSS-Website/tree/develop).
 
-[Playground](https://catcss-one.vercel.app/examples/playground/index.html) · [Guides](https://catcss-one.vercel.app/docs/index.html)
+[Playground](https://catcss.org/examples/playground/index.html) · [Guides](https://catcss.org/docs/index.html)
 
 ## Optimize CSS in development
 

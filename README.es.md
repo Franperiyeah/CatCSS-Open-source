@@ -11,11 +11,11 @@
 <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-006354"></a>
 </p>
 
-[Web](https://catcss-one.vercel.app/es/) · [CatCSS Studio](https://catcss-one.vercel.app/es/?studio) · [Plantillas](https://catcss-one.vercel.app/docs/templates-es.html)
+[Web](https://catcss.org/es/) · [CatCSS Studio](https://catcss.org/es/?studio) · [Plantillas](https://catcss.org/docs/templates-es.html)
 
 Empieza por una tarjeta de proyecto. Añade una tabla, una lista de tareas y un panel cuando crezca tu aplicación. CatCSS combina componentes HTML, utilidades adaptables y variables CSS. El JavaScript es opcional.
 
-[Explora Nido](https://catcss-one.vercel.app/examples/templates/dashboard-es.html) para ver cómo un estudio creativo organiza sus proyectos. Nido combina componentes de CatCSS con ilustraciones, estilos propios y gestión local de tareas.
+[Explora Nido](https://catcss.org/examples/templates/dashboard-es.html) para ver cómo un estudio creativo organiza sus proyectos. Nido combina componentes de CatCSS con ilustraciones, estilos propios y gestión local de tareas.
 
 ## Novedades de la versión 2.1
 
@@ -97,7 +97,7 @@ Para los atajos de desplegables, las notificaciones, las pestañas, los acordeon
 
 La documentación bilingüe, Studio, las plantillas y el playground se mantienen en [CatCSS Website](https://github.com/Franperiyeah/CatCSS-Website/tree/develop).
 
-[Playground](https://catcss-one.vercel.app/examples/playground/es.html) · [Guías](https://catcss-one.vercel.app/docs/es.html)
+[Playground](https://catcss.org/examples/playground/es.html) · [Guías](https://catcss.org/docs/es.html)
 
 ## Optimizar CSS en desarrollo
 
