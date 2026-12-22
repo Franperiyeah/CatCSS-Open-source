@@ -626,3 +626,18 @@ for (const theme of ['light', 'dark'])
       ).toBeGreaterThanOrEqual(4.5);
     }
   });
+
+test('Localized notification and alert controls', async ({ page }) => {
+  await page.setContent(
+    '<html lang="es-MX"><body><div class="cat-toasts" role="status"></div><button data-cat-toast="Listo">Avisar</button><div class="alert">Mensaje<button class="alert-close" aria-label="Cerrar alerta"><span aria-hidden="true">×</span></button></div></body></html>',
+  );
+  await page.addStyleTag({ path: resolve('dist/catcss.min.css') });
+  await page.addScriptTag({ path: resolve('dist/catcss.min.js') });
+  await page.getByText('Avisar').click();
+  for (const name of ['Cerrar aviso', 'Cerrar alerta']) {
+    const button = page.getByRole('button', { name });
+    await expect(button.locator('[aria-hidden=true]')).toHaveText('×');
+    const box = await button.boundingBox();
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+  }
+});

@@ -6,6 +6,8 @@
 
 ### Unreleased
 
+- Increase alert dismiss targets and provide a Spanish fallback label for toast controls.
+
 - Respect the hidden attribute on empty states.
 
 - Prevent transient low contrast when form buttons become enabled.
@@ -45,6 +47,8 @@ Initial release of this project on npm.
 ## Español
 
 ### Sin publicar
+
+- Amplía el botón de cierre de las alertas y añade una etiqueta de cierre en español para los avisos.
 
 - Respeta el atributo hidden en los estados vacíos.
 

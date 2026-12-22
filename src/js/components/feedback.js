@@ -11,8 +11,17 @@ document.addEventListener('click', (event) => {
   text.textContent = message;
   const close = document.createElement('button');
   close.type = 'button';
-  close.textContent = '×';
-  close.setAttribute('aria-label', trigger.dataset.catDismissLabel || 'Dismiss notification');
+  const icon = document.createElement('span');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = '×';
+  close.append(icon);
+  close.setAttribute(
+    'aria-label',
+    trigger.dataset.catDismissLabel?.trim() ||
+      (trigger.closest('[lang]')?.lang.toLowerCase().split('-')[0] === 'es'
+        ? 'Cerrar aviso'
+        : 'Dismiss notification'),
+  );
   close.addEventListener('click', () => {
     const next = toast.nextElementSibling || toast.previousElementSibling;
     const restore = toast.contains(document.activeElement);

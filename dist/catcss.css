@@ -585,8 +585,8 @@
   .alert-close {
     color: inherit;
     margin-inline-start: auto;
-    min-width: 2rem;
-    min-height: 2rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
     flex-shrink: 0;
     font-size: var(--cat-font-size-xl);
     cursor: pointer;
