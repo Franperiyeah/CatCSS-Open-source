@@ -137,6 +137,37 @@
         <span class="cat-skeleton"></span><span class="cat-skeleton cat-skeleton-short"></span>
       </div>
       <button type="button" class="btn btn-primary" disabled aria-busy="true">Exporting…</button>
+      <div class="cat-dashboard" id="team-dashboard">
+        <nav class="cat-sidebar cat-panel" aria-label="Team">
+          <a href="#team-dashboard" aria-current="page">Overview</a
+          ><a href="#team-events">Activity</a>
+        </nav>
+        <div>
+          <div class="cat-page-header">
+            <h2>Team</h2>
+            <div class="cat-toolbar">
+              <span class="cat-avatar cat-presence" aria-hidden="true">AL</span> Ana · Online
+            </div>
+          </div>
+          <div class="cat-stats">
+            <div class="cat-stat cat-panel">
+              Reviews<strong class="cat-stat-value">28</strong
+              ><span class="cat-trend cat-positive">↑ 4 this week</span>
+            </div>
+            <div class="cat-stat cat-panel">
+              Backlog<strong class="cat-stat-value">3</strong
+              ><span class="cat-status cat-attention">Needs review</span>
+            </div>
+          </div>
+          <ol id="team-events" class="cat-timeline">
+            <li>Ana joined</li>
+            <li>Atlas updated</li>
+          </ol>
+          <nav class="cat-pagination" aria-label="Report pages">
+            <a href="#team-dashboard" aria-current="page">1</a>
+          </nav>
+        </div>
+      </div>
     </main>
   </body>
 </html>

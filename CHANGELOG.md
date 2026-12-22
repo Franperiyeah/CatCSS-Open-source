@@ -6,6 +6,8 @@
 
 ### Unreleased
 
+- Added dashboard layouts, navigation, statistics, status labels and activity timelines.
+
 - Added dismissible notifications, busy buttons, skeletons, empty states and large progress bars.
 
 - Added native dropdowns with keyboard shortcuts and grouped actions.
@@ -39,6 +41,8 @@ Initial release of this project on npm.
 ## Español
 
 ### Sin publicar
+
+- Paneles adaptables, navegación, estadísticas, indicadores de estado y cronologías.
 
 - Notificaciones, botones en espera, esqueletos, estados vacíos y barras de progreso grandes.
 

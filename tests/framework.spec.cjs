@@ -564,3 +564,33 @@ for (const theme of ['light', 'dark'])
     );
     await expect(page.locator('#report-progress')).toHaveCSS('height', '14px');
   });
+
+for (const theme of ['light', 'dark'])
+  test('Dashboard layout ' + theme, async ({ page }) => {
+    await page.goto(require('node:url').pathToFileURL(resolve('tests/components.html')).href);
+    await page.evaluate((t) => (document.documentElement.dataset.catTheme = t), theme);
+    const root = page.locator('#team-dashboard');
+    for (const width of [320, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect(root.locator('.cat-sidebar')).toHaveCSS(
+        'flex-direction',
+        width >= 960 ? 'column' : 'row',
+      );
+      expect(await root.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    }
+    for (const label of await root
+      .locator('.cat-status,.cat-trend,.cat-sidebar [aria-current]')
+      .all()) {
+      expect(
+        contrast(
+          await label.evaluate((el) => [
+            getComputedStyle(el).color,
+            getComputedStyle(el).backgroundColor,
+          ]),
+        ),
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+    await root.locator('.cat-sidebar a').first().focus();
+    await page.keyboard.press('Tab');
+    await expect(root.locator('.cat-sidebar a').last()).toBeFocused();
+  });
