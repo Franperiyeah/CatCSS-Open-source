@@ -1,11 +1,15 @@
+import { within, bind, disabled } from './bind.js';
 import { ensureId } from './ids.js';
-document.addEventListener('DOMContentLoaded', () => {
-  for (const group of document.querySelectorAll('.tabs')) {
-    const tabs = [...group.querySelectorAll('.tab')].filter((el) => el.closest('.tabs') === group);
+export function initTabs(root) {
+  for (const group of within(root, ':is(.tabs, .cat-tabs)')) {
+    const on = bind(group);
+    const tabs = [...group.querySelectorAll(':is(.tab, .cat-tab)')].filter(
+      (el) => el.closest(':is(.tabs, .cat-tabs)') === group,
+    );
     const panels = [];
     for (
       let node = group.nextElementSibling;
-      node?.matches('.tab-content');
+      node?.matches(':is(.tab-content, .cat-tab-content)');
       node = node.nextElementSibling
     )
       panels.push(node);
@@ -27,9 +31,11 @@ document.addEventListener('DOMContentLoaded', () => {
       panel.setAttribute('role', 'tabpanel');
       panel.setAttribute('aria-labelledby', ensureId(tab));
       panel.tabIndex = 0;
-      tab.addEventListener('click', () => select(i));
-      tab.addEventListener('keydown', (event) => {
-        const enabled = tabs.filter((item) => !item.disabled);
+      on(tab, 'click', () => {
+        if (!disabled(tab)) select(i);
+      });
+      on(tab, 'keydown', (event) => {
+        const enabled = tabs.filter((item) => !disabled(item));
         if (!enabled.length) return;
         const current = enabled.indexOf(tab);
         const indexes = {
@@ -45,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
         target.focus();
       });
     });
-    const first = tabs.findIndex((tab) => tab.classList.contains('active') && !tab.disabled);
-    select(first < 0 ? tabs.findIndex((tab) => !tab.disabled) : first);
+    const first = tabs.findIndex((tab) => tab.classList.contains('active') && !disabled(tab));
+    select(first < 0 ? tabs.findIndex((tab) => !disabled(tab)) : first);
   }
-});
+}

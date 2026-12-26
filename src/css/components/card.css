@@ -1,7 +1,7 @@
 /* Cards.css - Estilos para tarjetas */
 
 /* Base de las tarjetas */
-.card {
+:is(.card, .cat-card) {
   display: block;
   border-radius: var(--cat-border-radius-md);
   border: var(--cat-border-width) solid var(--cat-color-border);
@@ -14,13 +14,13 @@
     box-shadow var(--cat-transition-medium);
 }
 
-.card:hover {
+:is(.card, .cat-card):hover {
   transform: translateY(-5px);
   box-shadow: var(--cat-box-shadow-lg);
 }
 
 /* Header, Body y Footer */
-.card-header {
+:is(.card-header, .cat-card-header) {
   font-size: var(--cat-font-size-xl);
   font-weight: var(--cat-font-weight-bold);
   margin-bottom: var(--cat-spacing-sm);
@@ -28,13 +28,13 @@
   padding-bottom: var(--cat-spacing-sm);
 }
 
-.card-body {
+:is(.card-body, .cat-card-body) {
   font-size: var(--cat-font-size-base);
   color: inherit;
   margin-bottom: var(--cat-spacing-md);
 }
 
-.card-footer {
+:is(.card-footer, .cat-card-footer) {
   margin-top: var(--cat-spacing-md);
   font-size: var(--cat-font-size-sm);
   text-align: right;
@@ -44,7 +44,7 @@
 }
 
 /* Tarjetas con imagen */
-.card img {
+:is(.card, .cat-card) img {
   width: 100%;
   border-top-left-radius: var(--cat-border-radius-md);
   border-top-right-radius: var(--cat-border-radius-md);
@@ -52,55 +52,55 @@
 }
 
 /* Variantes de color */
-.card-primary {
+:is(.card-primary, .cat-card-primary) {
   border-color: var(--cat-color-primary);
   background-color: var(--cat-color-primary);
   color: var(--cat-color-on-primary);
 }
 
-.card-secondary {
+:is(.card-secondary, .cat-card-secondary) {
   border-color: var(--cat-color-secondary);
   background-color: var(--cat-color-secondary);
   color: var(--cat-color-on-secondary);
 }
 
-.card-success {
+:is(.card-success, .cat-card-success) {
   border-color: var(--cat-color-success);
   background-color: var(--cat-color-success);
   color: var(--cat-color-on-success);
 }
 
-.card-danger {
+:is(.card-danger, .cat-card-danger) {
   border-color: var(--cat-color-danger);
   background-color: var(--cat-color-danger);
   color: var(--cat-color-on-danger);
 }
 
-.card-warning {
+:is(.card-warning, .cat-card-warning) {
   border-color: var(--cat-color-warning);
   background-color: var(--cat-color-warning);
   color: var(--cat-color-on-warning);
 }
 
-.card-info {
+:is(.card-info, .cat-card-info) {
   border-color: var(--cat-color-info);
   background-color: var(--cat-color-info);
   color: var(--cat-color-on-info);
 }
 
 /* Tarjetas compactas */
-.card-compact {
+:is(.card-compact, .cat-card-compact) {
   padding: var(--cat-spacing-sm);
   font-size: var(--cat-font-size-sm);
 }
 
 /* Tarjetas con texto centrado */
-.card-centered {
+:is(.card-centered, .cat-card-centered) {
   text-align: center;
 }
 
 /* Tarjetas en filas (usando flexbox) */
-.card-row {
+:is(.card-row, .cat-card-row) {
   display: flex;
   flex-wrap: wrap;
 
@@ -109,31 +109,38 @@
   gap: var(--cat-grid-gap);
 }
 
-.card-row .card {
+:is(.card-row, .cat-card-row) :is(.card, .cat-card) {
   flex: 1 1 calc((100% - 2 * var(--cat-grid-gap)) / 3);
 }
 
 /* Tarjetas con botones */
-.card .card-actions {
+:is(.card, .cat-card) :is(.card-actions, .cat-card-actions) {
   margin-top: var(--cat-spacing-md);
   text-align: right;
 }
 
-.card .card-actions .btn {
+:is(.card, .cat-card) :is(.card-actions, .cat-card-actions) :is(.btn, .cat-btn) {
   margin-left: var(--cat-spacing-sm);
 }
 
-:is(.card-primary, .card-secondary, .card-success, .card-danger, .card-warning, .card-info)
-  a:not(.btn) {
+:is(
+    :is(.card-primary, .cat-card-primary),
+    :is(.card-secondary, .cat-card-secondary),
+    :is(.card-success, .cat-card-success),
+    :is(.card-danger, .cat-card-danger),
+    :is(.card-warning, .cat-card-warning),
+    :is(.card-info, .cat-card-info)
+  )
+  a:not(:is(.btn, .cat-btn)) {
   color: inherit;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card {
+  :is(.card, .cat-card) {
     transition: none;
   }
 
-  .card:hover {
+  :is(.card, .cat-card):hover {
     transform: none;
   }
 }

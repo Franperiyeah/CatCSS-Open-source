@@ -31,3 +31,111 @@
 .cat-justify-between {
   justify-content: space-between;
 }
+
+.cat-flex-row-reverse {
+  flex-direction: row-reverse;
+}
+
+.cat-flex-column-reverse {
+  flex-direction: column-reverse;
+}
+
+.cat-flex-nowrap {
+  flex-wrap: nowrap;
+}
+
+.cat-flex-wrap-reverse {
+  flex-wrap: wrap-reverse;
+}
+
+.cat-flex-1 {
+  flex: 1 1 0%;
+}
+
+.cat-flex-auto {
+  flex: 1 1 auto;
+}
+
+.cat-flex-none {
+  flex: none;
+}
+
+.cat-grow {
+  flex-grow: 1;
+}
+
+.cat-grow-0 {
+  flex-grow: 0;
+}
+
+.cat-shrink {
+  flex-shrink: 1;
+}
+
+.cat-shrink-0 {
+  flex-shrink: 0;
+}
+
+.cat-basis-auto {
+  flex-basis: auto;
+}
+
+.cat-basis-full {
+  flex-basis: 100%;
+}
+
+.cat-items-stretch {
+  align-items: stretch;
+}
+
+.cat-items-baseline {
+  align-items: baseline;
+}
+
+.cat-justify-start {
+  justify-content: flex-start;
+}
+
+.cat-justify-end {
+  justify-content: flex-end;
+}
+
+.cat-justify-evenly {
+  justify-content: space-evenly;
+}
+
+.cat-justify-around {
+  justify-content: space-around;
+}
+
+.cat-self-auto {
+  align-self: auto;
+}
+
+.cat-self-start {
+  align-self: flex-start;
+}
+
+.cat-self-end {
+  align-self: flex-end;
+}
+
+.cat-self-center {
+  align-self: center;
+}
+
+.cat-self-stretch {
+  align-self: stretch;
+}
+
+.cat-order-first {
+  order: -999;
+}
+
+.cat-order-last {
+  order: 999;
+}
+
+.cat-order-none {
+  order: 0;
+}

@@ -27,3 +27,56 @@
 .cat-w-fit {
   width: fit-content;
 }
+
+.cat-min-h-0 {
+  min-height: 0;
+}
+
+.cat-min-h-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.cat-max-h-full {
+  max-height: 100%;
+}
+
+.cat-max-w-none {
+  max-width: none;
+}
+
+.cat-w-half {
+  width: 50%;
+}
+
+.cat-w-third {
+  width: calc(100% / 3);
+}
+
+.cat-w-quarter {
+  width: 25%;
+}
+
+.cat-max-w-prose {
+  max-width: var(--cat-prose-width, 65ch);
+}
+
+.cat-aspect-square {
+  aspect-ratio: 1;
+}
+
+.cat-aspect-video {
+  aspect-ratio: 16 / 9;
+}
+
+.cat-aspect-auto {
+  aspect-ratio: auto;
+}
+
+.cat-object-cover {
+  object-fit: cover;
+}
+
+.cat-object-contain {
+  object-fit: contain;
+}

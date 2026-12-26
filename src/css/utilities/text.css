@@ -63,3 +63,45 @@
 .cat-leading-relaxed {
   line-height: var(--cat-line-height-relaxed);
 }
+
+.cat-text-normal {
+  font-weight: var(--cat-font-weight-regular);
+}
+
+.cat-text-light {
+  font-weight: var(--cat-font-weight-light);
+}
+
+.cat-text-balance {
+  text-wrap: balance;
+}
+
+.cat-text-pretty {
+  text-wrap: pretty;
+}
+
+.cat-text-nowrap {
+  white-space: nowrap;
+}
+
+.cat-text-wrap {
+  white-space: normal;
+}
+
+.cat-text-break {
+  overflow-wrap: anywhere;
+}
+
+.cat-text-truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cat-leading-tight {
+  line-height: var(--cat-line-height-heading);
+}
+
+.cat-leading-normal {
+  line-height: var(--cat-line-height-body);
+}

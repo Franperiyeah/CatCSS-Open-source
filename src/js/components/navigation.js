@@ -1,25 +1,33 @@
-document.addEventListener('DOMContentLoaded', () => {
-  for (const button of document.querySelectorAll('button.navbar-toggle[data-cat-menu]')) {
+import { within, bind, disabled } from './bind.js';
+export function initNavigation(root) {
+  for (const button of within(
+    root,
+    'button:is(.navbar-toggle, .cat-navbar-toggle)[data-cat-menu]',
+  )) {
+    const on = bind(button);
     const menu = document.getElementById(button.getAttribute('aria-controls'));
-    const bar = button.closest('.navbar');
-    if (!bar || !menu?.matches('.navbar-menu') || !bar.contains(menu)) continue;
+    const bar = button.closest(':is(.navbar, .cat-navbar)');
+    if (!bar || !menu?.matches(':is(.navbar-menu, .cat-navbar-menu)') || !bar.contains(menu))
+      continue;
     function setOpen(open) {
       menu.classList.toggle('show', open);
       button.setAttribute('aria-expanded', String(open));
     }
-    setOpen(false);
-    button.addEventListener('click', () => setOpen(!menu.classList.contains('show')));
-    menu.addEventListener('click', (event) => {
+    setOpen(button.getAttribute('aria-expanded') === 'true');
+    on(button, 'click', () => {
+      if (!disabled(button)) setOpen(!menu.classList.contains('show'));
+    });
+    on(menu, 'click', (event) => {
       if (event.target.closest('a')) setOpen(false);
     });
-    bar.addEventListener('keydown', (event) => {
+    on(bar, 'keydown', (event) => {
       if (event.key === 'Escape' && menu.classList.contains('show')) {
         setOpen(false);
         button.focus();
       }
     });
   }
-});
+}
 document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) return;
   const trigger = event.target.closest('button[data-cat-dialog]');

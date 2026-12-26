@@ -24,13 +24,31 @@ CatCSS es un framework CSS modular para HTML. Empieza con un componente predise�
 
 [Portada](https://catcss.org/examples/templates/landing-es.html) · [Inicio de sesión](https://catcss.org/examples/templates/login-es.html) · [Planes](https://catcss.org/examples/templates/pricing-es.html) · [Ajustes](https://catcss.org/examples/templates/settings-es.html)
 
+## En develop · Diseños adaptables
+
+Usa juntos el CSS y el JS opcional compilados desde esta rama. El paquete 2.1.0 que aparece más abajo es anterior a estos ejemplos.
+
+```html
+<section class="cat-grid cat-cols-1 md:cat-cols-2 lg:cat-cols-3 cat-gap-4">
+  <article class="cat-card">Costa Brava</article>
+  <article class="cat-card">Forma Studio</article>
+  <article class="cat-card">Orbit</article>
+</section>
+```
+
+Define de 1 a 12 columnas con `cat-cols-N` y agrúpalas con `cat-span-N` o `cat-span-full`. Para distribuirlas según el espacio disponible, usa `cat-auto-grid` y ajusta `--cat-grid-min` en el contenedor (16rem por defecto). El espaciado numérico multiplica `--cat-space-unit` (0.25rem) por 1, 2, 3, 4, 6, 8, 12 o 16.
+
+- **Proyectos existentes.** Se conservan las clases anteriores. Botones, tarjetas, acordeones, pestañas y barras de navegación admiten el prefijo cat- en los componentes y sus elementos. Añade `data-cat-forms="explicit"` a un contenedor para aplicar los estilos de formulario solo a los que lleven `cat-form`. Excluye uno con `cat-unstyled`. Los estilos base se mantienen.
+- **Contenido dinámico.** Tras insertar acordeones, grupos de pestañas o navegación completos, llama a `window.CatCSS.init(contenedor)`. Repetir la llamada sustituye los manejadores de esos componentes. Prefiere disabled nativo. El script opcional bloquea clics en botones aria-disabled con btn o cat-btn.
+- **Solo CLI.** Combina un ancho y un estado compatible, en ese orden, por ejemplo `md:hover:cat-bg-primary`. Escribe el nombre completo en las plantillas o en keep. Usa la hoja optimizada para estas combinaciones.
+
 ## Novedades de la versión 2.1
 
 - Compón paneles con métricas, cronologías, navegación y tablas desplazables.
 - Agrupa campos y añade interruptores, selectores de archivo y desplegables nativos.
 - Muestra el progreso de una tarea, esqueletos de carga y notificaciones.
 
-El CSS completo minificado ocupa unos 13,6 KiB con gzip. El JavaScript opcional añade unos 2,2 KiB. Usa `npm run build:report` en el repositorio para medir tu compilación.
+En 2.1.0, el CSS completo minificado ocupa unos 13,6 KiB con gzip. El JavaScript opcional añade unos 2,2 KiB. Usa `npm run build:report` en el repositorio para medir tu compilación.
 
 ## Instalar CatCSS 2.1
 

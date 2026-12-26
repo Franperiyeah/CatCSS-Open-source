@@ -1,5 +1,22 @@
 /*! CatCSS | MIT License | https://github.com/Franperiyeah/CatCSS-Open-source */
 (() => {
+  // src/js/components/bind.js
+  var listeners = /* @__PURE__ */ new WeakMap();
+  function within(root, selector2) {
+    const children = [...root.querySelectorAll(selector2)];
+    if (root.matches?.(selector2)) children.unshift(root);
+    return children;
+  }
+  function bind(owner) {
+    listeners.get(owner)?.abort();
+    const controller = new AbortController();
+    listeners.set(owner, controller);
+    return (node, type, listener) => node.addEventListener(type, listener, { signal: controller.signal });
+  }
+  function disabled(element) {
+    return element.matches(':disabled, [aria-disabled="true"]');
+  }
+
   // src/js/components/ids.js
   var next = 0;
   function ensureId(node) {
@@ -14,8 +31,8 @@
   }
 
   // src/js/components/accordion.js
-  document.addEventListener("DOMContentLoaded", () => {
-    for (const group of document.querySelectorAll(".accordion")) {
+  function initAccordions(root) {
+    for (const group of within(root, ":is(.accordion, .cat-accordion)")) {
       let update = function(button, expanded) {
         const panel = button.nextElementSibling;
         button.setAttribute("aria-controls", ensureId(panel));
@@ -23,22 +40,26 @@
         button.classList.toggle("active", expanded);
         panel.classList.toggle("active", expanded);
       };
-      const headers = [...group.querySelectorAll(".accordion-header")].filter(
-        (el) => el.closest(".accordion") === group && el.nextElementSibling?.matches(".accordion-content")
+      const on = bind(group);
+      const headers = [
+        ...group.querySelectorAll(":is(.accordion-header, .cat-accordion-header)")
+      ].filter(
+        (el) => el.closest(":is(.accordion, .cat-accordion)") === group && el.nextElementSibling?.matches(":is(.accordion-content, .cat-accordion-content)")
       );
       for (const button of headers) {
         update(button, button.nextElementSibling.classList.contains("active"));
-        button.addEventListener("click", () => {
+        on(button, "click", () => {
+          if (disabled(button)) return;
           const open = button.getAttribute("aria-expanded") !== "true";
           for (const item of headers) update(item, item === button && open);
         });
       }
     }
-  });
+  }
 
   // src/js/components/tabs.js
-  document.addEventListener("DOMContentLoaded", () => {
-    for (const group of document.querySelectorAll(".tabs")) {
+  function initTabs(root) {
+    for (const group of within(root, ":is(.tabs, .cat-tabs)")) {
       let select = function(index) {
         tabs.forEach((tab, i) => {
           const active = i === index;
@@ -48,9 +69,12 @@
           panels[i].classList.toggle("active", active);
         });
       };
-      const tabs = [...group.querySelectorAll(".tab")].filter((el) => el.closest(".tabs") === group);
+      const on = bind(group);
+      const tabs = [...group.querySelectorAll(":is(.tab, .cat-tab)")].filter(
+        (el) => el.closest(":is(.tabs, .cat-tabs)") === group
+      );
       const panels = [];
-      for (let node = group.nextElementSibling; node?.matches(".tab-content"); node = node.nextElementSibling)
+      for (let node = group.nextElementSibling; node?.matches(":is(.tab-content, .cat-tab-content)"); node = node.nextElementSibling)
         panels.push(node);
       if (!tabs.length || panels.length !== tabs.length) continue;
       group.setAttribute("role", "tablist");
@@ -61,9 +85,11 @@
         panel.setAttribute("role", "tabpanel");
         panel.setAttribute("aria-labelledby", ensureId(tab));
         panel.tabIndex = 0;
-        tab.addEventListener("click", () => select(i));
-        tab.addEventListener("keydown", (event) => {
-          const enabled = tabs.filter((item) => !item.disabled);
+        on(tab, "click", () => {
+          if (!disabled(tab)) select(i);
+        });
+        on(tab, "keydown", (event) => {
+          const enabled = tabs.filter((item) => !disabled(item));
           if (!enabled.length) return;
           const current = enabled.indexOf(tab);
           const indexes = {
@@ -79,10 +105,10 @@
           target.focus();
         });
       });
-      const first = tabs.findIndex((tab) => tab.classList.contains("active") && !tab.disabled);
-      select(first < 0 ? tabs.findIndex((tab) => !tab.disabled) : first);
+      const first = tabs.findIndex((tab) => tab.classList.contains("active") && !disabled(tab));
+      select(first < 0 ? tabs.findIndex((tab) => !disabled(tab)) : first);
     }
-  });
+  }
 
   // src/js/components/alert.js
   document.addEventListener("click", (event) => {
@@ -97,29 +123,35 @@
   });
 
   // src/js/components/navigation.js
-  document.addEventListener("DOMContentLoaded", () => {
-    for (const button of document.querySelectorAll("button.navbar-toggle[data-cat-menu]")) {
-      let setOpen2 = function(open) {
+  function initNavigation(root) {
+    for (const button of within(
+      root,
+      "button:is(.navbar-toggle, .cat-navbar-toggle)[data-cat-menu]"
+    )) {
+      let setOpen = function(open) {
         menu.classList.toggle("show", open);
         button.setAttribute("aria-expanded", String(open));
       };
-      var setOpen = setOpen2;
+      const on = bind(button);
       const menu = document.getElementById(button.getAttribute("aria-controls"));
-      const bar = button.closest(".navbar");
-      if (!bar || !menu?.matches(".navbar-menu") || !bar.contains(menu)) continue;
-      setOpen2(false);
-      button.addEventListener("click", () => setOpen2(!menu.classList.contains("show")));
-      menu.addEventListener("click", (event) => {
-        if (event.target.closest("a")) setOpen2(false);
+      const bar = button.closest(":is(.navbar, .cat-navbar)");
+      if (!bar || !menu?.matches(":is(.navbar-menu, .cat-navbar-menu)") || !bar.contains(menu))
+        continue;
+      setOpen(button.getAttribute("aria-expanded") === "true");
+      on(button, "click", () => {
+        if (!disabled(button)) setOpen(!menu.classList.contains("show"));
       });
-      bar.addEventListener("keydown", (event) => {
+      on(menu, "click", (event) => {
+        if (event.target.closest("a")) setOpen(false);
+      });
+      on(bar, "keydown", (event) => {
         if (event.key === "Escape" && menu.classList.contains("show")) {
-          setOpen2(false);
+          setOpen(false);
           button.focus();
         }
       });
     }
-  });
+  }
   document.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
     const trigger = event.target.closest("button[data-cat-dialog]");
@@ -249,4 +281,26 @@
     host.append(toast);
     host.scrollTop = host.scrollHeight;
   });
+
+  // src/js/catcss.js
+  function init(root = document) {
+    if (!root?.querySelectorAll) throw new TypeError("CatCSS.init expects a DOM root");
+    initAccordions(root);
+    initTabs(root);
+    initNavigation(root);
+  }
+  window.CatCSS = Object.assign(window.CatCSS || {}, { init });
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", () => init(), { once: true });
+  else init();
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (event.target.closest?.(':is(.btn,.cat-btn)[aria-disabled="true"]')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    },
+    true
+  );
 })();

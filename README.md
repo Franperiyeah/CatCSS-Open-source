@@ -24,13 +24,31 @@ CatCSS is a modular CSS framework for HTML. Start with a ready-made component, a
 
 [Landing page](https://catcss.org/examples/templates/landing.html) · [Sign in](https://catcss.org/examples/templates/login.html) · [Pricing](https://catcss.org/examples/templates/pricing.html) · [Settings](https://catcss.org/examples/templates/settings.html)
 
+## On develop · Adaptive layouts
+
+Use the CSS and optional JS built from this branch together. The 2.1.0 package linked below predates these examples.
+
+```html
+<section class="cat-grid cat-cols-1 md:cat-cols-2 lg:cat-cols-3 cat-gap-4">
+  <article class="cat-card">Costa Brava</article>
+  <article class="cat-card">Forma Studio</article>
+  <article class="cat-card">Orbit</article>
+</section>
+```
+
+Set 1–12 tracks with `cat-cols-N`, span them with `cat-span-N` or `cat-span-full`. Use `cat-auto-grid` instead for a fluid layout and set `--cat-grid-min` on its container (default 16rem). Numeric spacing multiplies `--cat-space-unit` (0.25rem) by 1, 2, 3, 4, 6, 8, 12 or 16.
+
+- **Existing projects.** Original classes still work. Buttons, cards, accordions, tabs and navbars also accept the cat- prefix, including child classes. Set `data-cat-forms="explicit"` on a wrapper to style only forms with `cat-form`. Exclude individual forms with `cat-unstyled`. Base styles still apply.
+- **Dynamic content.** After inserting complete accordions, tab groups or navigation, call `window.CatCSS.init(container)`. Calling it again replaces listeners for those components. Prefer native disabled. The optional script blocks clicks on aria-disabled buttons with btn or cat-btn.
+- **CLI only.** Combine one breakpoint and a supported state in that order, e.g. `md:hover:cat-bg-primary`. Include full names in templates or keep. Use the optimized output for these combinations.
+
 ## What is new in 2.1
 
 - Compose dashboards with metrics, timelines, navigation and scrollable tables.
 - Group form fields and add native switches, file inputs and dropdowns.
 - Show progress, loading placeholders and dismissible notifications.
 
-The full minified CSS is about 13.6 KiB with gzip. Optional JavaScript adds about 2.2 KiB. Run `npm run build:report` in the repository to measure your build.
+In 2.1.0, the full minified CSS is about 13.6 KiB with gzip. Optional JavaScript adds about 2.2 KiB. Run `npm run build:report` in the repository to measure your build.
 
 ## Install CatCSS 2.1
 

@@ -1,7 +1,7 @@
 /* Navbar.css - Estilos para la barra de navegación */
 
 /* Contenedor de la navbar */
-.navbar {
+:is(.navbar, .cat-navbar) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -14,13 +14,13 @@
 }
 
 /* Logo */
-.navbar-logo {
+:is(.navbar-logo, .cat-navbar-logo) {
   font-size: var(--cat-font-size-2xl);
   font-weight: var(--cat-font-weight-bold);
 }
 
 /* Lista de navegación */
-.navbar-menu {
+:is(.navbar-menu, .cat-navbar-menu) {
   display: flex;
   flex-wrap: wrap;
   gap: var(--cat-spacing-md);
@@ -29,18 +29,18 @@
   padding: 0;
 }
 
-.navbar-item {
+:is(.navbar-item, .cat-navbar-item) {
   color: inherit;
   cursor: pointer;
   transition: color var(--cat-transition-fast);
 }
 
-.navbar-item:hover {
+:is(.navbar-item, .cat-navbar-item):hover {
   text-decoration: underline;
 }
 
 /* Botón hamburguesa para dispositivos móviles */
-.navbar-toggle {
+:is(.navbar-toggle, .cat-navbar-toggle) {
   display: none;
   font-size: var(--cat-font-size-2xl);
   background: none;
@@ -51,7 +51,7 @@
 
 /* Navbar responsive */
 @media (width <= 768px) {
-  .navbar-menu {
+  :is(.navbar-menu, .cat-navbar-menu) {
     display: none;
     flex-direction: column;
     background-color: var(--cat-color-primary);
@@ -63,11 +63,11 @@
     gap: var(--cat-spacing-sm);
   }
 
-  .navbar-menu.show {
+  :is(.navbar-menu, .cat-navbar-menu).show {
     display: flex;
   }
 
-  .navbar-toggle {
+  :is(.navbar-toggle, .cat-navbar-toggle) {
     display: block;
   }
 }

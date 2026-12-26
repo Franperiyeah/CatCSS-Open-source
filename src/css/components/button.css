@@ -1,5 +1,5 @@
 /* Buttons.css - Estilos para botones */
-.btn {
+:is(.btn, .cat-btn) {
   display: inline-block;
   padding: var(--cat-spacing-sm) var(--cat-spacing-md);
   border-radius: var(--cat-border-radius-sm);
@@ -8,32 +8,32 @@
   cursor: pointer;
 }
 
-.btn-primary {
+:is(.btn-primary, .cat-btn-primary) {
   background-color: var(--cat-color-primary);
   color: var(--cat-color-on-primary);
   border: none;
 }
 
-.btn-primary:hover:where(:not(:disabled, [aria-disabled='true'])) {
+:is(.btn-primary, .cat-btn-primary):hover:where(:not(:disabled, [aria-disabled='true'])) {
   background-color: var(--cat-color-primary-hover);
 }
 
-.btn-secondary {
+:is(.btn-secondary, .cat-btn-secondary) {
   background-color: var(--cat-color-secondary);
   color: var(--cat-color-on-secondary);
   border: none;
 }
 
-.btn-secondary:hover:where(:not(:disabled, [aria-disabled='true'])) {
+:is(.btn-secondary, .cat-btn-secondary):hover:where(:not(:disabled, [aria-disabled='true'])) {
   background-color: var(--cat-color-secondary-hover);
 }
 
 /* The ring sits outside the control, on the surrounding surface. */
-.btn:focus-visible {
+:is(.btn, .cat-btn):focus-visible {
   outline-color: var(--cat-btn-focus-ring, var(--cat-color-text));
 }
 
-.btn:is(:disabled, [aria-disabled='true']) {
+:is(.btn, .cat-btn):is(:disabled, [aria-disabled='true']) {
   cursor: not-allowed;
   background-color: var(--cat-color-secondary);
   color: var(--cat-color-text);
@@ -41,11 +41,11 @@
 }
 
 @media (forced-colors: active) {
-  .btn:focus-visible {
+  :is(.btn, .cat-btn):focus-visible {
     outline-color: Highlight;
   }
 
-  .btn:is(:disabled, [aria-disabled='true']) {
+  :is(.btn, .cat-btn):is(:disabled, [aria-disabled='true']) {
     color: GrayText;
   }
 }

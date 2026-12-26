@@ -1,5 +1,5 @@
 /* Form Styles */
-form {
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form))) {
   max-width: var(--cat-form-max-width);
   margin: 0 auto;
   padding: var(--cat-spacing-md);
@@ -9,22 +9,26 @@ form {
   color: var(--cat-color-text);
 }
 
-form label {
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form))) label {
   display: block;
   font-size: var(--cat-font-size-base);
   font-weight: var(--cat-font-weight-bold);
   margin-bottom: var(--cat-spacing-sm);
 }
 
-form input[type='text'],
-form input[type='email'],
-form input[type='password'],
-form input[type='tel'],
-form input[type='url'],
-form input[type='search'],
-form input[type='number'],
-form select,
-form textarea {
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form))) input[type='text'],
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form)))
+  input[type='email'],
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form)))
+  input[type='password'],
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form))) input[type='tel'],
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form))) input[type='url'],
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form)))
+  input[type='search'],
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form)))
+  input[type='number'],
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form))) select,
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form))) textarea {
   width: 100%;
   padding: calc(var(--cat-spacing-sm) + var(--cat-spacing-xs));
   margin-bottom: var(--cat-spacing-md);
@@ -35,25 +39,34 @@ form textarea {
   background-color: var(--cat-color-background);
 }
 
-form input[type='text']:focus,
-form input[type='email']:focus,
-form input[type='password']:focus,
-form input[type='tel']:focus,
-form input[type='url']:focus,
-form input[type='search']:focus,
-form input[type='number']:focus,
-form select:focus,
-form textarea:focus {
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form)))
+  input[type='text']:focus,
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form)))
+  input[type='email']:focus,
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form)))
+  input[type='password']:focus,
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form)))
+  input[type='tel']:focus,
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form)))
+  input[type='url']:focus,
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form)))
+  input[type='search']:focus,
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form)))
+  input[type='number']:focus,
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form))) select:focus,
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form))) textarea:focus {
   border-color: var(--cat-color-primary);
   box-shadow: 0 0 5px rgb(56 182 166 / 50%);
 }
 
-form input[type='checkbox'],
-form input[type='radio'] {
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form)))
+  input[type='checkbox'],
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form)))
+  input[type='radio'] {
   margin-right: var(--cat-spacing-sm);
 }
 
-form button {
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form))) button {
   background-color: var(--cat-color-primary);
   color: var(--cat-color-on-primary);
   padding: calc(var(--cat-spacing-sm) + var(--cat-spacing-xs)) var(--cat-spacing-lg);
@@ -63,7 +76,8 @@ form button {
   cursor: pointer;
 }
 
-form button:hover:where(:not(.btn, :disabled, [aria-disabled='true'])) {
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form)))
+  button:hover:where(:not(.btn, .cat-btn, :disabled, [aria-disabled='true'])) {
   background-color: var(--cat-color-primary-hover);
 }
 
@@ -87,7 +101,8 @@ form button:hover:where(:not(.btn, :disabled, [aria-disabled='true'])) {
   display: none;
 }
 
-form :is(input, select, textarea)[aria-invalid='true'] {
+form:where(:not(.cat-unstyled, [data-cat-forms='explicit'] form:not(.cat-form)))
+  :is(input, select, textarea)[aria-invalid='true'] {
   border-color: var(--cat-color-on-danger);
 }
 

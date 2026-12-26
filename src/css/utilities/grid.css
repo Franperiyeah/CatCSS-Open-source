@@ -1,0 +1,144 @@
+.cat-auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cat-grid-min, 16rem)), 1fr));
+}
+
+.cat-cols-none {
+  grid-template-columns: none;
+}
+
+.cat-span-auto {
+  grid-column: auto;
+}
+
+.cat-span-full {
+  grid-column: 1 / -1;
+}
+
+.cat-flow-row {
+  grid-auto-flow: row;
+}
+
+.cat-flow-column {
+  grid-auto-flow: column;
+}
+
+.cat-place-center {
+  place-items: center;
+}
+
+.cat-place-stretch {
+  place-items: stretch;
+}
+
+.cat-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.cat-span-1 {
+  grid-column: span 1 / span 1;
+}
+
+.cat-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cat-span-2 {
+  grid-column: span 2 / span 2;
+}
+
+.cat-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cat-span-3 {
+  grid-column: span 3 / span 3;
+}
+
+.cat-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cat-span-4 {
+  grid-column: span 4 / span 4;
+}
+
+.cat-cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.cat-span-5 {
+  grid-column: span 5 / span 5;
+}
+
+.cat-cols-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.cat-span-6 {
+  grid-column: span 6 / span 6;
+}
+
+.cat-cols-7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.cat-span-7 {
+  grid-column: span 7 / span 7;
+}
+
+.cat-cols-8 {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.cat-span-8 {
+  grid-column: span 8 / span 8;
+}
+
+.cat-cols-9 {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+
+.cat-span-9 {
+  grid-column: span 9 / span 9;
+}
+
+.cat-cols-10 {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+
+.cat-span-10 {
+  grid-column: span 10 / span 10;
+}
+
+.cat-cols-11 {
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+}
+
+.cat-span-11 {
+  grid-column: span 11 / span 11;
+}
+
+.cat-cols-12 {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.cat-span-12 {
+  grid-column: span 12 / span 12;
+}
+
+.cat-row-span-1 {
+  grid-row: span 1 / span 1;
+}
+
+.cat-row-span-2 {
+  grid-row: span 2 / span 2;
+}
+
+.cat-row-span-3 {
+  grid-row: span 3 / span 3;
+}
+
+.cat-row-span-4 {
+  grid-row: span 4 / span 4;
+}

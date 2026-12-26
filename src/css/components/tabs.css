@@ -1,11 +1,24 @@
+:is(.tab-content, .cat-tab-content) {
+  display: none;
+  padding: var(--cat-spacing-md);
+  border: var(--cat-border-width) solid var(--cat-color-border);
+  border-radius: var(--cat-border-radius-sm);
+  background-color: var(--cat-color-surface);
+  color: var(--cat-color-text);
+}
+
+:is(.tab-content, .cat-tab-content).active {
+  display: block;
+}
+
 /* Tabs */
-.tabs {
+:is(.tabs, .cat-tabs) {
   display: flex;
   border-bottom: var(--cat-border-width-strong) solid var(--cat-color-border);
   margin-bottom: var(--cat-spacing-md);
 }
 
-.tabs .tab {
+:is(.tabs, .cat-tabs) :is(.tab, .cat-tab) {
   flex: 1;
   text-align: center;
   padding: var(--cat-spacing-sm) var(--cat-spacing-md);
@@ -18,26 +31,13 @@
   border-bottom: none;
 }
 
-.tabs .tab.active {
+:is(.tabs, .cat-tabs) :is(.tab, .cat-tab).active {
   background-color: var(--cat-color-primary);
   color: var(--cat-color-on-primary);
   border-bottom: var(--cat-border-width-strong) solid var(--cat-color-primary);
 }
 
-.tabs .tab:hover {
+:is(.tabs, .cat-tabs) :is(.tab, .cat-tab):hover {
   background-color: var(--cat-color-surface-hover);
   color: var(--cat-color-text);
-}
-
-.tab-content {
-  display: none;
-  padding: var(--cat-spacing-md);
-  border: var(--cat-border-width) solid var(--cat-color-border);
-  border-radius: var(--cat-border-radius-sm);
-  background-color: var(--cat-color-surface);
-  color: var(--cat-color-text);
-}
-
-.tab-content.active {
-  display: block;
 }

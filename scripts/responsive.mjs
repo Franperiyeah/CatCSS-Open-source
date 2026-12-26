@@ -12,12 +12,24 @@ if (
   new Set(points.map(([, n]) => n)).size !== points.length
 )
   throw Error('Check CatCSS breakpoint tokens');
-const families = ['display', 'flex', 'spacing', 'sizing'];
-const rules = families
-  .map((file) => read('utilities/' + file).replace(/\/\*[\s\S]*?\*\//g, ''))
-  .join('\n');
+const families = [
+  'grid',
+  'display',
+  'flex',
+  'spacing',
+  'sizing',
+  'text',
+  'borders',
+  'shadows',
+  'opacity',
+  'position',
+  'colors',
+];
+const rules =
+  '.cat-grid { display: grid; }\n' +
+  families.map((file) => read('utilities/' + file).replace(/\/\*[\s\S]*?\*\//g, '')).join('\n');
 // Only prefix the utility itself. Keep contextual selectors such as :is(.grid, .card-row).
-const pattern = /\.(cat-[\w-]+)(?::is\(\.grid,\s*\.card-row\))?\s*\{[^{}]+\}/g;
+const pattern = /\.(cat-[\w-]+)(?::is\(\.grid,\s*\.card-row,\s*\.cat-card-row\))?\s*\{[^{}]+\}/g;
 if (rules.replace(pattern, '').trim())
   throw Error('Unsupported responsive utility selector. Check scripts/responsive.mjs');
 export const names = [...new Set([...rules.matchAll(pattern)].map((m) => m[1]))];

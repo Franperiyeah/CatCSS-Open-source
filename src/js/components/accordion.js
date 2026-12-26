@@ -1,9 +1,14 @@
+import { within, bind, disabled } from './bind.js';
 import { ensureId } from './ids.js';
-document.addEventListener('DOMContentLoaded', () => {
-  for (const group of document.querySelectorAll('.accordion')) {
-    const headers = [...group.querySelectorAll('.accordion-header')].filter(
+export function initAccordions(root) {
+  for (const group of within(root, ':is(.accordion, .cat-accordion)')) {
+    const on = bind(group);
+    const headers = [
+      ...group.querySelectorAll(':is(.accordion-header, .cat-accordion-header)'),
+    ].filter(
       (el) =>
-        el.closest('.accordion') === group && el.nextElementSibling?.matches('.accordion-content'),
+        el.closest(':is(.accordion, .cat-accordion)') === group &&
+        el.nextElementSibling?.matches(':is(.accordion-content, .cat-accordion-content)'),
     );
     function update(button, expanded) {
       const panel = button.nextElementSibling;
@@ -14,10 +19,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     for (const button of headers) {
       update(button, button.nextElementSibling.classList.contains('active'));
-      button.addEventListener('click', () => {
+      on(button, 'click', () => {
+        if (disabled(button)) return;
         const open = button.getAttribute('aria-expanded') !== 'true';
         for (const item of headers) update(item, item === button && open);
       });
     }
   }
-});
+}

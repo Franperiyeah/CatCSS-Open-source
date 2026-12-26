@@ -6,24 +6,46 @@ import { createHash } from 'node:crypto';
 const read = (f) => readFileSync(f, 'utf8');
 const marker =
   '/*! CatCSS optimized | MIT License | https://github.com/Franperiyeah/CatCSS-Open-source */';
-const token = /(?:[\w-]+:)?cat-[\w-]+/g;
+const token = /(?:[\w-]+:){0,2}cat-[\w-]+/g;
 export function optimize(css, content, keep = []) {
   const used = new Set(content.match(token) || []);
-  const { hash, rules } = JSON.parse(read(new URL('./utility-index.json', import.meta.url)));
+  const { hash, rules, points } = JSON.parse(
+    read(new URL('./utility-index.json', import.meta.url)),
+  );
   if (createHash('sha256').update(css).digest('hex') !== hash)
     throw Error('Utility index is stale. Rebuild CatCSS.');
   const available = new Set();
+  // Clone only known state rules. User text never becomes CSS.
+  const variants = new Map(points.map(([key, width]) => [key, { width, css: [] }]));
   let start = 0,
     code = '';
   for (const name of keep) used.add(name);
   for (const [from, to, ...names] of rules) {
     for (const name of names) available.add(name);
+    for (const name of names) {
+      if (!/^(hover|focus|focus-visible|active|disabled):/.test(name)) continue;
+      for (const [key, group] of variants) {
+        const combined = key + ':' + name;
+        if (!used.has(combined)) continue;
+        available.add(combined);
+        const selector = '.' + name.replace(':', '\\:');
+        const base = css.slice(from, to);
+        if (names.length !== 1 || !base.startsWith(selector))
+          throw Error('Ambiguous state selector: ' + name);
+        const rule = '.' + key + '\\:' + base.slice(1);
+        group.css.push(name.startsWith('hover:') ? '@media (hover:hover){' + rule + '}' : rule);
+      }
+    }
     if (names.some((name) => used.has(name))) continue;
     code += css.slice(start, from);
     start = to;
   }
   for (const name of keep) if (!available.has(name)) throw Error('Unknown --keep class: ' + name);
   code += css.slice(start);
+  for (const { width, css: blocks } of variants.values()) {
+    if (blocks.length)
+      code += '@layer cat-utilities{@media(width>=' + width + 'px){' + blocks.join('') + '}}';
+  }
   return {
     css: marker + '\n' + code,
     count: [...available].filter((n) => used.has(n)).length,
