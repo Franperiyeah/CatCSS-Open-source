@@ -1,6 +1,7 @@
 /* CatCSS - Legacy compatibility */
 
-:root {
+:root,
+:where([data-cat-theme='light'], [data-cat-theme='dark'], [data-cat-theme='auto']) {
   /* Colors */
   --primary-color: var(--cat-color-primary);
   --secondary-color: var(--cat-color-secondary);
@@ -15,7 +16,9 @@
   --muted-color: var(--cat-color-muted);
   --highlight-color: var(--cat-color-highlight);
   --shadow-color: var(--cat-color-shadow);
+}
 
+:root {
   /* Typography */
   --font-family: var(--cat-font-family);
   --font-size-sm: var(--cat-font-size-sm);

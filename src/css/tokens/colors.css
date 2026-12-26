@@ -104,7 +104,10 @@
   --cat-slate-800: #1e293b;
   --cat-slate-900: #151f32;
   --cat-slate-950: #0b1120;
+}
 
+:root,
+:where([data-cat-theme='light'], [data-cat-theme='auto']) {
   /* Semantic colors */
   --cat-color-on-pastel: #102033;
   --cat-color-primary: var(--cat-teal-700);

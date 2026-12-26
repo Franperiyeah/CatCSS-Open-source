@@ -165,6 +165,19 @@ El monitor revisa las entradas y la configuración cada 600 ms. Limita la búsqu
 
 Se conservan los componentes, la base y los temas. El escáner busca nombres de utilidades completos en el texto, incluso en comentarios. Si tu servidor construye nombres por partes, añade las clases finales en `keep` o en `--keep`, separadas por comas. Usa `--out` para cambiar el destino. Reserva ese archivo para la CLI porque se sustituye en cada ejecución.
 
+## Temas por sección
+
+Usa `data-cat-theme` en HTML o en cualquier contenedor. `auto` sigue al sistema incluso dentro de un tema fijo. Sin atributo, la raíz sigue al sistema y cada sección hereda el tema de su contenedor.
+
+```html
+<section data-cat-theme="dark">
+  <form data-cat-theme="light">
+    <label>Email <input type="email" /></label>
+  </form>
+  <aside data-cat-theme="auto">Status</aside>
+</section>
+```
+
 ## Contribuir
 
 [Cómo contribuir](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CONTRIBUTING.md#español) · [Código de conducta](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CODE_OF_CONDUCT.md#español) · [Seguridad](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/SECURITY.md#español) · [Historial de cambios](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CHANGELOG.md#español) · [Hoja de ruta](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/ROADMAP.md#español)

@@ -165,6 +165,19 @@ Watch polls inputs and configuration every 600 ms. Limit the search to template 
 
 Components, base styles and themes stay intact. The scanner finds complete utility names in text, including comments. For names assembled at runtime, list the final classes in `keep` or pass a comma-separated list to `--keep`. Use `--out` to override the destination. Reserve that file for generated styles because each build replaces it.
 
+## Scoped themes
+
+Use `data-cat-theme` on the HTML element or any container. `auto` follows the system even inside a fixed theme. Without the attribute, the root follows the system and sections inherit their parent theme.
+
+```html
+<section data-cat-theme="dark">
+  <form data-cat-theme="light">
+    <label>Email <input type="email" /></label>
+  </form>
+  <aside data-cat-theme="auto">Status</aside>
+</section>
+```
+
 ## Contribute
 
 [Contributing](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CONTRIBUTING.md) · [Code of conduct](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CODE_OF_CONDUCT.md) · [Security](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/SECURITY.md) · [Changelog](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CHANGELOG.md) · [Roadmap](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/ROADMAP.md)
