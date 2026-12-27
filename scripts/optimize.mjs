@@ -7,9 +7,9 @@ const read = (f) => readFileSync(f, 'utf8');
 const marker =
   '/*! CatCSS optimized | MIT License | https://github.com/Franperiyeah/CatCSS-Open-source */';
 const token = /(?:[\w-]+:){0,2}cat-[\w-]+/g;
-export function optimize(css, content, keep = []) {
-  const used = new Set(content.match(token) || []);
-  const { hash, rules, points } = JSON.parse(
+export function optimize(css, content, keep = [], selection) {
+  const used = new Set(content instanceof Set ? content : content.match(token) || []);
+  const { hash, rules, points, components } = JSON.parse(
     read(new URL('./utility-index.json', import.meta.url)),
   );
   if (createHash('sha256').update(css).digest('hex') !== hash)
@@ -19,6 +19,26 @@ export function optimize(css, content, keep = []) {
   const variants = new Map(points.map(([key, width]) => [key, { width, css: [] }]));
   let start = 0,
     code = '';
+
+  if (selection !== undefined) {
+    if (!Array.isArray(selection)) throw Error('Expected a component list');
+    const requested = new Set(selection);
+    const valid = new Set(components.map(([, , name]) => name));
+    for (const name of requested) if (!valid.has(name)) throw Error('Unknown component: ' + name);
+    // Drawers reuse dialog regions. Busy buttons share the spinner keyframes.
+    if (requested.has('controls')) requested.add('modal');
+    if (requested.has('feedback')) requested.add('spinner');
+    if (requested.has('button')) {
+      requested.add('feedback');
+      requested.add('spinner');
+    }
+    for (const [from, to, name] of components) {
+      if (requested.has(name)) continue;
+      if (from < start || to > rules[0][0]) throw Error('Invalid component order');
+      code += css.slice(start, from);
+      start = to;
+    }
+  }
   for (const name of keep) used.add(name);
   for (const [from, to, ...names] of rules) {
     for (const name of names) available.add(name);
@@ -47,7 +67,10 @@ export function optimize(css, content, keep = []) {
       code += '@layer cat-utilities{@media(width>=' + width + 'px){' + blocks.join('') + '}}';
   }
   return {
-    css: marker + '\n' + code,
+    css:
+      marker +
+      '\n' +
+      code.replace(/@(?:media|container)[^{};]*\{\}/g, '').replace(/@layer cat-utilities\{\}/g, ''),
     count: [...available].filter((n) => used.has(n)).length,
     total: available.size,
   };
@@ -110,19 +133,34 @@ export function generate(
   keep = [],
   source = fileURLToPath(new URL('../dist/catcss.min.css', import.meta.url)),
   state,
+  selection,
 ) {
   const files = collect(inputs, !!state);
-  const signature = state && JSON.stringify([inputs, out, keep, [...files]]);
-  if (state && signature === state.last) return;
+  const signature = state && JSON.stringify([inputs, out, keep, selection, [...files]]);
+  if (state && signature === state.last && lstatSync(out, { throwIfNoEntry: false })?.isFile())
+    return;
   if (!files.size && !state) throw Error('Provide at least one source file or directory.');
   if (!out?.endsWith('.css') || resolve(source) === resolve(out))
     throw Error('Specify a separate --out file.css');
   const previous = lstatSync(out, { throwIfNoEntry: false });
-  if (previous && (!previous.isFile() || previous.nlink > 1 || !read(out).startsWith(marker)))
-    throw Error('Refusing to overwrite ' + out);
-  const result = optimize(read(source), [...files.keys()].map(read).join('\n'), keep);
+  const existing = previous?.isFile() && previous.nlink === 1 ? read(out) : undefined;
+  if (previous && !existing?.startsWith(marker)) throw Error('Refusing to overwrite ' + out);
+
+  // Keep file-local matches so watch only rereads changed templates.
+  const cache = new Map();
+  const tokens = new Set();
+  for (const [file, stamp] of files) {
+    const id = stamp.join(':');
+    const previousFile = state?.tokens?.get(file);
+    const matches =
+      previousFile?.id === id ? previousFile.matches : new Set(read(file).match(token) || []);
+    for (const name of matches) tokens.add(name);
+    if (state) cache.set(file, { id, matches });
+  }
+  const result = optimize(read(source), tokens, keep, selection);
+  if (state) state.tokens = cache;
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, result.css, { flag: previous ? 'w' : 'wx' });
+  if (existing !== result.css) writeFileSync(out, result.css, { flag: previous ? 'w' : 'wx' });
   if (state) state.last = signature;
   console.log(
     out +

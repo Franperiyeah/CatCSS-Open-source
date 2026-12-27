@@ -84,6 +84,7 @@ try {
     );
   const cli = (...args) => run(temp, 'exec', '--', 'catcss', ...args);
   assert.equal(cli('--version').trim(), pkg.version);
+  assert.ok(cli('components').includes('workspace'));
   cli('init');
   const config = join(temp, 'catcss.config.json');
   const settings = JSON.parse(readFileSync(config, 'utf8'));
@@ -120,6 +121,14 @@ try {
   assert.ok(readFileSync(join(temp, 'custom.css'), 'utf8').includes('.cat-shadow-xl'));
   cli('build', '**/*.{html,php}', '--out', 'glob.css');
   assert.equal(readFileSync(join(temp, 'glob.css'), 'utf8'), css);
+
+  cli('build', 'index.html', '--components', 'button', '--out', 'buttons.css');
+  const buttons = readFileSync(join(temp, 'buttons.css'), 'utf8');
+  assert.ok(buttons.includes('.cat-btn-primary') && !buttons.includes('.cat-navbar'));
+  assert.throws(() => cli('build', 'index.html', '--components', 'typo', '--out', 'buttons.css'));
+  assert.equal(readFileSync(join(temp, 'buttons.css'), 'utf8'), buttons);
+  cli('build', 'index.html', '--no-components', '--out', 'utility.css');
+  assert.ok(!readFileSync(join(temp, 'utility.css'), 'utf8').includes('.cat-btn-primary'));
   await checkWatch(temp, consumer.resolve('catcss/scripts/catcss.mjs'));
   console.log(
     pack.filename,

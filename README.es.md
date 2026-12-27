@@ -24,9 +24,9 @@ CatCSS es un framework CSS modular para HTML. Empieza con un componente predise�
 
 [Portada](https://catcss.org/examples/templates/landing-es.html) · [Inicio de sesión](https://catcss.org/examples/templates/login-es.html) · [Planes](https://catcss.org/examples/templates/pricing-es.html) · [Ajustes](https://catcss.org/examples/templates/settings-es.html)
 
-## En develop · Diseños adaptables
+## Diseños adaptables
 
-Usa juntos el CSS y el JS opcional compilados desde esta rama. El paquete 2.1.0 que aparece más abajo es anterior a estos ejemplos.
+Usa CSS y JavaScript de la misma versión.
 
 ```html
 <section class="cat-grid cat-cols-1 md:cat-cols-2 lg:cat-cols-3 cat-gap-4">
@@ -42,18 +42,19 @@ Define de 1 a 12 columnas con `cat-cols-N` y agrúpalas con `cat-span-N` o `cat-
 - **Contenido dinámico.** Tras insertar acordeones, grupos de pestañas o navegación completos, llama a `window.CatCSS.init(contenedor)`. Repetir la llamada sustituye los manejadores de esos componentes. Prefiere disabled nativo. El script opcional bloquea clics en botones aria-disabled con btn o cat-btn.
 - **Solo CLI.** Combina un ancho y un estado compatible, en ese orden, por ejemplo `md:hover:cat-bg-primary`. Escribe el nombre completo en las plantillas o en keep. Usa la hoja optimizada para estas combinaciones.
 
-## Novedades de la versión 2.1
+## Novedades de la versión 2.2
 
-- Compón paneles con métricas, cronologías, navegación y tablas desplazables.
-- Agrupa campos y añade interruptores, selectores de archivo y desplegables nativos.
-- Muestra el progreso de una tarea, esqueletos de carga y notificaciones.
+- Diseños adaptables con Grid, Flexbox, consultas de contenedor y variantes de estado.
+- Temas anidados, seis paletas, formularios explícitos y pestañas controladas por la aplicación.
+- Paneles laterales, popovers, controles de consola y utilidades de impresión.
+- CLI con selección de componentes, conservación de clases dinámicas y seguimiento incremental.
 
-En 2.1.0, el CSS completo minificado ocupa unos 13,6 KiB con gzip. El JavaScript opcional añade unos 2,2 KiB. Usa `npm run build:report` en el repositorio para medir tu compilación.
+La distribución completa pesa aproximadamente 24,2 KiB con gzip. El JavaScript opcional añade 2,54 KiB.
 
-## Instalar CatCSS 2.1
+## Instalar CatCSS 2.2
 
 ```sh
-npm install --save-exact catcss@2.1.0
+npm install --save-exact catcss@2.2.0
 ```
 
 Con un empaquetador, importa la hoja de estilos una sola vez. Incluye la segunda línea para los componentes interactivos.
@@ -75,7 +76,7 @@ Pega este bloque en el cuerpo de una página que cargue CatCSS. Cambia las dos a
 </article>
 ```
 
-## Prueba la versión 2.1 en local
+## Prueba la versión 2.2 en local
 
 Clona la rama de desarrollo. Los archivos compilados ya están incluidos.
 
@@ -114,6 +115,10 @@ Guarda este ejemplo como `demo.html` en la raíz del repositorio. La tarjeta res
 
 ## Actualizar un proyecto existente
 
+### Desde 2.1.0
+
+Mantén las rutas de importación actuales y actualiza juntos los archivos CSS y JS. Si usas la CLI, empieza sin filtrar componentes. Revisa las vistas dinámicas antes de definir la lista. Utiliza `data-cat-tabs="manual"` donde tu aplicación gestione las pestañas.
+
 ### Actualizar desde 2.0.0
 
 Conserva las rutas de importación. Si copias los archivos a mano, sustituye la hoja de estilos y el script. Vuelve a generar el CSS optimizado. Revisa el foco, los botones deshabilitados, los controles de cierre y los colores personalizados en ambos temas. Para volver temporalmente a la versión anterior, usa `npm install --save-exact catcss@2.0.0` y recupera el HTML previo.
@@ -136,16 +141,18 @@ La documentación bilingüe, Studio, las plantillas y el playground se mantienen
 
 [Playground](https://catcss.org/examples/playground/es.html) · [Guías](https://catcss.org/docs/es.html)
 
-## CLI experimental en develop
+## CLI de CatCSS
 
-La versión 2.1.0 de npm todavía no incluye la CLI. Para probarla, ejecuta estos comandos desde la raíz del repositorio con un archivo demo.html.
+Desde un proyecto con CatCSS 2.2 instalado, crea la configuración una sola vez. El primer ejemplo conserva todos los componentes. El segundo selecciona módulos de forma explícita.
 
 ```sh
-node scripts/catcss.mjs init
-node scripts/catcss.mjs build demo.html --keep cat-bg-success,cat-bg-danger
+npx catcss init
+npx catcss components
+npx catcss build demo.html --keep cat-bg-success,cat-bg-danger
+npx catcss build demo.html --components button,form --out dist/form.min.css
 ```
 
-En un proyecto que tenga instalada la compilación local con la CLI, usa `npx catcss init` y `npx catcss build`. El primer comando crea `catcss.config.json` y respeta la configuración existente. El segundo funciona también sin configuración.
+Usa `components` en la configuración o `--components` en la terminal. La opción de la terminal tiene prioridad. Omite la propiedad para conservar todos los módulos. Usa `[]` o `--no-components` para dejar solo la base, los temas, el layout y las utilidades utilizadas. La CLI incluye dependencias internas como las regiones de diálogo de los paneles laterales. Enumera todos los módulos que combines en tus plantillas, también los dinámicos.
 
 ```json
 { "content": ["demo.html"], "output": "dist/site.min.css", "keep": ["cat-bg-success"] }
@@ -153,17 +160,17 @@ En un proyecto que tenga instalada la compilación local con la CLI, usa `npx ca
 
 ### Actualización automática
 
-Desde la raíz del repositorio, ejecuta el siguiente comando. Las comillas dejan que CatCSS interprete el patrón. El ejemplo incluye archivos HTML y PHP en cualquier nivel de la carpeta views.
+Desde la raíz del proyecto, ejecuta el siguiente comando. Las comillas dejan que CatCSS interprete el patrón. El ejemplo incluye archivos HTML y PHP en cualquier nivel de la carpeta views.
 
 ```sh
-node scripts/catcss.mjs watch "views/**/*.{html,php}" --out dist/site.min.css
+npx catcss watch "views/**/*.{html,php}" --out dist/site.min.css
 ```
 
 Usa Node 22.14 o posterior para los patrones. En un proyecto con la CLI local instalada, ejecuta `npx catcss watch`. Detén el proceso con Ctrl+C. Puedes combinar archivos, carpetas y patrones en `content`. Las rutas se resuelven desde la carpeta actual. Los argumentos de entrada sustituyen a `content`.
 
 El monitor revisa las entradas y la configuración cada 600 ms. Limita la búsqueda a las carpetas de plantillas en proyectos grandes. Si no encuentra archivos, conserva los estilos base, los componentes y las utilidades de `keep`. El comando `build` exige al menos un archivo. Enlaza la hoja generada en lugar de la completa.
 
-Se conservan los componentes, la base y los temas. El escáner busca nombres de utilidades completos en el texto, incluso en comentarios. Si tu servidor construye nombres por partes, añade las clases finales en `keep` o en `--keep`, separadas por comas. Usa `--out` para cambiar el destino. Reserva ese archivo para la CLI porque se sustituye en cada ejecución.
+El escáner busca nombres de utilidades completos en el texto, incluso en comentarios. Si tu servidor construye nombres por partes, añade las clases finales en `keep` o en `--keep`, separadas por comas. Usa `--out` para cambiar el destino. Reserva ese archivo para la CLI porque se sustituye en cada ejecución.
 
 ## Temas por sección
 
@@ -199,7 +206,7 @@ Para usar tus colores, añade este CSS después de CatCSS. El primer valor corre
 }
 ```
 
-## Componentes adaptables en develop (FW-033)
+## Componentes adaptables
 
 La cuadrícula responde al ancho del contenedor más cercano con `cat-query`. Las variantes `cq-sm:`, `cq-md:` y `cq-lg:` se activan desde 24, 40 y 56 rem respectivamente. Sin soporte para consultas de contenedor se mantiene la distribución inicial.
 

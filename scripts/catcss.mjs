@@ -3,9 +3,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { generate } from './optimize.mjs';
 
 const config = 'catcss.config.json';
-const defaults = { content: ['.'], output: 'dist/site.min.css', keep: [] };
+const defaults = { content: ['.'], output: 'dist/site.min.css', keep: [], components: undefined };
 const help =
-  'Usage: catcss init | build | watch [files or directories] [--out file.css] [--keep class1,class2] | --version';
+  'Usage: catcss init | build | watch [files or directories] [--components button,form | --no-components] [--out file.css] [--keep class1,class2] | components | --version';
 
 function load() {
   try {
@@ -23,6 +23,17 @@ function main([command, ...args]) {
     return console.log(
       JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version,
     );
+  if (command === 'components' && !args.length) {
+    const { components } = JSON.parse(
+      readFileSync(new URL('./utility-index.json', import.meta.url), 'utf8'),
+    );
+    return console.log(
+      components
+        .map(([, , name]) => name)
+        .sort()
+        .join(', '),
+    );
+  }
   if (command === 'init' && !args.length) {
     writeFileSync(config, JSON.stringify(defaults, null, 2) + '\n', { flag: 'wx' });
     return console.log('Created ' + config + '. Edit content and run catcss build.');
@@ -53,12 +64,13 @@ function build(args, state) {
     Array.isArray(settings) ||
     Object.keys(settings).some((k) => !Object.hasOwn(defaults, k))
   )
-    throw Error('Expected content, output and keep in ' + config);
+    throw Error('Expected content, output, components and keep in ' + config);
   const options = { ...defaults, ...settings };
   if (
     !list(options.content) ||
     !options.content.length ||
     !list(options.keep) ||
+    (options.components !== undefined && !list(options.components)) ||
     typeof options.output !== 'string'
   )
     throw Error('Invalid settings in ' + config);
@@ -66,10 +78,15 @@ function build(args, state) {
   const inputs = [];
   while (args.length) {
     const arg = args.shift();
-    if (arg === '--out' || arg === '--keep') {
+    if (arg === '--no-components') {
+      options.components = [];
+      continue;
+    }
+    if (arg === '--components' || arg === '--out' || arg === '--keep') {
       const value = args.shift();
       if (!value || value.startsWith('-')) throw Error('Missing value for ' + arg);
       if (arg === '--out') options.output = value;
+      else if (arg === '--components') options.components = value.split(',').map((s) => s.trim());
       else options.keep.push(...value.split(',').map((s) => s.trim()));
     } else if (arg.startsWith('-')) throw Error('Unknown option: ' + arg);
     else inputs.push(arg);
@@ -80,6 +97,7 @@ function build(args, state) {
     options.keep,
     undefined,
     state,
+    options.components,
   );
 }
 try {

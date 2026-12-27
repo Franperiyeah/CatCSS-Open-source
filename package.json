@@ -1,6 +1,6 @@
 {
   "name": "catcss",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "A modular CSS framework for responsive HTML interfaces with ready-made components, utilities, CSS variables and optional JavaScript.",
   "author": "Fran Santaclara",
   "license": "MIT",
@@ -36,7 +36,9 @@
     "test": "playwright test --config playwright.config.cjs",
     "test:a11y": "node tests/accessibility.cjs",
     "optimize": "node scripts/optimize.mjs",
-    "release:check": "npm run check && npm run build:report && npm test && npm run test:a11y && npm run pack:check"
+    "release:check": "npm run check && npm run build:report && npm run size:check && npm test && npm run test:a11y && npm run pack:check",
+    "size:check": "node scripts/budgets.mjs",
+    "test:engines": "playwright test --config playwright.engines.cjs"
   },
   "keywords": [
     "catcss",

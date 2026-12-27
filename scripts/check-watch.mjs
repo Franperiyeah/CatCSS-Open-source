@@ -50,6 +50,15 @@ export async function checkWatch(temp, bin) {
       () => css().includes('.md\\:cat-flex-row') && !css().includes('.cat-p-lg{'),
       'edit',
     );
+
+    settings.components = ['table'];
+    update();
+    await until(
+      () => css().includes('.cat-table') && !css().includes('.cat-btn-primary'),
+      'component config',
+    );
+    unlinkSync(output);
+    await until(() => css().includes('.cat-table'), 'restore missing output');
     const previous = css();
     writeFileSync(config, '{');
     await until(() => errors.includes('catcss.config.json'), 'malformed config');

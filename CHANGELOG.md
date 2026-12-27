@@ -4,6 +4,13 @@
 
 ## English
 
+### 2.2.0
+
+- Adaptive Grid and Flexbox layouts, container queries and state variants.
+- Scoped themes, six brand palettes, explicit form styling and application-controlled tabs.
+- Native drawers, popovers, console controls and print utilities.
+- CLI with optional component selection, dynamic class retention and incremental watch.
+
 ### 2.1.0
 
 #### New components
@@ -44,6 +51,13 @@ Added the badge component. The [legacy snapshot](https://github.com/Franperiyeah
 Initial release of this project on npm.
 
 ## Español
+
+### 2.2.0
+
+- Diseños adaptables con Grid, Flexbox, consultas de contenedor y variantes de estado.
+- Temas anidados, seis paletas, formularios explícitos y pestañas controladas por la aplicación.
+- Paneles laterales, popovers, controles de consola y utilidades de impresión.
+- CLI con selección de componentes, conservación de clases dinámicas y seguimiento incremental.
 
 ### 2.1.0
 

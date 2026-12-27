@@ -24,9 +24,9 @@ CatCSS is a modular CSS framework for HTML. Start with a ready-made component, a
 
 [Landing page](https://catcss.org/examples/templates/landing.html) · [Sign in](https://catcss.org/examples/templates/login.html) · [Pricing](https://catcss.org/examples/templates/pricing.html) · [Settings](https://catcss.org/examples/templates/settings.html)
 
-## On develop · Adaptive layouts
+## Adaptive layouts
 
-Use the CSS and optional JS built from this branch together. The 2.1.0 package linked below predates these examples.
+Use CSS and optional JavaScript from the same version.
 
 ```html
 <section class="cat-grid cat-cols-1 md:cat-cols-2 lg:cat-cols-3 cat-gap-4">
@@ -42,18 +42,19 @@ Set 1–12 tracks with `cat-cols-N`, span them with `cat-span-N` or `cat-span-fu
 - **Dynamic content.** After inserting complete accordions, tab groups or navigation, call `window.CatCSS.init(container)`. Calling it again replaces listeners for those components. Prefer native disabled. The optional script blocks clicks on aria-disabled buttons with btn or cat-btn.
 - **CLI only.** Combine one breakpoint and a supported state in that order, e.g. `md:hover:cat-bg-primary`. Include full names in templates or keep. Use the optimized output for these combinations.
 
-## What is new in 2.1
+## What is new in 2.2
 
-- Compose dashboards with metrics, timelines, navigation and scrollable tables.
-- Group form fields and add native switches, file inputs and dropdowns.
-- Show progress, loading placeholders and dismissible notifications.
+- Adaptive Grid and Flexbox layouts, container queries and state variants.
+- Scoped themes, six brand palettes, explicit form styling and application-controlled tabs.
+- Native drawers, popovers, console controls and print utilities.
+- CLI with optional component selection, dynamic class retention and incremental watch.
 
-In 2.1.0, the full minified CSS is about 13.6 KiB with gzip. Optional JavaScript adds about 2.2 KiB. Run `npm run build:report` in the repository to measure your build.
+The full minified CSS weighs about 24.2 KiB with gzip. Optional JavaScript adds 2.54 KiB.
 
-## Install CatCSS 2.1
+## Install CatCSS 2.2
 
 ```sh
-npm install --save-exact catcss@2.1.0
+npm install --save-exact catcss@2.2.0
 ```
 
 With a bundler, import the stylesheet once. Include the second line for interactive components.
@@ -75,7 +76,7 @@ Paste this into the body of a page that loads CatCSS. Change both occurrences of
 </article>
 ```
 
-## Try 2.1 locally
+## Try 2.2 locally
 
 Clone the development branch. Compiled assets are included.
 
@@ -114,6 +115,10 @@ Save this as `demo.html` at the repository root. The card uses the system theme.
 
 ## Upgrading an existing project
 
+### From 2.1.0
+
+Keep existing imports and update CSS and JS together. Start with all components enabled in the CLI. Check dynamically rendered views before setting a module list. Use `data-cat-tabs="manual"` for application-controlled tabs.
+
 ### Upgrade from 2.0.0
 
 Keep your existing import paths. If you copy assets manually, replace both the stylesheet and the script. Rebuild any optimized CSS. Check focus, disabled buttons, dismiss controls and custom color overrides in both themes. For a temporary rollback, use `npm install --save-exact catcss@2.0.0` and restore your previous markup.
@@ -136,16 +141,18 @@ Find the bilingual guides, Studio, templates and playground in [CatCSS Website](
 
 [Playground](https://catcss.org/examples/playground/index.html) · [Guides](https://catcss.org/docs/index.html)
 
-## Experimental CLI on develop
+## CatCSS CLI
 
-The published 2.1.0 package does not include this CLI. To try it, run these commands at the repository root with a demo.html file.
+In a project with CatCSS 2.2 installed, initialize the configuration once. The first build keeps all components. The second explicitly selects modules.
 
 ```sh
-node scripts/catcss.mjs init
-node scripts/catcss.mjs build demo.html --keep cat-bg-success,cat-bg-danger
+npx catcss init
+npx catcss components
+npx catcss build demo.html --keep cat-bg-success,cat-bg-danger
+npx catcss build demo.html --components button,form --out dist/form.min.css
 ```
 
-In a project with the CLI installed from a local package build, use `npx catcss init` and `npx catcss build`. The first command creates `catcss.config.json` once. The second also works without a config file.
+Set `components` in the configuration or override it with `--components`. Omit the property to preserve all modules. Use `[]` or `--no-components` for base styles, themes, layout and used utilities. The CLI includes internal dependencies such as the dialog regions used by drawers. List all modules composed in your templates, including dynamically rendered modules.
 
 ```json
 { "content": ["demo.html"], "output": "dist/site.min.css", "keep": ["cat-bg-success"] }
@@ -153,17 +160,17 @@ In a project with the CLI installed from a local package build, use `npx catcss 
 
 ### Rebuild on changes
 
-From the repository root, run the command below. Quote the pattern so CatCSS receives it unchanged. It matches HTML and PHP files at any depth inside views.
+From your project root, run the command below. Quote the pattern so CatCSS receives it unchanged. It matches HTML and PHP files at any depth inside views.
 
 ```sh
-node scripts/catcss.mjs watch "views/**/*.{html,php}" --out dist/site.min.css
+npx catcss watch "views/**/*.{html,php}" --out dist/site.min.css
 ```
 
 Use Node 22.14 or newer for globs. In a project with the local CLI installed, run `npx catcss watch`. Stop with Ctrl+C. Mix files, directories and patterns in `content`. Paths are relative to the working directory. Positional inputs override `content`.
 
 Watch polls inputs and configuration every 600 ms. Limit the search to template directories on large projects. With no matches it retains base styles, components and utilities in `keep`. One-off builds require at least one file. Link the generated stylesheet instead of the full one.
 
-Components, base styles and themes stay intact. The scanner finds complete utility names in text, including comments. For names assembled at runtime, list the final classes in `keep` or pass a comma-separated list to `--keep`. Use `--out` to override the destination. Reserve that file for generated styles because each build replaces it.
+The scanner finds complete utility names in text, including comments. For names assembled at runtime, list the final classes in `keep` or pass a comma-separated list to `--keep`. Use `--out` to override the destination. Reserve that file for generated styles because each build replaces it.
 
 ## Scoped themes
 
@@ -199,7 +206,7 @@ Add your CSS after CatCSS to supply custom colors. The first value is for light 
 }
 ```
 
-## Adaptive components on develop (FW-033)
+## Adaptive components
 
 The grid responds to the nearest `cat-query` container. The `cq-sm:`, `cq-md:` and `cq-lg:` variants start at 24, 40 and 56 rem respectively. Browsers without container queries keep the base layout.
 
