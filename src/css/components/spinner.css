@@ -1,5 +1,5 @@
 /* Spinner */
-.spinner {
+:is(.spinner, .cat-spinner) {
   display: inline-block;
   width: var(--cat-spinner-size);
   height: var(--cat-spinner-size);
@@ -20,16 +20,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spinner {
+  :is(.spinner, .cat-spinner) {
     animation: none;
   }
 }
 
-.spinner-sm {
+:is(.spinner-sm, .cat-spinner-sm) {
   --cat-spinner-size: 1.25rem;
   --cat-spinner-stroke: 2px;
 }
 
-.spinner-lg {
+:is(.spinner-lg, .cat-spinner-lg) {
   --cat-spinner-size: 3.5rem;
 }

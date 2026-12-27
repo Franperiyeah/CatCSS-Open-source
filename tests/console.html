@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acciones y detalles</title>
+  <link rel="stylesheet" href="../dist/catcss.min.css" />
+  <body data-cat-forms="explicit" class="cat-p-4">
+    <main>
+      <h1>Aplicaciones</h1>
+      <button
+        id="new"
+        class="cat-btn cat-btn-primary"
+        onclick="document.querySelector('#create').showModal()"
+      >
+        Nueva aplicación
+      </button>
+      <div class="cat-table-scroll" tabindex="0" role="region" aria-label="Aplicaciones">
+        <table class="cat-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#detail">checkout</a></td>
+              <td><span class="cat-status cat-bg-success cat-text-on-success">Activa</span></td>
+              <td>
+                <button
+                  class="cat-btn cat-btn-icon cat-btn-ghost"
+                  aria-label="Cambiar caducidad de checkout"
+                  onclick="document.querySelector('#renew').showModal()"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 6v6l4 2" />
+                  </svg>
+                </button>
+                <button
+                  class="cat-btn cat-btn-icon cat-btn-danger"
+                  aria-label="Eliminar checkout"
+                  onclick="document.querySelector('#remove').showModal()"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2">
+                    <path d="M3 6h18M9 3h6M6 6l1 15h10l1-15M10 10v7m4-7v7" />
+                  </svg>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <dl id="detail" class="cat-description-list">
+        <div>
+          <dt>Nombre</dt>
+          <dd class="cat-text-break">checkout</dd>
+        </div>
+        <div>
+          <dt>Rama</dt>
+          <dd class="cat-text-truncate">feature/checkout</dd>
+        </div>
+      </dl>
+    </main>
+    <dialog id="create" class="cat-dialog cat-dialog-wide" aria-labelledby="heading">
+      <header class="cat-dialog-header"><strong id="heading">Crear aplicación</strong></header>
+      <div class="cat-dialog-body">
+        <form id="app" method="dialog">
+          <div class="cat-tabs" data-cat-tabs="manual" role="tablist" aria-label="Configuración">
+            <button
+              type="button"
+              class="cat-tab"
+              role="tab"
+              id="basic"
+              aria-controls="fields"
+              aria-selected="true"
+            >
+              Basic
+            </button>
+            <button
+              type="button"
+              class="cat-tab"
+              role="tab"
+              id="secrets"
+              aria-controls="secretFields"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Secrets
+            </button>
+            <button
+              type="button"
+              class="cat-tab"
+              role="tab"
+              id="maps"
+              aria-controls="mapFields"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              ConfigMaps
+            </button>
+            <button
+              type="button"
+              class="cat-tab"
+              role="tab"
+              id="sync"
+              aria-controls="syncFields"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Sync Policy
+            </button>
+          </div>
+          <div class="cat-tab-content" id="fields" role="tabpanel" aria-labelledby="basic">
+            <label>Nombre<input class="cat-control" /></label>
+          </div>
+          <div
+            class="cat-tab-content"
+            id="secretFields"
+            role="tabpanel"
+            aria-labelledby="secrets"
+            hidden
+          >
+            Sin referencias
+          </div>
+          <div class="cat-tab-content" id="mapFields" role="tabpanel" aria-labelledby="maps" hidden>
+            <label>Descripción<textarea class="cat-control"></textarea></label>
+          </div>
+          <div
+            class="cat-tab-content"
+            id="syncFields"
+            role="tabpanel"
+            aria-labelledby="sync"
+            hidden
+          >
+            <label><input type="checkbox" /> Automática</label>
+          </div>
+        </form>
+      </div>
+      <footer class="cat-dialog-footer">
+        <button class="cat-btn cat-btn-secondary" form="app" formnovalidate value="cancel">
+          Cancelar</button
+        ><button class="cat-btn cat-btn-primary" form="app" value="create">Crear</button>
+      </footer>
+    </dialog>
+    <dialog class="cat-dialog" id="renew" aria-label="Cambiar caducidad">
+      <form method="dialog">
+        <label>Caducidad<input class="cat-control" type="datetime-local" /></label
+        ><button class="cat-btn cat-btn-primary">Guardar</button>
+      </form>
+    </dialog>
+    <dialog class="cat-dialog" id="remove" aria-label="Eliminar checkout">
+      <form method="dialog">
+        <p>¿Eliminar checkout? Esta acción es irreversible.</p>
+        <button class="cat-btn cat-btn-secondary" value="cancel">Cancelar</button
+        ><button class="cat-btn cat-btn-danger" value="delete">Eliminar checkout</button>
+      </form>
+    </dialog>
+    <script>
+      const tabs = [...document.querySelectorAll('[role=tab]')];
+      tabs.forEach((tab, i) => {
+        tab.onclick = () =>
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', String(t === tab));
+            t.tabIndex = t === tab ? 0 : -1;
+            document.getElementById(t.getAttribute('aria-controls')).hidden = t !== tab;
+          });
+        tab.onkeydown = (e) => {
+          const next = {
+            Home: 0,
+            End: tabs.length - 1,
+            ArrowRight: (i + 1) % tabs.length,
+            ArrowLeft: (i + tabs.length - 1) % tabs.length,
+          }[e.key];
+          if (typeof next === 'number') {
+            e.preventDefault();
+            tabs[next].focus();
+            tabs[next].click();
+          }
+        };
+      });
+    </script>
+  </body>
+</html>

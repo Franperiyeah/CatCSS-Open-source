@@ -617,7 +617,7 @@
 
 /* src/css/components/alert.css */
 @layer cat-components {
-  .alert {
+  :is(.alert, .cat-alert) {
     padding: var(--cat-spacing-md);
     border-radius: var(--cat-border-radius-sm);
     margin-bottom: var(--cat-spacing-md);
@@ -627,13 +627,13 @@
     align-items: center;
     gap: var(--cat-spacing-sm);
   }
-  .alert[hidden] {
+  :is(.alert, .cat-alert)[hidden] {
     display: none;
   }
-  .alert-icon {
+  :is(.alert-icon, .cat-alert-icon) {
     font-size: var(--cat-font-size-xl);
   }
-  .alert-close {
+  :is(.alert-close, .cat-alert-close) {
     color: inherit;
     margin-inline-start: auto;
     min-width: 2.75rem;
@@ -644,19 +644,19 @@
     background: none;
     border: none;
   }
-  .alert-success {
+  :is(.alert-success, .cat-alert-success) {
     background-color: var(--cat-color-success);
     color: var(--cat-color-on-success);
   }
-  .alert-danger {
+  :is(.alert-danger, .cat-alert-danger) {
     background-color: var(--cat-color-danger);
     color: var(--cat-color-on-danger);
   }
-  .alert-warning {
+  :is(.alert-warning, .cat-alert-warning) {
     background-color: var(--cat-color-warning);
     color: var(--cat-color-on-warning);
   }
-  .alert-info {
+  :is(.alert-info, .cat-alert-info) {
     background-color: var(--cat-color-info);
     color: var(--cat-color-on-info);
   }
@@ -664,7 +664,7 @@
 
 /* src/css/components/badge.css */
 @layer cat-components {
-  .badge {
+  :is(.badge, .cat-badge) {
     display: inline-block;
     font-size: var(--cat-font-size-xs);
     font-weight: var(--cat-font-weight-bold);
@@ -674,23 +674,23 @@
     background-color: var(--cat-color-primary);
     text-align: center;
   }
-  .badge.success,
-  .badge.badge-success {
+  :is(.badge, .cat-badge).success,
+  :is(.badge, .cat-badge):is(.badge-success, .cat-badge-success) {
     background-color: var(--cat-color-success);
     color: var(--cat-color-on-success);
   }
-  .badge.warning,
-  .badge.badge-warning {
+  :is(.badge, .cat-badge).warning,
+  :is(.badge, .cat-badge):is(.badge-warning, .cat-badge-warning) {
     background-color: var(--cat-color-warning);
     color: var(--cat-color-on-warning);
   }
-  .badge.danger,
-  .badge.badge-danger {
+  :is(.badge, .cat-badge).danger,
+  :is(.badge, .cat-badge):is(.badge-danger, .cat-badge-danger) {
     background-color: var(--cat-color-danger);
     color: var(--cat-color-on-danger);
   }
-  .badge.info,
-  .badge.badge-info {
+  :is(.badge, .cat-badge).info,
+  :is(.badge, .cat-badge):is(.badge-info, .cat-badge-info) {
     background-color: var(--cat-color-info);
     color: var(--cat-color-on-info);
   }
@@ -755,6 +755,48 @@
   }
   :is(.btn-secondary, .cat-btn-secondary):hover:where(:not(:disabled, [aria-disabled=true])) {
     background-color: var(--cat-color-secondary-hover);
+  }
+  .cat-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--cat-icon-target, 2.75rem);
+    block-size: var(--cat-icon-target, 2.75rem);
+    padding: 0;
+    vertical-align: middle;
+    flex: none;
+  }
+  .cat-btn-icon.cat-btn-compact {
+    --cat-icon-target: 2rem;
+  }
+  .cat-btn-icon > svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    fill: currentcolor;
+  }
+  .cat-btn-icon > svg[fill=none] {
+    fill: none;
+    stroke: currentcolor;
+  }
+  .cat-btn-ghost,
+  .cat-btn-danger {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--cat-color-text);
+  }
+  .cat-btn-danger {
+    background: var(--cat-color-danger);
+    color: var(--cat-color-on-danger);
+  }
+  :is(.cat-btn-ghost, .cat-btn-danger, .cat-btn-icon):where(:hover, :active):not(:disabled, [aria-disabled=true], [aria-busy=true]) {
+    border-color: currentcolor;
+  }
+  :is(.cat-btn-ghost, .cat-btn-danger, .cat-btn-icon):active:where(:not(:disabled, [aria-disabled=true], [aria-busy=true])) {
+    box-shadow: inset 0 0 0 2px currentcolor;
+  }
+  .cat-btn[aria-busy=true] {
+    cursor: progress;
+    box-shadow: inset 0 0 0 2px currentcolor;
   }
   :is(.btn, .cat-btn):focus-visible {
     outline-color: var(--cat-btn-focus-ring, var(--cat-color-text));
@@ -1124,6 +1166,26 @@
     background-color: var(--cat-color-surface-hover);
     color: var(--cat-color-text);
   }
+  .cat-description-list {
+    container-type: inline-size;
+    overflow-wrap: anywhere;
+  }
+  .cat-description-list dd {
+    margin: 0;
+  }
+  .cat-description-list dt {
+    font-weight: 700;
+  }
+  .cat-description-list > div {
+    display: grid;
+    gap: var(--cat-spacing-xs);
+    padding-block: var(--cat-spacing-sm);
+  }
+  @container (width >= 24rem) {
+    .cat-description-list > div {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
 }
 
 /* src/css/components/modal.css */
@@ -1203,6 +1265,42 @@
   dialog.cat-dialog::backdrop {
     background: rgb(0 0 0 / 50%);
   }
+  dialog.cat-dialog.cat-dialog-wide[open] {
+    display: grid;
+    width: min(96%, var(--cat-dialog-wide-width, 56rem));
+    max-block-size: calc(100vh - 1rem);
+    max-block-size: calc(100dvh - 1rem);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(5rem, 1fr) auto;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+  }
+  .cat-dialog-header,
+  .cat-dialog-body,
+  .cat-dialog-footer {
+    padding: var(--cat-spacing-md);
+    min-inline-size: 0;
+  }
+  .cat-dialog-body {
+    overflow: auto;
+  }
+  .cat-dialog-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--cat-spacing-sm);
+    border-block-start: 1px solid var(--cat-color-border);
+  }
+  @media (height <= 20rem) {
+    dialog.cat-dialog.cat-dialog-wide[open] {
+      display: block;
+    }
+    .cat-dialog-wide > .cat-dialog-body {
+      overflow: visible;
+    }
+  }
 }
 
 /* src/css/components/navbar.css */
@@ -1269,7 +1367,7 @@
 
 /* src/css/components/spinner.css */
 @layer cat-components {
-  .spinner {
+  :is(.spinner, .cat-spinner) {
     display: inline-block;
     width: var(--cat-spinner-size);
     height: var(--cat-spinner-size);
@@ -1287,15 +1385,15 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .spinner {
+    :is(.spinner, .cat-spinner) {
       animation: none;
     }
   }
-  .spinner-sm {
+  :is(.spinner-sm, .cat-spinner-sm) {
     --cat-spinner-size: 1.25rem;
     --cat-spinner-stroke: 2px;
   }
-  .spinner-lg {
+  :is(.spinner-lg, .cat-spinner-lg) {
     --cat-spinner-size: 3.5rem;
   }
 }
@@ -1310,11 +1408,12 @@
     background-color: var(--cat-color-surface);
     color: var(--cat-color-text);
   }
-  :is(.tab-content, .cat-tab-content).active {
+  :is(.tab-content, .cat-tab-content):is(.active, [role=tabpanel]):not([hidden]) {
     display: block;
   }
   :is(.tabs, .cat-tabs) {
     display: flex;
+    flex-wrap: wrap;
     border-bottom: var(--cat-border-width-strong) solid var(--cat-color-border);
     margin-bottom: var(--cat-spacing-md);
   }
@@ -1330,7 +1429,7 @@
     border: var(--cat-border-width) solid var(--cat-color-border);
     border-bottom: none;
   }
-  :is(.tabs, .cat-tabs) :is(.tab, .cat-tab).active {
+  :is(.tabs, .cat-tabs) :is(.tab, .cat-tab):is(.active, [aria-selected=true]) {
     background-color: var(--cat-color-primary);
     color: var(--cat-color-on-primary);
     border-bottom: var(--cat-border-width-strong) solid var(--cat-color-primary);
@@ -1338,6 +1437,9 @@
   :is(.tabs, .cat-tabs) :is(.tab, .cat-tab):hover {
     background-color: var(--cat-color-surface-hover);
     color: var(--cat-color-text);
+  }
+  :is(.tab-content, .cat-tab-content)[hidden] {
+    display: none !important;
   }
 }
 
@@ -3016,6 +3118,7 @@
     overflow-wrap: anywhere;
   }
   .cat-text-truncate {
+    min-inline-size: 0;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -4502,6 +4605,7 @@
       overflow-wrap: anywhere;
     }
     .sm\:cat-text-truncate {
+      min-inline-size: 0;
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
@@ -5738,6 +5842,7 @@
       overflow-wrap: anywhere;
     }
     .md\:cat-text-truncate {
+      min-inline-size: 0;
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
@@ -6974,6 +7079,7 @@
       overflow-wrap: anywhere;
     }
     .lg\:cat-text-truncate {
+      min-inline-size: 0;
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
@@ -8210,6 +8316,7 @@
       overflow-wrap: anywhere;
     }
     .xl\:cat-text-truncate {
+      min-inline-size: 0;
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;

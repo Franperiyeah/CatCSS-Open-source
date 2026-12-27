@@ -66,10 +66,12 @@
           tab.setAttribute("aria-selected", String(active));
           tab.tabIndex = active ? 0 : -1;
           tab.classList.toggle("active", active);
+          panels[i].hidden = !active;
           panels[i].classList.toggle("active", active);
         });
       };
       const on = bind(group);
+      if (group.dataset.catTabs === "manual") continue;
       const tabs = [...group.querySelectorAll(":is(.tab, .cat-tab)")].filter(
         (el) => el.closest(":is(.tabs, .cat-tabs)") === group
       );
@@ -105,7 +107,9 @@
           target.focus();
         });
       });
-      const first = tabs.findIndex((tab) => tab.classList.contains("active") && !disabled(tab));
+      const first = tabs.findIndex(
+        (tab) => (tab.classList.contains("active") || tab.getAttribute("aria-selected") === "true") && !disabled(tab)
+      );
       select(first < 0 ? tabs.findIndex((tab) => !disabled(tab)) : first);
     }
   }
@@ -114,7 +118,7 @@
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented || !(event.target instanceof Element)) return;
     const trigger = event.target.closest('button[data-cat-dismiss="alert"]');
-    const alert = trigger?.closest(".alert");
+    const alert = trigger?.closest(".alert, .cat-alert");
     if (!alert || alert.hidden || trigger.disabled) return;
     event.preventDefault();
     const focusId = trigger.dataset.catFocus;

@@ -3,6 +3,7 @@ import { ensureId } from './ids.js';
 export function initTabs(root) {
   for (const group of within(root, ':is(.tabs, .cat-tabs)')) {
     const on = bind(group);
+    if (group.dataset.catTabs === 'manual') continue;
     const tabs = [...group.querySelectorAll(':is(.tab, .cat-tab)')].filter(
       (el) => el.closest(':is(.tabs, .cat-tabs)') === group,
     );
@@ -21,6 +22,7 @@ export function initTabs(root) {
         tab.setAttribute('aria-selected', String(active));
         tab.tabIndex = active ? 0 : -1;
         tab.classList.toggle('active', active);
+        panels[i].hidden = !active;
         panels[i].classList.toggle('active', active);
       });
     }
@@ -51,7 +53,11 @@ export function initTabs(root) {
         target.focus();
       });
     });
-    const first = tabs.findIndex((tab) => tab.classList.contains('active') && !disabled(tab));
+    const first = tabs.findIndex(
+      (tab) =>
+        (tab.classList.contains('active') || tab.getAttribute('aria-selected') === 'true') &&
+        !disabled(tab),
+    );
     select(first < 0 ? tabs.findIndex((tab) => !disabled(tab)) : first);
   }
 }

@@ -63,3 +63,28 @@
   background-color: var(--cat-color-surface-hover);
   color: var(--cat-color-text);
 }
+
+.cat-description-list {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+
+.cat-description-list dd {
+  margin: 0;
+}
+
+.cat-description-list dt {
+  font-weight: 700;
+}
+
+.cat-description-list > div {
+  display: grid;
+  gap: var(--cat-spacing-xs);
+  padding-block: var(--cat-spacing-sm);
+}
+
+@container (width >= 24rem) {
+  .cat-description-list > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}

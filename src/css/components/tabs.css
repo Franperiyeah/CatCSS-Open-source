@@ -7,13 +7,14 @@
   color: var(--cat-color-text);
 }
 
-:is(.tab-content, .cat-tab-content).active {
+:is(.tab-content, .cat-tab-content):is(.active, [role='tabpanel']):not([hidden]) {
   display: block;
 }
 
 /* Tabs */
 :is(.tabs, .cat-tabs) {
   display: flex;
+  flex-wrap: wrap;
   border-bottom: var(--cat-border-width-strong) solid var(--cat-color-border);
   margin-bottom: var(--cat-spacing-md);
 }
@@ -31,7 +32,7 @@
   border-bottom: none;
 }
 
-:is(.tabs, .cat-tabs) :is(.tab, .cat-tab).active {
+:is(.tabs, .cat-tabs) :is(.tab, .cat-tab):is(.active, [aria-selected='true']) {
   background-color: var(--cat-color-primary);
   color: var(--cat-color-on-primary);
   border-bottom: var(--cat-border-width-strong) solid var(--cat-color-primary);
@@ -40,4 +41,9 @@
 :is(.tabs, .cat-tabs) :is(.tab, .cat-tab):hover {
   background-color: var(--cat-color-surface-hover);
   color: var(--cat-color-text);
+}
+
+:is(.tab-content, .cat-tab-content)[hidden] {
+  /* stylelint-disable-next-line declaration-no-important -- Hidden panels must override display utilities. */
+  display: none !important;
 }

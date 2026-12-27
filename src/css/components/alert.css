@@ -1,7 +1,7 @@
 /* Alerts.css - Estilos para alertas */
 
 /* Base */
-.alert {
+:is(.alert, .cat-alert) {
   padding: var(--cat-spacing-md);
   border-radius: var(--cat-border-radius-sm);
   margin-bottom: var(--cat-spacing-md);
@@ -12,15 +12,15 @@
   gap: var(--cat-spacing-sm);
 }
 
-.alert[hidden] {
+:is(.alert, .cat-alert)[hidden] {
   display: none;
 }
 
-.alert-icon {
+:is(.alert-icon, .cat-alert-icon) {
   font-size: var(--cat-font-size-xl);
 }
 
-.alert-close {
+:is(.alert-close, .cat-alert-close) {
   color: inherit;
   margin-inline-start: auto;
   min-width: 2.75rem;
@@ -33,22 +33,22 @@
 }
 
 /* Variantes */
-.alert-success {
+:is(.alert-success, .cat-alert-success) {
   background-color: var(--cat-color-success);
   color: var(--cat-color-on-success);
 }
 
-.alert-danger {
+:is(.alert-danger, .cat-alert-danger) {
   background-color: var(--cat-color-danger);
   color: var(--cat-color-on-danger);
 }
 
-.alert-warning {
+:is(.alert-warning, .cat-alert-warning) {
   background-color: var(--cat-color-warning);
   color: var(--cat-color-on-warning);
 }
 
-.alert-info {
+:is(.alert-info, .cat-alert-info) {
   background-color: var(--cat-color-info);
   color: var(--cat-color-on-info);
 }

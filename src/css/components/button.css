@@ -28,7 +28,63 @@
   background-color: var(--cat-color-secondary-hover);
 }
 
-/* The ring sits outside the control, on the surrounding surface. */
+.cat-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--cat-icon-target, 2.75rem);
+  block-size: var(--cat-icon-target, 2.75rem);
+  padding: 0;
+  vertical-align: middle;
+  flex: none;
+}
+
+.cat-btn-icon.cat-btn-compact {
+  --cat-icon-target: 2rem;
+}
+
+.cat-btn-icon > svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  fill: currentcolor;
+}
+
+.cat-btn-icon > svg[fill='none'] {
+  fill: none;
+  stroke: currentcolor;
+}
+
+.cat-btn-ghost,
+.cat-btn-danger {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--cat-color-text);
+}
+
+.cat-btn-danger {
+  background: var(--cat-color-danger);
+  color: var(--cat-color-on-danger);
+}
+
+:is(.cat-btn-ghost, .cat-btn-danger, .cat-btn-icon):where(:hover, :active):not(
+    :disabled,
+    [aria-disabled='true'],
+    [aria-busy='true']
+  ) {
+  border-color: currentcolor;
+}
+
+:is(.cat-btn-ghost, .cat-btn-danger, .cat-btn-icon):active:where(
+    :not(:disabled, [aria-disabled='true'], [aria-busy='true'])
+  ) {
+  box-shadow: inset 0 0 0 2px currentcolor;
+}
+
+.cat-btn[aria-busy='true'] {
+  cursor: progress;
+  box-shadow: inset 0 0 0 2px currentcolor;
+}
+
 :is(.btn, .cat-btn):focus-visible {
   outline-color: var(--cat-btn-focus-ring, var(--cat-color-text));
 }
