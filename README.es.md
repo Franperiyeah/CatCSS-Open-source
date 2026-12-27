@@ -178,6 +178,27 @@ Usa `data-cat-theme` en HTML o en cualquier contenedor. `auto` sigue al sistema 
 </section>
 ```
 
+## Paletas de marca
+
+Aplica una paleta a toda la página o a una sección con `data-cat-brand` (`ocean`, `forest`, `violet`, `coral`, `rose`, `amber`).
+
+```html
+<section data-cat-brand="violet">
+  <button class="cat-btn cat-btn-primary">OK</button>
+</section>
+```
+
+Para usar tus colores, añade este CSS después de CatCSS. El primer valor corresponde al tema claro y el segundo al oscuro. Comprueba el contraste de tus colores. En navegadores sin soporte para `light-dark()` se conserva la paleta predeterminada.
+
+```css
+[data-cat-brand='custom'] {
+  --cat-brand-primary: light-dark(#4338ca, #a5b4fc);
+  --cat-brand-hover: light-dark(#3730a3, #c7d2fe);
+  --cat-brand-on-primary: light-dark(#ffffff, #0f172a);
+  --cat-brand-link: light-dark(#3730a3, #c7d2fe);
+}
+```
+
 ## Contribuir
 
 [Cómo contribuir](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CONTRIBUTING.md#español) · [Código de conducta](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CODE_OF_CONDUCT.md#español) · [Seguridad](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/SECURITY.md#español) · [Historial de cambios](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CHANGELOG.md#español) · [Hoja de ruta](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/ROADMAP.md#español)

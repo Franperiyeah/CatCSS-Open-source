@@ -440,21 +440,52 @@
     color: var(--cat-color-text);
     background-color: var(--cat-color-background);
   }
+  @supports (color: light-dark(black, white)) {
+    [data-cat-brand=ocean] {
+      --cat-brand-primary: light-dark(#1d4ed8, #93c5fd);
+      --cat-brand-hover: light-dark(#1e40af, #bfdbfe);
+    }
+    [data-cat-brand=violet] {
+      --cat-brand-primary: light-dark(#6d28d9, #c4b5fd);
+      --cat-brand-hover: light-dark(#5b21b6, #ddd6fe);
+    }
+    [data-cat-brand=coral] {
+      --cat-brand-primary: light-dark(#b93816, #ffab92);
+      --cat-brand-hover: light-dark(#952d11, #ffccba);
+    }
+    [data-cat-brand=forest] {
+      --cat-brand-primary: light-dark(#166534, #86efac);
+      --cat-brand-hover: light-dark(#14532d, #bbf7d0);
+    }
+    [data-cat-brand=rose] {
+      --cat-brand-primary: light-dark(#be123c, #fda4af);
+      --cat-brand-hover: light-dark(#9f1239, #fecdd3);
+    }
+    [data-cat-brand=amber] {
+      --cat-brand-primary: light-dark(#92400e, #fcd34d);
+      --cat-brand-hover: light-dark(#78350f, #fde68a);
+    }
+    [data-cat-brand] {
+      --cat-brand-on-primary: initial;
+      --cat-brand-link: initial;
+    }
+    [data-cat-brand=custom] {
+      --cat-brand-primary: initial;
+      --cat-brand-hover: initial;
+    }
+    [data-cat-brand],
+    [data-cat-brand] [data-cat-theme] {
+      --cat-color-primary: var( --cat-brand-primary, light-dark(var(--cat-teal-700), var(--cat-mint-400)) );
+      --cat-color-primary-hover: var(--cat-brand-hover, var(--cat-color-primary));
+      --cat-color-on-primary: var(--cat-brand-on-primary, light-dark(#ffffff, var(--cat-slate-950)));
+      --cat-color-link: var(--cat-brand-link, var(--cat-color-primary));
+      --primary-color: var(--cat-color-primary);
+    }
+  }
 }
 
 /* src/css/themes/index.css */
 @layer cat-themes {
-  :root {
-    color-scheme: light;
-  }
-  :root[data-cat-theme=dark] {
-    color-scheme: dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-cat-theme]) {
-      color-scheme: dark;
-    }
-  }
   :where(a[href]) {
     color: var(--cat-color-link);
   }

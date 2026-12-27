@@ -1,19 +1,5 @@
 @import url('./variables.css');
 
-:root {
-  color-scheme: light;
-}
-
-:root[data-cat-theme='dark'] {
-  color-scheme: dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-cat-theme]) {
-    color-scheme: dark;
-  }
-}
-
 /* Theme-aware links */
 
 :where(a[href]) {

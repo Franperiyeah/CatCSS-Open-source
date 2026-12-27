@@ -178,6 +178,27 @@ Use `data-cat-theme` on the HTML element or any container. `auto` follows the sy
 </section>
 ```
 
+## Brand palettes
+
+Style the page or a single section with `data-cat-brand` (`ocean`, `forest`, `violet`, `coral`, `rose`, `amber`).
+
+```html
+<section data-cat-brand="violet">
+  <button class="cat-btn cat-btn-primary">OK</button>
+</section>
+```
+
+Add your CSS after CatCSS to supply custom colors. The first value is for light mode and the second for dark mode. Check your palette for contrast. Browsers without `light-dark()` keep the default palette.
+
+```css
+[data-cat-brand='custom'] {
+  --cat-brand-primary: light-dark(#4338ca, #a5b4fc);
+  --cat-brand-hover: light-dark(#3730a3, #c7d2fe);
+  --cat-brand-on-primary: light-dark(#ffffff, #0f172a);
+  --cat-brand-link: light-dark(#3730a3, #c7d2fe);
+}
+```
+
 ## Contribute
 
 [Contributing](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CONTRIBUTING.md) · [Code of conduct](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CODE_OF_CONDUCT.md) · [Security](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/SECURITY.md) · [Changelog](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CHANGELOG.md) · [Roadmap](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/ROADMAP.md)
