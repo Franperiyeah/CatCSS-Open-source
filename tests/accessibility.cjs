@@ -10,29 +10,45 @@ async function run() {
   });
   const reports = [];
   try {
-    for (const width of [375, 1280])
-      for (const theme of ['light', 'dark']) {
-        const page = await browser.newPage({
-          viewport: { width, height: 820 },
-          colorScheme: theme,
-        });
-        await page.goto(pathToFileURL(resolve('tests/components.html')).href);
-        await page.evaluate((t) => (document.documentElement.dataset.catTheme = t), theme);
-        await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
-        const { violations, incomplete } = await page.evaluate(async () => {
-          const { violations, incomplete } = await window.axe.run(document, {
-            runOnly: {
-              type: 'tag',
-              values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
-            },
+    for (const scene of ['components', 'delivery', 'drawer', 'popover'])
+      for (const width of [375, 1280])
+        for (const theme of ['light', 'dark']) {
+          const page = await browser.newPage({
+            viewport: { width, height: 820 },
+            colorScheme: theme,
           });
-          return { violations, incomplete };
-        });
-        reports.push({ width, theme, violations, incomplete });
-        console.log(width, theme, violations.length, 'violations', incomplete.length, 'incomplete');
-        if (violations.length) process.exitCode = 1;
-        await page.close();
-      }
+          await page.goto(
+            pathToFileURL(
+              resolve(scene === 'components' ? 'tests/components.html' : 'tests/delivery.html'),
+            ).href,
+          );
+          await page.evaluate((t) => (document.documentElement.dataset.catTheme = t), theme);
+          await page.emulateMedia({ reducedMotion: 'reduce' });
+          if (scene === 'drawer') await page.click('#edit');
+          if (scene === 'popover') await page.click('[popovertarget]');
+          await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+          const { violations, incomplete } = await page.evaluate(async () => {
+            const { violations, incomplete } = await window.axe.run(document, {
+              runOnly: {
+                type: 'tag',
+                values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
+              },
+            });
+            return { violations, incomplete };
+          });
+          reports.push({ scene, width, theme, violations, incomplete });
+          console.log(
+            scene,
+            width,
+            theme,
+            violations.length,
+            'violations',
+            incomplete.length,
+            'incomplete',
+          );
+          if (violations.length) process.exitCode = 1;
+          await page.close();
+        }
     mkdirSync('test-results', { recursive: true });
     writeFileSync('test-results/axe.json', JSON.stringify(reports, null, 2));
   } finally {

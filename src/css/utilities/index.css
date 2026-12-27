@@ -1,6 +1,7 @@
 /* CatCSS - Utilities */
 
 @import url('./composition.css');
+@import url('./adaptive.css');
 @import url('./grid.css');
 @import url('./display.css');
 @import url('./flex.css');

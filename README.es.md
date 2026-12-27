@@ -199,6 +199,22 @@ Para usar tus colores, añade este CSS después de CatCSS. El primer valor corre
 }
 ```
 
+## Componentes adaptables en develop (FW-033)
+
+La cuadrícula responde al ancho del contenedor más cercano con `cat-query`. Las variantes `cq-sm:`, `cq-md:` y `cq-lg:` se activan desde 24, 40 y 56 rem respectivamente. Sin soporte para consultas de contenedor se mantiene la distribución inicial.
+
+```html
+<section class="cat-query">
+  <div class="cat-grid cat-cols-1 cq-sm:cat-cols-2 cq-lg:cat-cols-3 cat-gap-4">
+    <article class="cat-panel">Design</article>
+    <article class="cat-panel">Review</article>
+    <article class="cat-panel">Delivery</article>
+  </div>
+</section>
+```
+
+El ejemplo local `tests/delivery.html` utiliza la compilación de esta rama. Abre `dialog.cat-drawer` con `showModal()` y usa `cat-drawer-start` para cambiar de lado. El panel reutiliza las tres regiones de diálogo. Utiliza `popover` y `popovertarget` con `cat-popover`. El navegador se encarga del cierre. La aplicación gestiona la selección de `cat-chip` con `aria-pressed`.
+
 ## Contribuir
 
 [Cómo contribuir](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CONTRIBUTING.md#español) · [Código de conducta](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CODE_OF_CONDUCT.md#español) · [Seguridad](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/SECURITY.md#español) · [Historial de cambios](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CHANGELOG.md#español) · [Hoja de ruta](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/ROADMAP.md#español)

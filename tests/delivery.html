@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Revisión de entrega · Estudio Alto</title>
+  <link rel="stylesheet" href="../dist/catcss.min.css" />
+  <body data-cat-forms="explicit" data-cat-brand="violet">
+    <main class="cat-container cat-stack cat-p-4 cat-query">
+      <header class="cat-cluster">
+        <strong>Estudio Alto / Entregas</strong>
+        <div class="cat-avatar-group cat-ms-auto" role="group" aria-label="Equipo">
+          <span class="cat-avatar">LC</span><span class="cat-avatar">AM</span>
+        </div>
+      </header>
+      <ol class="cat-steps" aria-label="Fases">
+        <li>Preparación</li>
+        <li aria-current="step">Revisión</li>
+        <li>Entrega</li>
+      </ol>
+      <div class="cat-cluster">
+        <h1>Costa Brava</h1>
+        <button id="edit" class="cat-btn cat-btn-primary cat-ms-auto cat-print-hide">
+          Ajustar entrega
+        </button>
+        <button class="cat-btn cat-btn-ghost cat-print-hide" popovertarget="help">Ayuda</button>
+      </div>
+      <div class="cat-popover" popover id="help">
+        <strong>Revisión del equipo</strong>
+        <p>
+          Comprueba las pruebas de imprenta antes de aprobar el envío. Pulsa
+          <kbd class="cat-kbd">Esc</kbd> para volver.
+        </p>
+      </div>
+      <div class="cat-grid cat-cols-1 cq-sm:cat-cols-2 cq-lg:cat-cols-3 cat-gap-4">
+        <article class="cat-panel cat-p-4 cat-stack cat-avoid-break">
+          <h2 class="cat-m-0 cat-text-xl">Artes finales</h2>
+          <span class="cat-status cat-bg-success cat-text-on-success">Aprobadas</span>
+          <label class="cat-mt-auto"
+            >Archivos revisados <span class="cat-tabular">12 / 12</span
+            ><progress class="cat-block cat-progress cat-progress-lg" max="12" value="12"></progress
+          ></label>
+        </article>
+        <article class="cat-panel cat-p-4 cat-stack cat-avoid-break">
+          <h2 class="cat-m-0 cat-text-xl">Imprenta</h2>
+          <span class="cat-status">En revisión</span
+          ><label class="cat-mt-auto"
+            >Pruebas revisadas <span class="cat-tabular">3 / 5</span
+            ><progress class="cat-block cat-progress cat-progress-lg" max="5" value="3"></progress
+          ></label>
+        </article>
+        <article class="cat-panel cat-p-4 cat-stack cat-avoid-break">
+          <h2 class="cat-m-0 cat-text-xl">Entrega</h2>
+          <span id="format">PDF · 90 %</span
+          ><button id="mark" class="cat-chip cat-mt-auto" aria-pressed="false">Prioritaria</button>
+        </article>
+      </div>
+      <details class="cat-disclosure">
+        <summary>Notas de producción</summary>
+        <p>Incluye las dos versiones de la portada y el PDF para impresión.</p>
+      </details>
+      <p id="notice" class="cat-text-break" role="status"></p>
+    </main>
+    <dialog id="settings" class="cat-drawer" aria-labelledby="heading">
+      <header class="cat-dialog-header cat-cluster">
+        <h2 id="heading">Ajustar entrega</h2>
+        <button
+          class="cat-btn cat-btn-ghost cat-ms-auto"
+          form="options"
+          formnovalidate
+          value="cancel"
+        >
+          Cerrar
+        </button>
+      </header>
+      <div class="cat-dialog-body">
+        <form class="cat-stack" method="dialog" id="options">
+          <fieldset class="cat-fieldset cat-stack">
+            <legend>Exportar PDF</legend>
+            <label for="quality">Calidad <output id="percentage" for="quality">90 %</output></label>
+            <input
+              id="quality"
+              type="range"
+              class="cat-range"
+              min="50"
+              max="100"
+              step="5"
+              value="90"
+            />
+            <label for="filename">Nombre del archivo</label>
+            <div class="cat-input-group">
+              <input id="filename" class="cat-control" required value="costa-brava" /><span
+                class="cat-addon"
+                >.pdf</span
+              >
+            </div>
+            <label class="cat-choice"
+              ><input type="checkbox" class="cat-switch" role="switch" id="proof" /> Incluir
+              pruebas</label
+            >
+          </fieldset>
+        </form>
+      </div>
+      <footer class="cat-dialog-footer cat-safe-bottom">
+        <button class="cat-btn cat-btn-primary" form="options" value="save">Aplicar</button>
+      </footer>
+    </dialog>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      const drawer = byId('settings');
+      const quality = byId('quality');
+      const update = () => (byId('percentage').value = quality.value + ' %');
+      byId('edit').onclick = () => {
+        drawer.returnValue = '';
+        drawer.showModal();
+      };
+      quality.oninput = update;
+      drawer.onclose = () => {
+        if (drawer.returnValue === 'save') {
+          for (const input of drawer.querySelectorAll('input')) {
+            if (input.type === 'checkbox') input.defaultChecked = input.checked;
+            else input.defaultValue = input.value;
+          }
+          byId('format').textContent = 'PDF · ' + quality.value + ' %';
+          byId('notice').textContent =
+            byId('filename').value +
+            '.pdf' +
+            (byId('proof').checked ? ' con pruebas' : ' sin pruebas');
+        } else {
+          byId('options').reset();
+          update();
+        }
+      };
+      byId('mark').onclick = (e) =>
+        e.currentTarget.setAttribute(
+          'aria-pressed',
+          String(e.currentTarget.getAttribute('aria-pressed') !== 'true'),
+        );
+    </script>
+  </body>
+</html>

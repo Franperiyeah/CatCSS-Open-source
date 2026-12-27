@@ -199,6 +199,22 @@ Add your CSS after CatCSS to supply custom colors. The first value is for light 
 }
 ```
 
+## Adaptive components on develop (FW-033)
+
+The grid responds to the nearest `cat-query` container. The `cq-sm:`, `cq-md:` and `cq-lg:` variants start at 24, 40 and 56 rem respectively. Browsers without container queries keep the base layout.
+
+```html
+<section class="cat-query">
+  <div class="cat-grid cat-cols-1 cq-sm:cat-cols-2 cq-lg:cat-cols-3 cat-gap-4">
+    <article class="cat-panel">Design</article>
+    <article class="cat-panel">Review</article>
+    <article class="cat-panel">Delivery</article>
+  </div>
+</section>
+```
+
+The local example `tests/delivery.html` uses this branch build. Open `dialog.cat-drawer` with `showModal()` and add `cat-drawer-start` to change sides. The drawer reuses the three dialog regions. Pair `popover` and `popovertarget` with `cat-popover`. The browser handles dismissal. The application controls `cat-chip` selection through `aria-pressed`.
+
 ## Contribute
 
 [Contributing](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CONTRIBUTING.md) · [Code of conduct](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CODE_OF_CONDUCT.md) · [Security](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/SECURITY.md) · [Changelog](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/CHANGELOG.md) · [Roadmap](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/ROADMAP.md)

@@ -1,0 +1,289 @@
+/* Native surfaces rely on the browser for focus, Escape and light dismissal. */
+dialog.cat-drawer {
+  inset: 0;
+  margin-block: 0;
+  margin-inline: auto 0;
+  inline-size: min(100%, var(--cat-drawer-size, 26rem));
+  max-inline-size: 100%;
+  block-size: 100vh;
+  block-size: 100dvh;
+  max-block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--cat-color-surface);
+  color: var(--cat-color-text);
+  box-shadow: var(--cat-box-shadow-xl);
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+
+dialog.cat-drawer[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(5rem, 1fr) auto;
+  overflow: auto;
+}
+
+dialog.cat-drawer-start {
+  margin-inline: 0 auto;
+}
+
+dialog.cat-drawer::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+@media (height <= 20rem) {
+  dialog.cat-drawer[open] {
+    display: block;
+  }
+
+  .cat-drawer > .cat-dialog-body {
+    overflow: visible;
+  }
+}
+
+.cat-popover[popover] {
+  inline-size: min(var(--cat-popover-size, 21rem), calc(100% - 2rem));
+  max-block-size: calc(100vh - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+  padding: var(--cat-spacing-md);
+  background: var(--cat-color-surface);
+  border: 1px solid var(--cat-color-outline);
+  color: var(--cat-color-text);
+  box-shadow: var(--cat-box-shadow-xl);
+  border-radius: var(--cat-border-radius-md);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+
+.cat-popover[popover]:not(:popover-open) {
+  display: none;
+}
+
+@supports (position-area: bottom) {
+  .cat-popover[popover]:not(.cat-popover-center) {
+    inset: auto;
+    margin: var(--cat-spacing-sm);
+    position-area: bottom;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    max-inline-size: calc(100% - 1rem);
+    max-block-size: calc(100% - 1rem);
+  }
+}
+
+.cat-disclosure {
+  border: 1px solid var(--cat-color-border);
+  border-radius: var(--cat-border-radius-md);
+  background: var(--cat-color-surface);
+  color: var(--cat-color-text);
+  overflow-wrap: anywhere;
+}
+
+.cat-disclosure > summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-block-size: 2.75rem;
+  padding: var(--cat-spacing-md);
+}
+
+.cat-disclosure > summary:hover {
+  text-decoration: underline;
+}
+
+.cat-disclosure > :not(summary) {
+  margin: var(--cat-spacing-md);
+}
+
+.cat-steps {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  gap: var(--cat-spacing-sm);
+  counter-reset: step;
+}
+
+.cat-steps > li {
+  display: flex;
+  align-items: center;
+  gap: var(--cat-spacing-sm);
+  flex: 1 1 10rem;
+  counter-increment: step;
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+  border-block-end: 2px solid var(--cat-color-border);
+  padding-block: var(--cat-spacing-sm);
+}
+
+.cat-steps > li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  border-radius: 50%;
+  color: var(--cat-color-on-secondary);
+  background: var(--cat-color-secondary);
+}
+
+.cat-steps > [aria-current='step'] {
+  font-weight: 700;
+  border-color: currentcolor;
+}
+
+.cat-steps > [aria-current='step']::before {
+  color: var(--cat-color-on-primary);
+  background: var(--cat-color-primary);
+}
+
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cat-spacing-xs);
+  padding: var(--cat-spacing-xs) var(--cat-spacing-md);
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  border: 1px solid var(--cat-color-outline);
+  border-radius: 2rem;
+  color: var(--cat-color-text);
+  background: var(--cat-color-surface);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.cat-chip[aria-pressed='true'] {
+  background: var(--cat-color-primary);
+  color: var(--cat-color-on-primary);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.cat-chip[aria-pressed='true']::before {
+  content: '✓' / '';
+}
+
+.cat-chip:where(:enabled):hover {
+  text-decoration: underline;
+}
+
+.cat-chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.cat-input-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--cat-spacing-sm);
+  min-inline-size: 0;
+}
+
+.cat-input-group > .cat-control {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+}
+
+.cat-input-group > :is(.cat-btn, .cat-addon) {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.cat-addon {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--cat-spacing-sm);
+  background: var(--cat-color-secondary);
+  color: var(--cat-color-on-secondary);
+  border-radius: var(--cat-border-radius-sm);
+}
+
+.cat-range {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  min-block-size: 2.75rem;
+  accent-color: var(--cat-color-primary);
+  cursor: pointer;
+}
+
+.cat-range:disabled {
+  cursor: not-allowed;
+}
+
+.cat-chip:focus-visible,
+.cat-disclosure > summary:focus-visible,
+.cat-range:focus-visible {
+  outline: 3px solid var(--cat-color-text);
+  outline-offset: 3px;
+}
+
+.cat-fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--cat-spacing-md);
+  border-radius: var(--cat-border-radius-md);
+  border: 1px solid var(--cat-color-border);
+  overflow-wrap: anywhere;
+}
+
+.cat-fieldset > legend {
+  padding-inline: var(--cat-spacing-sm);
+  font-weight: 700;
+}
+
+.cat-kbd {
+  display: inline-block;
+  padding: 0.125em 0.4em;
+  font-family: monospace;
+  background: var(--cat-color-surface);
+  color: var(--cat-color-text);
+  border: 1px solid var(--cat-color-outline);
+  border-block-end-width: 3px;
+  border-radius: var(--cat-border-radius-sm);
+}
+
+@media (forced-colors: active) {
+  .cat-chip[aria-pressed='true'] {
+    border-color: Highlight;
+  }
+
+  .cat-chip:focus-visible,
+  .cat-range:focus-visible,
+  .cat-disclosure > summary:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .cat-drawer,
+  .cat-steps > li::before {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cat-drawer[open] {
+    animation: cat-drawer-in 180ms ease-out;
+  }
+
+  dialog.cat-drawer-start:dir(ltr),
+  dialog.cat-drawer:not(.cat-drawer-start):dir(rtl) {
+    --cat-drawer-from: -100%;
+  }
+}
+
+@keyframes cat-drawer-in {
+  from {
+    transform: translateX(var(--cat-drawer-from, 100%));
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
