@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es" data-cat-theme="light">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Pulse · CatCharts</title>
+  <link rel="stylesheet" href="../../dist/catcss.min.css" /><link
+    rel="stylesheet"
+    href="../../dist/catcharts.css"
+  />
+  <style>
+    body {
+      background: var(--cat-color-surface);
+      font-family: system-ui, sans-serif;
+    }
+    main {
+      width: min(72rem, 94%);
+      margin: auto;
+      padding: 1.5rem 0 4rem;
+    }
+    h1,
+    h2,
+    p,
+    figure {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      letter-spacing: -0.05em;
+    }
+    h2 {
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+    .brand {
+      font-size: 1.4rem;
+      letter-spacing: -0.05em;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    header {
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--cat-color-border);
+    }
+    .brand svg {
+      color: var(--cat-color-primary);
+    }
+    main > .cat-panel,
+    main .cat-stat {
+      background: var(--cat-color-background);
+      padding: clamp(0.8rem, 2.5vw, 1.5rem);
+      border: 1px solid var(--cat-color-border);
+      border-radius: 1rem;
+      min-width: 0;
+    }
+    main > .cat-panel {
+      --cat-chart-grid: var(--cat-color-border);
+    }
+    .cat-stat-value {
+      letter-spacing: -0.04em;
+    }
+    .cat-stat small,
+    figcaption p,
+    header small {
+      font-size: 0.875rem;
+    }
+    main .cat-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      gap: 1rem;
+    }
+    .cat-stat {
+      position: relative;
+    }
+    #spark {
+      position: absolute;
+      right: 1rem;
+      top: 2.7rem;
+      width: 35%;
+    }
+    .cat-toolbar {
+      gap: 0.65rem;
+    }
+    button {
+      font-weight: 600;
+    }
+    .cc-legend {
+      margin-top: 1rem;
+    }
+    .cat-chart .cc-plot {
+      height: clamp(12rem, 26vw, 16rem);
+    }
+    #updated {
+      font-size: 0.85rem;
+    }
+    #dialog .cat-dialog-header {
+      border-bottom: 1px solid var(--cat-color-border);
+    }
+  </style>
+  <body>
+    <main class="cat-stack">
+      <header class="cat-page-header">
+        <strong class="brand"
+          ><svg width="32" height="32" aria-hidden="true" viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="9" fill="currentColor" />
+            <path
+              d="M5 17h6l4-9 4 16 3-7h5"
+              stroke="var(--cat-color-on-primary)"
+              fill="none"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Pulse</strong
+        >
+        <small>CatCharts / Datos sintéticos</small
+        ><button class="cat-btn cat-btn-secondary" id="theme">Tema oscuro</button>
+      </header>
+      <div class="cat-page-header">
+        <h1>Monitor de tareas</h1>
+        <div class="cat-toolbar">
+          <span id="updated">01 ene 2026 · 23:00 UTC</span
+          ><button class="cat-btn cat-btn-primary" id="refresh">Actualizar</button>
+        </div>
+      </div>
+      <div class="cat-stats">
+        <section class="cat-stat">
+          <h2>Señales</h2>
+          <strong id="total" class="cat-stat-value">331</strong
+          ><small id="change" class="cat-trend"></small>
+          <div id="spark" aria-hidden="true"></div>
+        </section>
+        <section class="cat-stat">
+          <h2>Fallos</h2>
+          <strong id="failures" class="cat-stat-value">18</strong
+          ><small>En intervalos con cobertura</small>
+        </section>
+        <section class="cat-stat">
+          <h2>Cobertura de datos</h2>
+          <strong class="cat-stat-value">23 / 24</strong><small>Horas observadas · UTC</small>
+        </section>
+      </div>
+      <figure class="cat-panel">
+        <figcaption class="cat-page-header">
+          <div>
+            <h2>Señales por hora</h2>
+            <p>Últimas 24 h · UTC · 05:00 sin cobertura</p>
+          </div>
+          <label class="cat-choice"
+            ><input class="cat-switch" type="checkbox" checked id="include" />Incluir copias</label
+          >
+        </figcaption>
+        <div id="bars">
+          <details>
+            <summary>Ver datos</summary>
+            <table class="cat-table">
+              <caption>
+                Señales por hora UTC
+              </caption>
+              <thead>
+                <tr>
+                  <th>Hora</th>
+                  <th>Éxitos</th>
+                  <th>Fallos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>00:00</th>
+                  <td>6</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>01:00</th>
+                  <td>4</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>02:00</th>
+                  <td>6</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>03:00</th>
+                  <td>7</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <th>04:00</th>
+                  <td>6</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>05:00</th>
+                  <td>—</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <th>06:00</th>
+                  <td>0</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>07:00</th>
+                  <td>4</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>08:00</th>
+                  <td>5</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <th>09:00</th>
+                  <td>13</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>10:00</th>
+                  <td>18</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>11:00</th>
+                  <td>12</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>12:00</th>
+                  <td>10</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>13:00</th>
+                  <td>11</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <th>14:00</th>
+                  <td>21</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>15:00</th>
+                  <td>22</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>16:00</th>
+                  <td>29</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <th>17:00</th>
+                  <td>24</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>18:00</th>
+                  <td>13</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>19:00</th>
+                  <td>22</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>20:00</th>
+                  <td>26</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <th>21:00</th>
+                  <td>25</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>22:00</th>
+                  <td>19</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th>23:00</th>
+                  <td>10</td>
+                  <td>3</td>
+                </tr>
+              </tbody>
+            </table>
+          </details>
+        </div>
+      </figure>
+      <figure class="cat-panel">
+        <figcaption class="cat-page-header">
+          <div>
+            <h2>Duración por ejecución · ms</h2>
+            <p>Simulación independiente · triángulo = fallo · umbral 500 ms</p>
+          </div>
+          <div class="cat-segments" role="group" aria-label="Ejecuciones">
+            <button aria-pressed="false">12</button><button aria-pressed="true">24</button
+            ><button aria-pressed="false">36</button>
+          </div>
+        </figcaption>
+        <div id="runs">
+          Duraciones ficticias en milisegundos. La serie interactiva requiere JavaScript.
+        </div>
+      </figure>
+    </main>
+    <dialog id="dialog" class="cat-drawer" aria-labelledby="selected">
+      <header class="cat-dialog-header"><h2 id="selected">Detalle</h2></header>
+      <div class="cat-dialog-body">
+        <span class="cat-status" id="status"></span>
+        <ul class="cat-timeline">
+          <li id="result"></li>
+        </ul>
+      </div>
+      <footer class="cat-dialog-footer">
+        <form method="dialog" class="cat-unstyled">
+          <button class="cat-btn cat-btn-primary">Cerrar</button>
+        </form>
+      </footer>
+    </dialog>
+    <script src="../../dist/catcharts.js"></script>
+    <script src="volume.js"></script>
+    <script src="monitor.js"></script>
+  </body>
+</html>

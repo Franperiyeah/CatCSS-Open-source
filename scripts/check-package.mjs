@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { checkWatch } from './check-watch.mjs';
 import { utilityIndex } from './index-utilities.mjs';
 import assert from 'node:assert/strict';
@@ -61,7 +62,13 @@ try {
   ];
   for (const name of ['catcss', 'catcss-core', 'catcss-utilities'])
     for (const ext of ['css', 'min.css']) expected.push('dist/' + name + '.' + ext);
-  expected.push('dist/catcss.js', 'dist/catcss.min.js');
+  expected.push(
+    'dist/catcharts.css',
+    'dist/catcharts.mjs',
+    'dist/catcharts.js',
+    'dist/catcss.js',
+    'dist/catcss.min.js',
+  );
   for (const entry of readdirSync('src', { recursive: true }))
     if (/\.(css|js)$/.test(entry)) expected.push('src/' + entry.replaceAll('\\', '/'));
   assert.deepEqual(
@@ -82,6 +89,10 @@ try {
       readFileSync(resolve(file)),
       file,
     );
+  assert.equal(
+    typeof (await import(pathToFileURL(consumer.resolve('catcss/dist/catcharts.mjs')).href)).create,
+    'function',
+  );
   const cli = (...args) => run(temp, 'exec', '--', 'catcss', ...args);
   assert.equal(cli('--version').trim(), pkg.version);
   assert.ok(cli('components').includes('workspace'));

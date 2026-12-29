@@ -1,0 +1,146 @@
+.cat-chart {
+  --cat-chart-grid: var(--cat-color-border, #ccd4de);
+  --cat-chart-axis: var(--cat-color-text, #283144);
+  --cat-chart-success: light-dark(#08745f, #5ee2bd);
+  --cat-chart-danger: light-dark(#bd3929, #ff998b);
+  --cat-chart-series-1: light-dark(#3752bd, #a8b8ff);
+  --cat-chart-series-2: light-dark(#953d86, #ffabeb);
+  --cat-chart-series-3: var(--cat-chart-success);
+  --cat-chart-series-4: var(--cat-chart-danger);
+
+  color: var(--cat-chart-axis);
+  font-variant-numeric: tabular-nums;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.cat-chart [hidden] {
+  display: none;
+}
+
+.cat-chart svg {
+  display: block;
+  overflow: visible;
+}
+
+.cat-chart text {
+  fill: currentcolor;
+  font: 12px system-ui;
+}
+
+.cat-chart button,
+.cat-chart summary {
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  background: transparent;
+  color: inherit;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.5rem;
+}
+
+.cat-chart summary {
+  color: var(--cat-color-link, currentcolor);
+  font-weight: 600;
+}
+
+.cat-chart button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.cat-chart :focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 2px;
+}
+
+.cat-chart .cc-plot {
+  position: relative;
+  height: var(--cat-chart-height, 14rem);
+  touch-action: pan-y;
+  cursor: crosshair;
+  margin-block: 1rem;
+}
+
+.cat-chart .cc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.cat-chart .cc-legend button {
+  border-color: var(--cat-chart-grid);
+  border-inline-start: 5px solid var(--cc-tone);
+  background: var(--cat-color-background, #ffffff);
+}
+
+.cat-chart button[aria-pressed='false'] {
+  text-decoration: line-through;
+  border-style: dashed;
+}
+
+.cat-chart .cc-tip {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  max-width: min(100%, 22rem);
+  padding: 0.5rem;
+  background: var(--cat-color-text, #283144);
+  color: var(--cat-color-background, #ffffff);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.cat-chart .cc-value {
+  font-weight: 600;
+}
+
+.cat-chart details {
+  margin-top: 1rem;
+  border-block-start: 1px solid var(--cat-chart-grid);
+}
+
+.cat-chart table {
+  width: 100%;
+  text-align: start;
+}
+
+.cat-chart .cat-table-scroll {
+  overflow: auto;
+}
+
+@media (forced-colors: active) {
+  .cat-chart path {
+    stroke: CanvasText;
+  }
+
+  .cat-chart path:not([fill='none']) {
+    fill: Highlight;
+  }
+
+  .cat-chart line {
+    stroke: CanvasText;
+  }
+
+  .cat-chart .cc-tip {
+    border: 1px solid CanvasText;
+  }
+}
+
+.cat-chart.cc-spark .cc-plot {
+  height: 2.5rem;
+  margin: 0;
+  pointer-events: none;
+}
+
+.cat-chart .cc-action {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: crosshair;
+}

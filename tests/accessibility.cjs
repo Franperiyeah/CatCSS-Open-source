@@ -10,7 +10,7 @@ async function run() {
   });
   const reports = [];
   try {
-    for (const scene of ['components', 'delivery', 'drawer', 'popover'])
+    for (const scene of ['components', 'delivery', 'drawer', 'popover', 'basic', 'index'])
       for (const width of [375, 1280])
         for (const theme of ['light', 'dark']) {
           const page = await browser.newPage({
@@ -19,13 +19,21 @@ async function run() {
           });
           await page.goto(
             pathToFileURL(
-              resolve(scene === 'components' ? 'tests/components.html' : 'tests/delivery.html'),
+              resolve(
+                ['basic', 'index'].includes(scene)
+                  ? 'examples/charts/' + scene + '.html'
+                  : scene === 'components'
+                    ? 'tests/components.html'
+                    : 'tests/delivery.html',
+              ),
             ).href,
           );
           await page.evaluate((t) => (document.documentElement.dataset.catTheme = t), theme);
           await page.emulateMedia({ reducedMotion: 'reduce' });
           if (scene === 'drawer') await page.click('#edit');
           if (scene === 'popover') await page.click('[popovertarget]');
+          if (scene === 'basic' || scene === 'index')
+            await page.locator('.cat-chart summary').first().click();
           await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
           const { violations, incomplete } = await page.evaluate(async () => {
             const { violations, incomplete } = await window.axe.run(document, {

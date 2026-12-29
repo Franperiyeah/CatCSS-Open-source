@@ -25,6 +25,9 @@ for (const [example, modules, limit] of [
   assert.ok(gzipSync(slim.css).length < gzipSync(regular.css).length, example);
   budget(example, slim.css, limit);
 }
+budget('CatCharts classic', read('dist/catcharts.js'), 6400);
+budget('CatCharts ESM', read('dist/catcharts.mjs'), 6200);
+budget('CatCharts CSS', read('dist/catcharts.css'), 1250);
 console.table(results);
 assert.ok(
   results.every((row) => row.remaining >= 0),

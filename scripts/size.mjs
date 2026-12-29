@@ -10,7 +10,9 @@ function formatSize(bytes) {
 async function measureSizes() {
   const files = await readdir(directory);
 
-  const assets = files.filter((file) => file.endsWith('.css') || file.endsWith('.js'));
+  const assets = files.filter(
+    (file) => file.endsWith('.css') || file.endsWith('.js') || file.endsWith('.mjs'),
+  );
 
   const results = [];
 

@@ -68,6 +68,24 @@ async function buildFramework() {
   }
 
   writeIndex();
+  for (const [input, file, options] of [
+    ['index.js', 'catcharts.js', { format: 'iife', globalName: 'CatCharts' }],
+    ['index.js', 'catcharts.mjs', { format: 'esm' }],
+    ['charts.css', 'catcharts.css', {}],
+  ]) {
+    await build({
+      entryPoints: ['src/charts/' + input],
+      outfile: 'dist/' + file,
+      bundle: true,
+      minify: true,
+      platform: 'browser',
+      target: 'esnext',
+      charset: 'utf8',
+      legalComments: 'none',
+      banner: { [file.endsWith('.css') ? 'css' : 'js']: banner },
+      ...options,
+    });
+  }
   console.log('\nCatCSS build completed successfully!\n');
 }
 

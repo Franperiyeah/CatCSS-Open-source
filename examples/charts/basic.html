@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>CatCharts · Primer gráfico</title>
+  <link rel="stylesheet" href="../../dist/catcss.min.css" /><link
+    rel="stylesheet"
+    href="../../dist/catcharts.css"
+  />
+  <main class="cat-container cat-p-4">
+    <h1>Señales por hora</h1>
+    <figure class="cat-panel cat-p-4 cat-m-0">
+      <figcaption>Ejemplo sintético · UTC · 18 señales y 4 fallos en dos horas</figcaption>
+      <div id="signals">
+        <table class="cat-table">
+          <caption>
+            Señales UTC
+          </caption>
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Éxitos</th>
+              <th>Fallos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>10:00</th>
+              <td>10</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <th>11:00</th>
+              <td>4</td>
+              <td>1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <p id="selection" role="status"></p>
+  </main>
+  <script src="../../dist/catcharts.js"></script>
+  <script>
+    if (window.CatCharts) {
+      const series = ['Éxitos', 'Fallos'].map((label, i) => ({
+        label,
+        id: i ? 'fail' : 'ok',
+        tone: i ? 'danger' : 'success',
+        points: (i ? [3, 1] : [10, 4]).map((y, h) => ({ x: Date.UTC(2026, 0, 1, 10 + h), y })),
+      }));
+      CatCharts.create('#signals', {
+        label: 'Señales UTC',
+        stacked: true,
+        locale: 'es',
+        x: { type: 'time', intervalMs: 3600000 },
+        series,
+      }).on(
+        'select',
+        (p) =>
+          (document.querySelector('#selection').textContent =
+            series.find((s) => s.id === p.seriesId).label + ' · ' + p.y),
+      );
+    }
+  </script>
+</html>
