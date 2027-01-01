@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es" data-cat-theme="light">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Actividad de tareas · CatCharts</title>
+  <link rel="stylesheet" href="../../dist/catcss.min.css" /><link
+    rel="stylesheet"
+    href="../../dist/catcharts-data.css"
+  /><link rel="stylesheet" href="data-demo.css" />
+  <body data-mode="data" data-cat-brand="forest">
+    <main>
+      <header class="cat-page-header">
+        <strong
+          ><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="currentColor" />
+            <path
+              d="M7 21h5l4-12 5 18 3-11h5"
+              stroke="var(--cat-color-on-primary)"
+              fill="none"
+              stroke-width="2.8"
+              stroke-linejoin="round"
+            /></svg
+          >Pulse <small>/ Operaciones</small></strong
+        >
+        <div class="cat-cluster">
+          <span>Datos sintéticos</span
+          ><button class="cat-btn cat-btn-secondary" id="theme">Tema oscuro</button>
+        </div>
+      </header>
+      <div class="intro">
+        <div>
+          <small>01 ENE 2027 · UTC</small>
+          <h1>Actividad de tareas</h1>
+          <p id="period">Desde las 00:00 hasta las 24:00</p>
+        </div>
+        <div id="periods"></div>
+      </div>
+      <noscript
+        >Ejemplo sintético con 36 ejecuciones en 24 horas. 24 correctas, 6 fallidas, 4 en pausa y 2
+        sin datos. Activa JavaScript para explorar cada registro.</noscript
+      >
+      <section class="cards">
+        <article>
+          <h2>Distribución por estado</h2>
+          <p>Proporción sobre el total del intervalo</p>
+          <div id="mix"></div>
+        </article>
+        <article>
+          <div class="cat-page-header">
+            <h2>Historial de ejecuciones</h2>
+            <strong id="count"></strong>
+          </div>
+          <p>De más antiguo a más reciente</p>
+          <div id="strip"></div>
+          <small>← → Explorar · Intro para ver el detalle</small>
+        </article>
+      </section>
+      <article>
+        <div class="cat-page-header">
+          <h2>Registros</h2>
+          <span id="range"></span>
+        </div>
+        <div id="records"></div>
+      </article>
+    </main>
+    <dialog class="cat-dialog" id="detail" aria-labelledby="name">
+      <h2 id="name"></h2>
+      <p id="info"></p>
+      <form method="dialog" class="cat-unstyled">
+        <button class="cat-btn cat-btn-primary">Cerrar</button>
+      </form>
+    </dialog>
+    <script src="../../dist/catcharts-data.js"></script>
+    <script src="data-demo.js"></script>
+  </body>
+</html>

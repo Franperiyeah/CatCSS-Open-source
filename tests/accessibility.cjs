@@ -10,7 +10,16 @@ async function run() {
   });
   const reports = [];
   try {
-    for (const scene of ['components', 'delivery', 'drawer', 'popover', 'basic', 'index'])
+    for (const scene of [
+      'components',
+      'delivery',
+      'drawer',
+      'popover',
+      'basic',
+      'index',
+      'data',
+      'orders',
+    ])
       for (const width of [375, 1280])
         for (const theme of ['light', 'dark']) {
           const page = await browser.newPage({
@@ -20,7 +29,7 @@ async function run() {
           await page.goto(
             pathToFileURL(
               resolve(
-                ['basic', 'index'].includes(scene)
+                ['basic', 'index', 'data', 'orders'].includes(scene)
                   ? 'examples/charts/' + scene + '.html'
                   : scene === 'components'
                     ? 'tests/components.html'

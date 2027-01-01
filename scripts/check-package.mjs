@@ -63,6 +63,9 @@ try {
   for (const name of ['catcss', 'catcss-core', 'catcss-utilities'])
     for (const ext of ['css', 'min.css']) expected.push('dist/' + name + '.' + ext);
   expected.push(
+    'dist/catcharts-data.css',
+    'dist/catcharts-data.js',
+    'dist/catcharts-data.mjs',
     'dist/catcharts.css',
     'dist/catcharts.mjs',
     'dist/catcharts.js',
@@ -93,6 +96,11 @@ try {
     typeof (await import(pathToFileURL(consumer.resolve('catcss/dist/catcharts.mjs')).href)).create,
     'function',
   );
+  const views = await import(
+    pathToFileURL(consumer.resolve('catcss/dist/catcharts-data.mjs')).href
+  );
+  for (const name of ['table', 'distribution', 'history', 'interval'])
+    assert.equal(typeof views[name], 'function');
   const cli = (...args) => run(temp, 'exec', '--', 'catcss', ...args);
   assert.equal(cli('--version').trim(), pkg.version);
   assert.ok(cli('components').includes('workspace'));

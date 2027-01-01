@@ -71,6 +71,9 @@ async function buildFramework() {
   for (const [input, file, options] of [
     ['index.js', 'catcharts.js', { format: 'iife', globalName: 'CatCharts' }],
     ['index.js', 'catcharts.mjs', { format: 'esm' }],
+    ['data.js', 'catcharts-data.js', { format: 'iife', globalName: 'CatChartsData' }],
+    ['data.js', 'catcharts-data.mjs', { format: 'esm' }],
+    ['data.css', 'catcharts-data.css', {}],
     ['charts.css', 'catcharts.css', {}],
   ]) {
     await build({

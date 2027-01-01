@@ -1,0 +1,116 @@
+body {
+  background: var(--cat-color-surface);
+  font-family: system-ui, sans-serif;
+}
+main {
+  width: min(68rem, 94%);
+  margin: 0 auto 4rem;
+}
+header {
+  border-bottom: 1px solid var(--cat-color-border);
+  padding: 1.1rem 0;
+}
+header strong {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+}
+header svg,
+.intro small,
+#count {
+  color: var(--cat-color-primary);
+}
+p,
+small,
+header span,
+#range {
+  font-size: 0.875rem;
+  letter-spacing: normal;
+  font-weight: 450;
+}
+.intro small {
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  letter-spacing: -0.05em;
+}
+h2 {
+  font-size: 1.15rem;
+  letter-spacing: -0.025em;
+}
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+}
+#periods {
+  max-width: 100%;
+}
+#periods .cd-presets {
+  justify-content: end;
+}
+#periods summary {
+  text-align: end;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.1rem;
+  margin-bottom: 1.1rem;
+}
+article {
+  min-width: 0;
+  padding: clamp(0.85rem, 2vw, 1.5rem);
+  border: 1px solid var(--cat-color-border);
+  background: var(--cat-color-background);
+  border-radius: 1.1rem;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 3%);
+}
+article p {
+  margin: 0.25rem 0 1.1rem;
+}
+#strip,
+#mix {
+  margin-top: 1.35rem;
+}
+#strip .cd-strip {
+  min-height: 4rem;
+}
+#strip .cd-history {
+  text-align: center;
+}
+#records {
+  margin-top: 1rem;
+}
+#records table caption {
+  font-size: 0.9rem;
+}
+#records th button {
+  padding-inline: 0;
+}
+#count {
+  font-size: 1.1rem;
+}
+dialog p {
+  margin-block: 1.25rem;
+}
+@media (width < 40rem) {
+  #periods .cd-presets {
+    justify-content: start;
+  }
+  #periods summary {
+    text-align: start;
+  }
+}

@@ -28,6 +28,9 @@ for (const [example, modules, limit] of [
 budget('CatCharts classic', read('dist/catcharts.js'), 6400);
 budget('CatCharts ESM', read('dist/catcharts.mjs'), 6200);
 budget('CatCharts CSS', read('dist/catcharts.css'), 1250);
+budget('Data classic', read('dist/catcharts-data.js'), 4000);
+budget('Data ESM', read('dist/catcharts-data.mjs'), 3800);
+budget('Data CSS', read('dist/catcharts-data.css'), 1600);
 console.table(results);
 assert.ok(
   results.every((row) => row.remaining >= 0),
