@@ -240,3 +240,16 @@ npm run release:check
 Prettier y Stylelint comprueban el formato y las reglas de CSS. Revisa el contraste en ambos temas y prueba la navegación con teclado. Revisa manualmente el contraste de los botones pastel.
 
 **Licencia** · [MIT](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/LICENSE) · Fran Santaclara
+
+## Catálogo para herramientas
+
+Lee catcss/dist/catalog.json durante la compilación para ofrecer sugerencias y validar nombres. Comprueba schemaVersion (1) por separado de la versión del paquete.
+
+```sh
+npx catcss catalog classes cat-btn
+npx catcss catalog tokens --cat-spacing-
+npx catcss catalog variants
+npx catcss verify cat-btn md:hover:cat-bg-primary --cat-spacing-md
+```
+
+Cada entrada de bundles enumera las clases y las declaraciones de propiedades personalizadas en orden CSS por nombre, con su selector y contexto. Los valores finales dependen de la cascada. Une cada clave de cli.points con cada nombre de cli.states mediante dos puntos para obtener las variantes bajo demanda. La CLI busca en todos los módulos, incluidos los gráficos opcionales y las variantes generadas. verify comprueba nombres conocidos y devuelve código 1 si encuentra alguno desconocido.

@@ -240,3 +240,16 @@ npm run release:check
 Prettier and Stylelint check formatting and CSS rules. Test contrast in both themes and navigate with the keyboard. Check pastel button contrast manually.
 
 **License** · [MIT](https://github.com/Franperiyeah/CatCSS-Open-source/blob/main/LICENSE) · Fran Santaclara
+
+## Tooling catalog
+
+Read catcss/dist/catalog.json at build time for completions and validation. Check schemaVersion (1) separately from the package version.
+
+```sh
+npx catcss catalog classes cat-btn
+npx catcss catalog tokens --cat-spacing-
+npx catcss catalog variants
+npx catcss verify cat-btn md:hover:cat-bg-primary --cat-spacing-md
+```
+
+Each bundles entry lists classes and custom property declarations in CSS order per name, including selector and at-rule context. These are declarations, not computed values. Combine each cli.points key with each cli.states name using a colon for on-demand variants. The CLI searches all bundles including optional charts and generated variants. verify checks known names only and exits with code 1 for unknown names.

@@ -5,7 +5,7 @@ import { generate } from './optimize.mjs';
 const config = 'catcss.config.json';
 const defaults = { content: ['.'], output: 'dist/site.min.css', keep: [], components: undefined };
 const help =
-  'Usage: catcss init | build | watch [files or directories] [--components button,form | --no-components] [--out file.css] [--keep class1,class2] | components | --version';
+  'Usage: catcss init | build | watch [files or directories] [--components button,form | --no-components] [--out file.css] [--keep class1,class2] | components | catalog [classes|tokens|variants] [prefix] | verify <names...> | --version';
 
 function load() {
   try {
@@ -23,6 +23,25 @@ function main([command, ...args]) {
     return console.log(
       JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version,
     );
+  if (command === 'catalog' || command === 'verify') {
+    const data = JSON.parse(readFileSync(new URL('../dist/catalog.json', import.meta.url), 'utf8'));
+    if (command === 'catalog' && !args.length) return console.log(JSON.stringify(data));
+    const bundles = Object.values(data.bundles);
+    const classes = new Set(bundles.flatMap((b) => b.classes));
+    for (const [key] of data.cli.points)
+      for (const state of data.cli.states) classes.add(key + ':' + state);
+    const tokens = new Set(bundles.flatMap((b) => Object.keys(b.tokens)));
+    if (command === 'verify') {
+      if (!args.length) throw Error(help);
+      const missing = args.filter((n) => !classes.has(n) && !tokens.has(n));
+      if (missing.length) throw Error('Unknown CatCSS names: ' + missing.join(', '));
+      return console.log('OK');
+    }
+    const [kind, prefix = ''] = args;
+    if (args.length > 2 || !['classes', 'tokens', 'variants'].includes(kind)) throw Error(help);
+    const names = kind === 'variants' ? data.variants : kind === 'classes' ? classes : tokens;
+    return console.log(JSON.stringify([...names].filter((n) => n.startsWith(prefix)).sort()));
+  }
   if (command === 'components' && !args.length) {
     const { components } = JSON.parse(
       readFileSync(new URL('./utility-index.json', import.meta.url), 'utf8'),

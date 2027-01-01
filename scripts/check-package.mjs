@@ -1,3 +1,4 @@
+import { catalog } from './catalog.mjs';
 import { pathToFileURL } from 'node:url';
 import { checkWatch } from './check-watch.mjs';
 import { utilityIndex } from './index-utilities.mjs';
@@ -12,6 +13,10 @@ assert.equal(
   readFileSync('scripts/utility-index.json', 'utf8'),
   utilityIndex(),
   'Run npm run build to refresh the utility index',
+);
+assert.ok(
+  readFileSync('dist/catalog.json', 'utf8').trim() === catalog().trim(),
+  'Run npm run build to refresh dist/catalog.json',
 );
 const root = process.cwd();
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
@@ -51,6 +56,7 @@ try {
   const [pack] = JSON.parse(run(root, 'pack', '--json', '--pack-destination', temp));
   assert.equal(pack.version, pkg.version);
   const expected = [
+    'dist/catalog.json',
     'scripts/catcss.mjs',
     'scripts/optimize.mjs',
     'scripts/utility-index.json',
@@ -102,6 +108,19 @@ try {
   for (const name of ['table', 'distribution', 'history', 'interval'])
     assert.equal(typeof views[name], 'function');
   const cli = (...args) => run(temp, 'exec', '--', 'catcss', ...args);
+  assert.deepEqual(
+    JSON.parse(cli('catalog', 'classes', 'cat-btn')),
+    JSON.parse(
+      readFileSync(consumer.resolve('catcss/dist/catalog.json'), 'utf8'),
+    ).bundles.catcss.classes.filter((n) => n.startsWith('cat-btn')),
+  );
+  assert.throws(() => cli('verify', 'cat-zzz-missing'), /Unknown CatCSS names/);
+  assert.ok(JSON.parse(cli('catalog', 'tokens', '--cat-spacing-')).includes('--cat-spacing-md'));
+  assert.ok(JSON.parse(cli('catalog', 'variants')).includes('md:hover'));
+  assert.equal(
+    cli('verify', 'cat-btn', 'md:hover:cat-bg-primary', '--cat-spacing-md').trim(),
+    'OK',
+  );
   assert.equal(cli('--version').trim(), pkg.version);
   assert.ok(cli('components').includes('workspace'));
   cli('init');

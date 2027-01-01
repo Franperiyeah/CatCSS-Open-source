@@ -1,3 +1,4 @@
+import { writeCatalog } from './catalog.mjs';
 import { writeIndex } from './index-utilities.mjs';
 import { stateCSS } from './states.mjs';
 import { responsiveCSS } from './responsive.mjs';
@@ -89,6 +90,7 @@ async function buildFramework() {
       ...options,
     });
   }
+  writeCatalog();
   console.log('\nCatCSS build completed successfully!\n');
 }
 
